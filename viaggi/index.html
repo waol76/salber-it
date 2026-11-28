@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/family-app.js"></script>
 <style>
 :root{
   --bg:#F5F0E8;--bg-soft:#EDE6DA;--surface:#FAF7F2;--ink:#171614;--ink-muted:#655F56;
@@ -41,6 +42,12 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .nav-pill:hover,.nav-pill.on{opacity:1}
 .topbar--hero .nav-pill.on{background:rgba(255,255,255,.16)}
 .topbar--solid .nav-pill.on{background:rgba(23,22,20,.08)}
+.topbar__right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.invite-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,169,113,.6);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+.invite-btn:hover{background:rgba(184,130,74,.2)}
+.topbar--solid .invite-btn{border-color:rgba(184,130,74,.55);color:var(--ink)}
+.user-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-family:var(--font-mono);font-size:.66rem;opacity:.88}
+.topbar--solid .user-pill{border-color:var(--line)}
 .lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(13,15,14,.36);backdrop-filter:blur(10px)}
 .topbar--solid .lang{border-color:var(--line);background:rgba(23,22,20,.05)}
 .lang button{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;opacity:.76}
@@ -145,7 +152,10 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 }
 @media (max-width:720px){
   :root{--topbar-h:60px}
-  .brand__sub,.topbar__nav,.spotlight-tab__meta{display:none}
+  .brand__sub,.user-pill,.spotlight-tab__meta{display:none}
+  .topbar__inner{padding:0 12px;gap:6px}
+  .nav-pill{padding:6px 8px;font-size:.64rem}
+  .invite-btn{padding:5px 9px;font-size:.6rem}
   .archive-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -154,15 +164,19 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 <body>
 <header class="topbar topbar--hero" id="topbar" role="banner">
   <div class="topbar__inner">
-    <a href="#spotlight" class="brand"><span class="brand__mark"></span><span class="brand__text">SALBER</span><span class="brand__sub" data-t="sub">Diario di Viaggio</span></a>
-    <nav class="topbar__nav" aria-label="Navigazione">
-      <a class="nav-pill on" href="#spotlight" data-t="navFeatured">In Evidenza</a>
-      <a class="nav-pill" href="#archive" data-t="navJournals">Diari</a>
-      <a class="nav-pill" href="#atlas" data-t="navAtlas">Atlante</a>
+    <a href="/" class="brand"><span class="brand__mark"></span><span class="brand__text">SALBER</span><span class="brand__sub" data-t="sub">Casa dei Viaggi</span></a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a class="nav-pill" href="/" data-t="navHome">Home</a>
+      <a class="nav-pill" href="/planner/" data-t="navPlanner">Planner</a>
+      <a class="nav-pill on" href="/viaggi/" data-t="navJournals">Diari</a>
     </nav>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button type="button" data-lang="it" aria-pressed="true">IT</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="topbar__right">
+      <button type="button" class="invite-btn" id="open-invite" hidden>+ <span data-t="invite">Invita</span></button>
+      <button type="button" class="user-pill" id="user-pill" title="Sign out" hidden></button>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -297,8 +311,8 @@ const TRIPS = [
 
 const UI = {
   it: {
-    pageTitle: "SALBER — Diario di Viaggio", sub: "Diario di Viaggio",
-    navFeatured: "In Evidenza", navJournals: "Diari", navAtlas: "Atlante",
+    pageTitle: "SALBER — Diario di Viaggio", sub: "Casa dei Viaggi",
+    navHome: "Home", navPlanner: "Planner", navJournals: "Diari", invite: "Invita",
     explore: "Apri il Diario", viewAtlas: "Vedi Atlante", read: "Leggi",
     archiveEye: "Collezione 2026 · Quattro Viaggi",
     archiveTitle: "I Diari di <em>Famiglia</em>",
@@ -310,8 +324,8 @@ const UI = {
     footerNote: "Archivio privato di viaggi di famiglia · Italia, Spagna e Francia"
   },
   en: {
-    pageTitle: "SALBER — Travel Journal", sub: "Travel Journal",
-    navFeatured: "Featured", navJournals: "Journals", navAtlas: "Atlas",
+    pageTitle: "SALBER — Travel Journal", sub: "Travel House",
+    navHome: "Home", navPlanner: "Planner", navJournals: "Journals", invite: "Invite",
     explore: "Explore Journal", viewAtlas: "View Atlas", read: "Read Journal",
     archiveEye: "2026 Collection · Four Journeys",
     archiveTitle: "The Family <em>Journals</em>",
@@ -491,6 +505,24 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
   });
   homeMap.fitBounds(L.latLngBounds(TRIPS.map(tr => tr.center)), { paddingTopLeft: [55, 55], paddingBottomRight: [145, 55], maxZoom: 6 });
   selectAtlasTrip(0, false);
+})();
+
+/* Family session + Invite modal chrome */
+(async function bootFamilyChrome() {
+  if (!window.SalberApp) return;
+  window.SalberApp.mountInviteModal();
+  const sess = await window.SalberApp.getSession();
+  if (sess.user) {
+    const up = document.getElementById('user-pill');
+    up.textContent = sess.user.name;
+    up.hidden = false;
+    up.onclick = () => window.SalberApp.signOut();
+    if (sess.user.role === 'admin') {
+      const ib = document.getElementById('open-invite');
+      ib.hidden = false;
+      ib.onclick = () => window.SalberApp.openInviteModal();
+    }
+  }
 })();
 </script>
 </body>

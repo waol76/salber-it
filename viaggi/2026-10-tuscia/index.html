@@ -1111,7 +1111,11 @@ footer.site-footer a {
 <footer class="site-footer">
   <div class="wrap">
     <p id="footertext">Foto di famiglia, 23–25 ottobre 2026. Percorso ricostruito dai dati delle foto; le posizioni sono mostrate a livello di paese.</p>
-    <a href="../" data-t="allTrips">← Tutti i viaggi</a>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="../../" data-t="homeLink">Home</a>
+      <a href="../../planner/" data-t="plannerLink">Planner</a>
+      <a href="../" data-t="allTrips">← Tutti i viaggi</a>
+    </div>
   </div>
 </footer>
 
@@ -1125,7 +1129,8 @@ const UI = {
     route: "Percorso", theRoute: "Atlante del Percorso",
     mapIntro: "Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; scegli tra mappa, scura o satellite.",
     map: "Mappa", darkMap: "Scura", legend1: "— percorso", legend2: "Mappa schematica: costa approssimata",
-    close: "Chiudi", allTrips: "← Tutti i viaggi", allTripsShort: "← Viaggi",
+    close: "Chiudi", allTrips: "← Tutti i viaggi", allTripsShort: "← Diari",
+    homeLink: "Home", plannerLink: "Planner",
     storyMode: "Racconto", galleryMode: "Galleria", contactSheet: "Provini a Contatto",
     photographs: "fotografie", allDays: "Tutti i giorni",
     days: "Giorni", mapAria: "Mappa schematica del percorso",
@@ -1136,7 +1141,8 @@ const UI = {
     route: "Route", theRoute: "Interactive Route Atlas",
     mapIntro: "Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the individual photos; switch between Atlas, Noir, or Satellite.",
     map: "Atlas", darkMap: "Noir", legend1: "— route", legend2: "Sketch map: coastline approximate",
-    close: "Close", allTrips: "← All trips", allTripsShort: "← All Trips",
+    close: "Close", allTrips: "← All trips", allTripsShort: "← Journals",
+    homeLink: "Home", plannerLink: "Planner",
     storyMode: "Story", galleryMode: "Gallery", contactSheet: "Contact Sheet",
     photographs: "Photographs", allDays: "All Days",
     days: "Days", mapAria: "Sketch map of the route",
@@ -1195,6 +1201,8 @@ function renderTexts() {
   $("heroimg").alt = t(CFG.heroalt);
   const ey = $("heroeye");
   ey.textContent = "";
+  el("a", { href: "../../" }, ey).textContent = "SALBER";
+  ey.append(" · ");
   el("a", { href: "../" }, ey).textContent = u("trips");
   ey.append(" · " + t(CFG.dates) + " · " + t(CFG.region));
   const titleStr = t(CFG.title);

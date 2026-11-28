@@ -1,0 +1,15 @@
+name = "salber-it"
+pages_build_output_dir = "."
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "salber-family-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Configure these as Cloudflare Pages Environment Variables / Secrets:
+# - GOOGLE_CLIENT_ID   : Google OAuth 2.0 Web Client ID (also set in /login/index.html or via /api/auth)
+# - SESSION_SECRET     : Random 32+ char hex string for HMAC-SHA256 session cookies
+# - ADMIN_EMAIL        : waol76@gmail.com
+# - RESEND_API_KEY     : (Optional) Resend API key to auto-email invite links from the app
+# - INVITE_FROM_EMAIL  : (Optional) e.g. "Salber Family <invites@salber.it>"
