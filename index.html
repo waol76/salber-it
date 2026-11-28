@@ -140,17 +140,13 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .site-footer__note{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;color:var(--ink-muted)}
 
 @media(max-width:780px){
-  :root{--topbar-h:60px}
+  :root{--topbar-h:94px}
   .brand__sub,.user-pill{display:none}
-  .topbar__inner{padding:0 10px;gap:4px}
-  .brand{gap:5px}
-  .brand__text{font-size:.66rem;letter-spacing:.12em}
-  .topbar__nav{gap:1px}
-  .nav-pill{padding:5px 6px;font-size:.58rem;letter-spacing:.05em}
-  .topbar__right{gap:4px}
-  .invite-btn{padding:4px 7px;font-size:.56rem;letter-spacing:.05em}
-  .lang{padding:2px}
-  .lang button{padding:4px 6px;font-size:.56rem}
+  .topbar__inner{flex-wrap:wrap;align-content:center;padding:8px 14px 6px;gap:6px 10px}
+  .topbar__nav{order:3;flex:1 0 100%;justify-content:space-between;gap:2px;padding-top:4px;border-top:1px solid rgba(128,128,128,.2)}
+  .nav-pill{padding:5px 8px;font-size:.62rem;letter-spacing:.07em}
+  .invite-btn{padding:5px 9px;font-size:.6rem}
+  .lang button{padding:4px 7px;font-size:.6rem}
   .world-map-wrap{height:380px}
 }
 </style>
