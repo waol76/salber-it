@@ -107,7 +107,7 @@
       const s = localStorage.getItem('salber-lang');
       if (s === 'it' || s === 'en') return s;
     } catch {}
-    return /^en\b/i.test(navigator.language || '') ? 'en' : 'it';
+    return 'it';
   }
 
   function setLang(l) {
