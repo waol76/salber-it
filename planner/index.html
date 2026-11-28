@@ -580,112 +580,220 @@ const TRIP_START = new Date(2027, 6, 24); // Sat 24 Jul 2027 (arrival NRT 12:45)
 
 const DEFAULT_STOPS = [
   {
-    id: 'tokyo', nightsCount: 6, coords: [35.68, 139.76],
-    name: { it: 'Tokyo & Nikko / Kamakura', en: 'Tokyo & Nikko / Kamakura' },
-    climate: { it: '25–33 °C · Estivo & vibrante', en: '25–33 °C · Warm & electric' },
+    id: 'sapporo', nightsCount: 1, coords: [43.062, 141.354],
+    name: { it: 'Sapporo (Hokkaido)', en: 'Sapporo (Hokkaido)' },
+    climate: { it: '19–26 °C · Fresco per il fuso', en: '19–26 °C · Cool jet-lag landing' },
     summary: {
-      it: 'Arrivo a Narita alle 12:45 e sei notti per godersi Tokyo senza fretta in otto: Shibuya, Harajuku, Akihabara, Asakusa all’alba, teamLab, più una gita in giornata a Nikko o Kamakura.',
-      en: 'Land at Narita at 12:45 and settle into six unhurried nights for all eight: Shibuya, Harajuku, Akihabara, dawn Asakusa, teamLab, plus a day trip to Nikko or Kamakura.'
+      it: 'Arrivo a Narita alle 12:45 e volo pomeridiano verso Sapporo (almeno 4 ore di margine). Treno dall’aeroporto in centro: prima notte in Hokkaido senza guidare.',
+      en: 'Land at Narita at 12:45, afternoon domestic flight to Sapporo (4h+ buffer), then train into town — zero driving on night one.'
     },
     highlights: {
-      it: ['Shibuya Crossing, Harajuku e sale giochi di Akihabara', 'Asakusa al mattino presto + sushi al mercato di Tsukiji', 'teamLab + karaoke privato per 8 + partita di baseball al Tokyo Dome'],
-      en: ['Shibuya Crossing, Harajuku & Akihabara arcades', 'Early Asakusa + sushi at Tsukiji outer market', 'teamLab + private karaoke for 8 + baseball at Tokyo Dome']
+      it: ['Volo NRT → CTS con tariffa flessibile', 'Treno diretto dall’aeroporto al centro di Sapporo', 'Prima cena con ramen di miso dell’Hokkaido'],
+      en: ['Flexible NRT → CTS afternoon flight', 'Direct airport train into downtown Sapporo', 'First dinner with classic Hokkaido miso ramen']
     },
     tip: {
-      it: 'In otto adulti ci si può dividere per interessi durante il giorno e ritrovarsi a cena; ottime basi Shinjuku, Shibuya o Ueno.',
-      en: 'With 8 adults it’s easy to split up by interests by day and reunite for dinner; Shinjuku, Shibuya, or Ueno make ideal hubs.'
+      it: 'Prenotare il volo domestico NRT→CTS con almeno 4 ore di margine (16:45–18:00) su compagnia flessibile.',
+      en: 'Book the NRT→CTS domestic hop with 4+ hours margin (16:45–18:00) on a changeable ANA/JAL fare.'
     },
-    tags: ['Narita', 'Shibuya', 'teamLab', 'Nikko', 'Akihabara']
+    tags: ['Arrivo', 'Hokkaido', 'Sapporo']
   },
   {
-    id: 'fuji', nightsCount: 3, coords: [35.36, 138.73],
-    name: { it: 'Monte Fuji & Kawaguchiko', en: 'Mount Fuji & Kawaguchiko' },
-    climate: { it: '3–5 °C in vetta · 24 °C al lago', en: '3–5 °C summit · 24 °C lakeside' },
+    id: 'furano', nightsCount: 4, coords: [43.342, 142.383],
+    name: { it: 'Furano & Biei', en: 'Furano & Biei' },
+    climate: { it: '18–25 °C · Lavanda al picco', en: '18–25 °C · Peak lavender' },
     summary: {
-      it: 'Fine luglio è piena stagione del Fuji. Chi vuole salire dorme nel rifugio all’8ª stazione per l’alba a 3.776 m; gli altri si godono i laghi, i battelli e gli onsen con vista sul vulcano.',
-      en: 'Late July is prime Mount Fuji climbing season. Climbers overnight at an 8th-station hut for sunrise at 3,776m while everyone else enjoys lakes, boats, and volcano-view onsen.'
+      it: 'Quattro notti nel cuore verde dell’Hokkaido con van/2 auto: campi di lavanda in piena fioritura, colline patchwork di Biei, Blue Pond e funivia sul vulcano Asahidake. Il 29 volo Sapporo → Tokyo Haneda.',
+      en: 'Four cool-air nights exploring by van/2 cars: peak lavender fields, Biei’s patchwork hills, Shirogane Blue Pond, and Asahidake volcano cable car. Fly Sapporo → Tokyo Haneda on 29 Jul.'
     },
     highlights: {
-      it: ['Notte in rifugio alpino e alba dalla vetta (3.776 m)', 'Giornata di recupero totale in ryokan con onsen a Kawaguchiko', 'Piena flessibilità per dividere scalatori e relax sul lago'],
-      en: ['Mountain hut overnight & sunrise atop Japan (3,776m)', 'Full recovery day in a lakeside Kawaguchiko onsen ryokan', 'Easy split between summit climbers & lakeside explorers']
+      it: ['Campi di lavanda a Farm Tomita e colline di Biei', 'Shirogane Blue Pond e funivia sul vulcano Asahidake', 'Riconsegna mezzo in aeroporto e volo CTS → Tokyo Haneda'],
+      en: ['Farm Tomita lavender fields & Biei patchwork hills', 'Shirogane Blue Pond & Asahidake volcano ropeway', 'Return vehicle at CTS & fly to Tokyo Haneda']
     },
     tip: {
-      it: 'Il sentiero Yoshida ha accesso a numero chiuso: prenotare rifugio e pass appena aprono in primavera.',
-      en: 'The Yoshida Trail is capped daily: book the mountain hut and entry permit as soon as spring reservations open.'
+      it: 'Per 8 adulti + valigie serve un Toyota HiAce 10 posti o 2 auto medie; obbligatoria Patente Internazionale (Convenzione Ginevra 1949).',
+      en: 'For 8 adults + luggage rent a 10-seat Toyota HiAce or 2 mid-size cars; 1949 Geneva International Driving Permit (IDP) is mandatory.'
     },
-    tags: ['3.776 m', 'Alba', 'Onsen', 'Kawaguchiko']
+    tags: ['Lavanda', 'Biei', 'Blue Pond', 'Asahidake']
   },
   {
-    id: 'alps', nightsCount: 4, coords: [36.14, 137.25],
-    name: { it: 'Alpi Giapponesi · Takayama', en: 'Japanese Alps · Takayama' },
-    climate: { it: '12–23 °C · Fresco di montagna', en: '12–23 °C · Cool alpine air' },
+    id: 'tokyo', nightsCount: 4, coords: [35.681, 139.767],
+    name: { it: 'Tokyo & Yokohama', en: 'Tokyo & Yokohama' },
+    climate: { it: '25–33 °C · Fuochi del Sumida 31 Lug', en: '25–33 °C · Sumida Fireworks 31 Jul' },
     summary: {
-      it: 'Quattro notti al fresco nel cuore montano del Giappone: le strade Edo di Takayama, la valle glaciale di Kamikochi (1.500 m), Shirakawa-go e le risaie di Hida in e-bike.',
-      en: 'Four cool-air nights in Japan’s alpine heart: Takayama’s Edo wooden lanes, Kamikochi’s 1,500m turquoise valley, Shirakawa-go, and e-biking Hida rice fields.'
+      it: 'Quattro notti nella capitale: Shibuya, Asakusa, mercato di Tsukiji, teamLab, gita ramen a Yokohama e sabato 31 luglio i grandi fuochi d’artificio sul fiume Sumida!',
+      en: 'Four electric nights in Tokyo: Shibuya, Asakusa, Tsukiji outer market, teamLab, a Yokohama ramen hop, and Saturday 31 Jul Sumida River Fireworks!'
     },
     highlights: {
-      it: ['Sentiero pianeggiante lungo il fiume turchese a Kamikochi', 'Bici elettriche tra le risaie di Hida e manzo di Hida a cena', 'Villaggio storico di Shirakawa-go e mercati mattutini'],
-      en: ['Flat turquoise-river trail through Kamikochi valley', 'E-bikes through Hida rice paddies & Hida beef dinner', 'Shirakawa-go thatched village & morning markets']
+      it: ['Sabato 31 luglio: Sumidagawa Fireworks Festival', 'Shibuya Crossing, Asakusa all’alba, Tsukiji e Akihabara', 'Pomeriggio a Yokohama per il Museo del Ramen e la baia'],
+      en: ['Saturday 31 Jul: Sumida River Fireworks Festival', 'Shibuya Crossing, dawn Asakusa, Tsukiji & Akihabara', 'Afternoon hop to Yokohama for ramen & harbor views']
     },
     tip: {
-      it: 'In 8 conviene spedire le valigie grandi da Tokyo a Kanazawa/Kyoto con Takkyubin e salire sulle Alpi leggeri.',
-      en: 'With 8 travelers, forward large suitcases from Tokyo to Kanazawa/Kyoto via Takkyubin and travel light in the Alps.'
+      it: 'Spedire le valigie grandi da Tokyo direttamente al ryokan di Kawaguchiko (o Takayama) prima di salire sul Fuji.',
+      en: 'Forward main suitcases from Tokyo ahead to Kawaguchiko so you travel light for the Fuji climb.'
     },
-    tags: ['Takayama', 'Kamikochi', 'Shirakawa-go', 'E-bike']
+    tags: ['Fuochi 31 Lug', 'Shibuya', 'Asakusa', 'Yokohama']
   },
   {
-    id: 'kanazawa', nightsCount: 3, coords: [36.56, 136.65],
+    id: 'fuji', nightsCount: 1, coords: [35.361, 138.727],
+    name: { it: 'Monte Fuji (Rifugio)', en: 'Mount Fuji (Mountain Hut)' },
+    climate: { it: '3–5 °C in vetta · Alba a 3.776 m', en: '3–5 °C summit · Sunrise at 3,776m' },
+    summary: {
+      it: 'Salita dalla 5ª stazione fino al rifugio alpino all’8ª stazione, sveglia di notte con le frontali e alba spettacolare dalla cima del Giappone (3.776 m). Chi non sale si rilassa a Kawaguchiko.',
+      en: 'Hike from 5th Station to an 8th-station hut, wake in the dark with headlamps, and catch sunrise from Japan’s highest summit (3,776m). Non-climbers relax at Kawaguchiko.'
+    },
+    highlights: {
+      it: ['Salita notturna con frontale fino alla vetta a 3.776 m', 'Valigie al sicuro in albergo a Kawaguchiko', 'Piena libertà per chi preferisce restare sul lago'],
+      en: ['Headlamp summit climb to 3,776m for sunrise', 'Suitcases wait safely at the Kawaguchiko hotel', 'Flexible split for anyone preferring lakeside onsen']
+    },
+    tip: {
+      it: 'Prenotare rifugio all’8ª stazione e pass del sentiero Yoshida appena aprono in primavera (numero chiuso).',
+      en: 'Reserve 8th-station hut & Yoshida Trail permit as soon as spring bookings open (daily cap).'
+    },
+    tags: ['3.776 m', 'Alba', 'Rifugio']
+  },
+  {
+    id: 'kawaguchiko', nightsCount: 1, coords: [35.517, 138.752],
+    name: { it: 'Kawaguchiko', en: 'Kawaguchiko' },
+    climate: { it: '20–27 °C · Onsen sul lago', en: '20–27 °C · Lakeside onsen' },
+    summary: {
+      it: 'Dopo la discesa dal Fuji, meritato recupero totale in un ryokan con sorgenti termali onsen affacciato sul lago, dove aspettano le nostre valigie.',
+      en: 'Well-earned recovery after descending Mount Fuji: hot-spring onsen ryokan overlooking the lake, where our suitcases wait.'
+    },
+    highlights: {
+      it: ['Bagno termale onsen con vista sul Monte Fuji', 'Cena tradizionale giapponese tutti e 8 insieme', 'Recupero delle valigie prima di partire per le Alpi'],
+      en: ['Hot-spring onsen bath facing Mount Fuji', 'Traditional ryokan dinner for all 8 together', 'Pick up stored suitcases before heading to the Alps']
+    },
+    tip: {
+      it: 'Chi salta la scalata al Fuji può dormire qui entrambe le notti (2–4 agosto).',
+      en: 'Anyone skipping the Fuji climb can stay right here both nights (2–4 Aug).'
+    },
+    tags: ['Ryokan', 'Onsen', 'Lago']
+  },
+  {
+    id: 'takayama', nightsCount: 2, coords: [36.146, 137.252],
+    name: { it: 'Takayama & Kamikochi', en: 'Takayama & Kamikochi' },
+    climate: { it: '12–25 °C · Fresco alpino', en: '12–25 °C · Cool mountain air' },
+    summary: {
+      it: 'Due notti tra le Alpi Giapponesi: strade di legno del periodo Edo a Takayama, distillerie di sake, manzo di Hida e una giornata nel fresco della valle glaciale di Kamikochi (1.500 m).',
+      en: 'Two nights in the Japanese Alps: Takayama’s Edo wooden lanes, sake breweries, Hida beef, and a cool alpine day hike along the turquoise river in Kamikochi (1,500m).'
+    },
+    highlights: {
+      it: ['Centro storico di legno Sanmachi Suji e mercati mattutini', 'Sentiero pianeggiante nella valle alpina di Kamikochi', 'Degustazione di sake e cena con manzo di Hida'],
+      en: ['Edo wooden streets of Sanmachi Suji & morning markets', 'Flat riverside trail through alpine Kamikochi valley', 'Sake tasting & Hida beef dinner']
+    },
+    tip: {
+      it: 'Kamikochi è a 1.500 m (12–23 °C): la pausa rinfrescante perfetta nel mezzo di agosto.',
+      en: 'Kamikochi sits at 1,500m (12–23 °C) — the ideal cool mid-August breather.'
+    },
+    tags: ['Alpi', 'Kamikochi', 'Sake', 'Hida']
+  },
+  {
+    id: 'shirakawago', nightsCount: 1, coords: [36.256, 136.906],
+    name: { it: 'Shirakawa-go', en: 'Shirakawa-go' },
+    climate: { it: '16–27 °C · Villaggio UNESCO', en: '16–27 °C · UNESCO village' },
+    summary: {
+      it: 'Una notte magica dormendo dentro una fattoria storica dal tetto di paglia (gassho-zukuri), godendosi il villaggio in silenzio dopo che i pullman giornalieri se ne sono andati.',
+      en: 'A magical night sleeping inside a traditional gassho-zukuri thatched farmhouse, enjoying the village in total quiet after day-trippers leave.'
+    },
+    highlights: {
+      it: ['Notte in fattoria tradizionale con tetto di paglia', 'Cena attorno al focolare irori', 'Passeggiata all’alba tra le risaie senza folla'],
+      en: ['Overnight inside a historic thatched-roof farmhouse', 'Traditional dinner by the sunken irori hearth', 'Crowd-free sunrise walk among the rice paddies']
+    },
+    tip: {
+      it: 'Le fattorie hanno pochissime camere (spesso max 6–8 posti): prenotare con 6+ mesi di anticipo o dividere su due case vicine.',
+      en: 'Individual farmhouses only have 2–4 rooms: book 6+ months out or split across two neighboring farmhouses.'
+    },
+    tags: ['Gassho-zukuri', 'UNESCO', 'Risaie']
+  },
+  {
+    id: 'kanazawa', nightsCount: 2, coords: [36.561, 136.656],
     name: { it: 'Kanazawa', en: 'Kanazawa' },
-    climate: { it: '24–31 °C · Costa sul Mar del Giappone', en: '24–31 °C · Sea of Japan coast' },
+    climate: { it: '24–31 °C · Mar del Giappone', en: '24–31 °C · Sea of Japan' },
     summary: {
-      it: 'Eleganza autentica e ritmi umani: il giardino Kenroku-en, le case da tè di Higashi Chaya, i vicoli dei samurai di Nagamachi e il mercato del pesce Omicho.',
-      en: 'Refined craft and breathing room: Kenroku-en garden, Higashi Chaya teahouses, Nagamachi samurai lanes, and Omicho seafood market.'
+      it: 'Due notti di eleganza autentica: il giardino Kenroku-en al mattino, le case da tè di Higashi Chaya, i vicoli dei samurai di Nagamachi e il mercato del pesce Omicho.',
+      en: 'Two nights of refined craft: Kenroku-en garden in morning light, Higashi Chaya geisha district, Nagamachi samurai lanes, and Omicho seafood market.'
     },
     highlights: {
-      it: ['Giardino Kenroku-en alle prime luci del mattino', 'Quartieri storici Higashi Chaya e Nagamachi', 'Pesce freschissimo al mercato Omicho e Museo del XXI Secolo'],
-      en: ['Kenroku-en garden in soft morning light', 'Higashi Chaya teahouses & Nagamachi samurai lanes', 'Fresh seafood at Omicho Market & 21st Century Museum']
+      it: ['Giardino Kenroku-en all’apertura', 'Quartieri storici Higashi Chaya e Nagamachi', 'Pesce freschissimo al mercato Omicho'],
+      en: ['Kenroku-en garden at opening time', 'Higashi Chaya teahouses & Nagamachi samurai lanes', 'Fresh seafood breakfast/lunch at Omicho Market']
     },
     tip: {
-      it: 'Collegata direttamente da Shirakawa-go in bus e poi verso Kyoto con treno espresso/Shinkansen.',
-      en: 'Direct scenic bus link from Shirakawa-go, then fast rail down to Kyoto.'
+      it: 'Il 9 agosto spostamento in treno verso Hiroshima (~4h 30m via Tsuruga e Shin-Osaka).',
+      en: 'Aug 9 rail leg to Hiroshima takes ~4.5h via Tsuruga & Shin-Osaka.'
     },
-    tags: ['Kenroku-en', 'Higashi Chaya', 'Omicho', 'Samurai']
+    tags: ['Kenroku-en', 'Geisha', 'Samurai', 'Omicho']
   },
   {
-    id: 'kyoto', nightsCount: 7, coords: [35.01, 135.77],
+    id: 'hiroshima', nightsCount: 3, coords: [34.385, 132.455],
+    name: { it: 'Hiroshima, Miyajima & Fukuoka', en: 'Hiroshima, Miyajima & Fukuoka' },
+    climate: { it: '26–34 °C · Mare Interno', en: '26–34 °C · Seto Inland Sea' },
+    summary: {
+      it: 'Tre notti a sud-ovest: il Parco della Pace di Hiroshima, l’isola sacra di Miyajima con il grande torii sull’acqua, okonomiyaki locale e una serata in Shinkansen tra i chioschi yatai di ramen a Fukuoka!',
+      en: 'Three nights in the west: Hiroshima Peace Park, sacred Miyajima Island and its floating torii gate, local okonomiyaki, plus an evening Shinkansen hop to Fukuoka’s yatai ramen stalls!'
+    },
+    highlights: {
+      it: ['Parco e Museo della Pace di Hiroshima', 'Traghetto per Miyajima e tramonto sul torii galleggiante', 'Serata in Shinkansen (~1h) agli yatai di Fukuoka'],
+      en: ['Hiroshima Peace Memorial Park & Museum', 'Ferry to Miyajima & sunset over the floating torii', 'Evening Shinkansen hop (~1h) to Fukuoka’s street yatai stalls']
+    },
+    tip: {
+      it: 'Per la serata a Fukuoka controllare l’ultimo Shinkansen di rientro verso Hiroshima (~22:30).',
+      en: 'For the Fukuoka evening hop, keep an eye on the last Shinkansen back to Hiroshima (~22:30).'
+    },
+    tags: ['Miyajima', 'Peace Park', 'Fukuoka Ramen']
+  },
+  {
+    id: 'kyoto', nightsCount: 5, coords: [35.012, 135.768],
     name: { it: 'Kyoto & Nara (Obon!)', en: 'Kyoto & Nara (Obon!)' },
-    climate: { it: '26–35 °C · Alba, sera & fuochi del 16 Ago', en: '26–35 °C · Dawn, dusk & Aug 16 bonfires' },
+    climate: { it: '26–35 °C · Falò Daimonji 16 Ago', en: '26–35 °C · Daimonji Bonfires 16 Aug' },
     summary: {
-      it: 'Una settimana intera nella capitale dei mille templi, proprio durante la settimana di Obon: Fushimi Inari alle 6, Arashiyama, Nara, cene sul fiume a Pontocho e i grandi falò di Gozan no Okuribi il 16 agosto!',
-      en: 'A full week in the ancient capital right through Obon: Fushimi Inari at 6 AM, Arashiyama, Nara, riverside Pontocho dinners, and the iconic Gozan no Okuribi mountain bonfires on August 16!'
+      it: 'Cinque notti nella capitale imperiale proprio durante Obon: Fushimi Inari all’alba, Arashiyama, cerimonia del tè, gite a Nara e Osaka, e la sera del 16 agosto i grandi falò di Daimonji sulle montagne!',
+      en: 'Five nights in the imperial capital right through Obon: dawn Fushimi Inari, Arashiyama bamboo grove, tea ceremony, Nara & Osaka hops, and the iconic Daimonji mountain bonfires on 16 Aug!'
     },
     highlights: {
-      it: ['Fushimi Inari all’alba (4 km di portali rossi senza folla)', 'Gozan no Okuribi la sera del 16 agosto: i falò giganti sulle montagne', 'Nara tra cervi e Grande Buddha + casa machiya per tutto il gruppo'],
-      en: ['Fushimi Inari at sunrise (4 km of torii gates without crowds)', 'Gozan no Okuribi on Aug 16: giant kanji bonfires on the hillsides', 'Nara deer & Great Buddha + machiya home base for all 8']
+      it: ['16 agosto: Gozan no Okuribi (i falò giganti Daimonji sulle montagne)', 'Fushimi Inari alle 6:00, Arashiyama e cerimonia del tè', 'Gite in treno a Nara (cervi e Grande Buddha) e Osaka (Dotonbori)'],
+      en: ['16 Aug: Gozan no Okuribi (giant Daimonji mountain bonfires)', 'Fushimi Inari at 6 AM, Arashiyama & tea ceremony', 'Easy rail hops to Nara (deer & Great Buddha) & Osaka (Dotonbori)']
     },
     tip: {
-      it: 'Obon (13–16 agosto) è altissima stagione interna: bloccare la machiya/hotel per 8 a Kyoto con largo anticipo.',
-      en: 'Obon (Aug 13–16) is peak domestic holiday week: book Kyoto stays for 8 as early as possible.'
+      it: 'Obon (13–16 ago) è il periodo più richiesto dell’anno: prenotare Kyoto subito. Il 17 mattina spedire le valigie grandi direttamente a KIX Airport!',
+      en: 'Obon (13–16 Aug) sells out first: book Kyoto early. On 17 Aug morning, forward main suitcases straight to KIX Airport!'
     },
-    tags: ['Fushimi Inari', 'Gozan 16 Ago', 'Machiya', 'Nara']
+    tags: ['Daimonji 16 Ago', 'Fushimi Inari', 'Nara', 'Osaka']
   },
   {
-    id: 'osaka', nightsCount: 4, coords: [34.69, 135.50],
-    name: { it: 'Hiroshima, Miyajima & Osaka', en: 'Hiroshima, Miyajima & Osaka' },
-    climate: { it: '26–34 °C · Volo KIX 18:40', en: '26–34 °C · KIX flight 18:40' },
+    id: 'koyasan', nightsCount: 1, coords: [34.213, 135.585],
+    name: { it: 'Koyasan (Monastero)', en: 'Koyasan (Monastery)' },
+    climate: { it: '18–26 °C · Foresta sacra a 800 m', en: '18–26 °C · Sacred forest at 800m' },
     summary: {
-      it: 'Gran finale tra l’isola di Miyajima (il torii sull’acqua), Hiroshima e gli ultimi giorni a Osaka tra i neon e lo street food di Dotonbori, prima del rientro da Kansai il 20 agosto alle 18:40.',
-      en: 'Grand finale pairing Miyajima’s floating torii gate and Hiroshima with final Osaka nights in Dotonbori’s neon street-food maze, before flying home from KIX on Aug 20 at 18:40.'
+      it: 'Con soli zaini leggeri saliamo sul monte sacro: notte in un monastero buddista (shukubo), cena vegetariana dei monaci (shojin ryori), passeggiata notturna tra i cedri di Okunoin e preghiere dell’alba.',
+      en: 'Traveling light with backpacks into the sacred mountain: overnight in a Buddhist monastery (shukubo), vegetarian monks’ feast, twilight walk through Okunoin cedar cemetery, and dawn prayers.'
     },
     highlights: {
-      it: ['Notte o gita a Hiroshima Peace Park e isola di Miyajima', 'Serata street food a Dotonbori: takoyaki, okonomiyaki e neon', 'Ultimo giorno rilassato a Osaka prima del volo serale delle 18:40 da KIX'],
-      en: ['Overnight or day trip to Hiroshima Peace Park & Miyajima Island', 'Dotonbori street-food crawl: takoyaki, okonomiyaki & neon', 'Relaxed final morning in Osaka before the 18:40 KIX flight']
+      it: ['Notte in tempio shukubo e cena shojin ryori', 'Cimitero monumentale di Okunoin tra cedri giganti', 'Preghiere buddiste e rito del fuoco all’alba'],
+      en: ['Overnight shukubo temple stay & shojin ryori dinner', 'Okunoin lantern-lit cemetery beneath giant cedars', 'Dawn Buddhist chanting & fire ceremony']
     },
     tip: {
-      it: 'Prenotare i posti Shinkansen intorno a Obon esattamente 30 giorni prima tramite SmartEX.',
-      en: 'Reserve Obon-week Shinkansen seats for 8 right at the 30-day SmartEX opening window.'
+      it: 'Il trasferimento del 18 agosto Koyasan → Kawayu richiede prenotazione del bus Seichi Junrei (1–2 corse/giorno) oppure un van privato per 8.',
+      en: 'The 18 Aug Koyasan → Kawayu leg needs advance seats on the Seichi Junrei bus (1–2/day) or a private jumbo van for 8.'
     },
-    tags: ['Miyajima', 'Hiroshima', 'Dotonbori', 'KIX']
+    tags: ['Shukubo', 'Okunoin', 'Zaino leggero']
+  },
+  {
+    id: 'kawayu', nightsCount: 2, coords: [33.816, 135.774],
+    name: { it: 'Kawayu Onsen & Kumano Kodo', en: 'Kawayu Onsen & Kumano Kodo' },
+    climate: { it: '22–31 °C · Sentiero dei pellegrini', en: '22–31 °C · Ancient pilgrim trail' },
+    summary: {
+      it: 'Gran finale nella penisola di Kii: camminiamo l’ultimo tratto dell’antico sentiero di pellegrinaggio Kumano Kodo fino al santuario Hongu Taisha e scaviamo la nostra piscina termale calda nel greto del fiume!',
+      en: 'Soulful finale on the Kii Peninsula: walk the final stretch of the ancient Kumano Kodo pilgrim trail to Hongu Taisha shrine and dig your own hot-spring pool right in the riverbed!'
+    },
+    highlights: {
+      it: ['Cammino sull’antico Kumano Kodo fino a Hongu Taisha', 'Scavare la propria pozza termale calda nel fiume a Kawayu', '20 agosto: partenza al mattino (~08:30) per KIX (4h), ritiro valigie e volo 18:40'],
+      en: ['Walk the ancient Kumano Kodo trail to Hongu Taisha', 'Dig your own hot-spring pool in the Kawayu river', '20 Aug: leave early (~08:30) for KIX (~4h), collect bags & fly 18:40']
+    },
+    tip: {
+      it: 'Il 20 agosto partire presto (~08:30) per avere 4–5 ore di cuscinetto a Kansai (linea ferroviaria costiera) e ritirare le valigie spedite da Kyoto.',
+      en: 'Leave Kawayu early on 20 Aug (~08:30) to keep a 4–5h weather cushion at KIX and pick up the bags forwarded from Kyoto.'
+    },
+    tags: ['Kumano Kodo', 'River Onsen', 'KIX 18:40']
   }
 ];
 
@@ -693,11 +801,9 @@ const JAPAN_PRESETS = [
   { id: 'hakone', name: 'Hakone', nightsCount: 2, coords: [35.23, 139.10], summary: { it: 'Sorgenti termali onsen, lago Ashi, funivia sul vulcano e musei all’aperto.', en: 'Hot-spring onsen, Lake Ashi pirate cruise, volcano ropeway & Open-Air Museum.' }, tags: ['Onsen', 'Lago Ashi', 'Ryokan'] },
   { id: 'nikko', name: 'Nikko', nightsCount: 2, coords: [36.75, 139.60], summary: { it: 'Santuari dorati immersi nella foresta di cedri giganti e cascate fresche di montagna.', en: 'Ornate gold shrines inside giant cedar forests and cool mountain waterfalls.' }, tags: ['Toshogu', 'Foresta', 'Cascate'] },
   { id: 'naoshima', name: 'Naoshima', nightsCount: 2, coords: [34.46, 133.99], summary: { it: 'L’isola dell’arte contemporanea nel Mare Interno di Seto: bici, architettura e mare.', en: 'Contemporary art island in the Seto Inland Sea: cycling, museums & beaches.' }, tags: ['Arte', 'Mare Interno', 'Bici'] },
-  { id: 'koyasan', name: 'Koyasan', nightsCount: 1, coords: [34.21, 135.58], summary: { it: 'Notte indimenticabile in un monastero buddista (shukubo) tra cedri secolari.', en: 'Unforgettable overnight stay in a Buddhist temple lodging (shukubo) among ancient cedars.' }, tags: ['Shukubo', 'Templi', 'Foresta'] },
-  { id: 'hiroshima', name: 'Hiroshima & Miyajima', nightsCount: 2, coords: [34.39, 132.45], summary: { it: 'Parco della Pace di Hiroshima e tramonto sul grande torii galleggiante di Miyajima.', en: 'Hiroshima Peace Park and sunset over Miyajima’s iconic floating torii gate.' }, tags: ['Miyajima', 'Torii', 'Shinkansen'] },
+  { id: 'osaka', name: 'Osaka', nightsCount: 2, coords: [34.69, 135.50], summary: { it: 'Dotonbori street food, neon, Universal Studios Japan e Super Nintendo World.', en: 'Dotonbori street food, neon nightlife, Universal Studios Japan & Super Nintendo World.' }, tags: ['Dotonbori', 'USJ', 'Street Food'] },
   { id: 'okinawa', name: 'Okinawa', nightsCount: 4, coords: [26.21, 127.68], summary: { it: 'Acque tropicali, barriera corallina e spiagge di sabbia bianca nel sud del Giappone.', en: 'Turquoise tropical seas, coral reefs & white-sand beaches in southern Japan.' }, tags: ['Mare', 'Snorkeling', 'Volo interno'] },
-  { id: 'matsumoto', name: 'Matsumoto', nightsCount: 2, coords: [36.24, 137.97], summary: { it: 'Uno dei castelli originali più belli del Giappone e porta d’accesso alle Alpi.', en: 'One of Japan’s finest original black castles and gateway to the Japanese Alps.' }, tags: ['Castello', 'Alpi', 'Soba'] },
-  { id: 'sapporo', name: 'Hokkaido · Sapporo', nightsCount: 4, coords: [43.06, 141.35], summary: { it: 'Clima fresco estivo, campi di lavanda a Furano, parchi nazionali e ramen leggendario.', en: 'Cool summer weather, Furano lavender fields, national parks & legendary ramen.' }, tags: ['Fresco', 'Natura', 'Volo interno'] }
+  { id: 'matsumoto', name: 'Matsumoto', nightsCount: 2, coords: [36.24, 137.97], summary: { it: 'Uno dei castelli originali più belli del Giappone e porta d’accesso alle Alpi.', en: 'One of Japan’s finest original black castles and gateway to the Japanese Alps.' }, tags: ['Castello', 'Alpi', 'Soba'] }
 ];
 
 let STOPS = JSON.parse(JSON.stringify(DEFAULT_STOPS));
@@ -815,7 +921,7 @@ const UI = {
     stDates: 'In Giappone', stCountdown: 'Mancano', stCrew: 'Equipaggio', stCrewVal: '8 adulti · 27 notti', stProgress: 'Checklist',
     subRoute: 'Mappa & Tappe', subDecisions: 'Scelte Aperte', subIdeas: 'Idee & Desideri', subDiscussion: 'Discussione', subPrep: 'Pratico & Checklist',
     actingAs: 'Profilo:', daysWord: 'giorni', mapLbl: 'Mappa',
-    routeEye: '01 · Itinerario Interattivo · Trascina & Modifica', routeTitle: 'Da Tokyo al <em>Kansai</em>',
+    routeEye: '01 · Itinerario Interattivo · 12 Tappe · Trascina & Modifica', routeTitle: 'Da Hokkaido al <em>Kumano Kodo</em>',
     routeSub: 'Sposta le schede per cambiare ordine, regola le notti (+ / −) o aggiungi nuove località: date e pin sulla mappa si aggiornano in tempo reale.',
     dragHint: 'Trascina le schede (⋮⋮) o usa ← → per riordinare le tappe', btnAddStop: '+ Aggiungi Tappa', btnResetStops: 'Ripristina base',
     addStopHead: 'Aggiungi una nuova località al viaggio', cancelLbl: 'Chiudi', presetHint: 'Aggiunta rapida (1 clic con posizione su mappa):',
@@ -850,7 +956,7 @@ const UI = {
     stDates: 'In Japan', stCountdown: 'Countdown', stCrew: 'Crew', stCrewVal: '8 adults · 27 nights', stProgress: 'Checklist',
     subRoute: 'Map & Stops', subDecisions: 'Open Choices', subIdeas: 'Ideas & Wishlist', subDiscussion: 'Discussion', subPrep: 'Practical & Checklist',
     actingAs: 'Acting as:', daysWord: 'days', mapLbl: 'Atlas',
-    routeEye: '01 · Interactive Route · Drag & Customize', routeTitle: 'From Tokyo to <em>Kansai</em>',
+    routeEye: '01 · Interactive Route · 12 Stops · Drag & Customize', routeTitle: 'From Hokkaido to <em>Kumano Kodo</em>',
     routeSub: 'Drag cards to reorder stops, adjust nights (+ / −), or add any new location in Japan — dates and map pins update automatically.',
     dragHint: 'Drag cards (⋮⋮) or tap ← → to reorder stops', btnAddStop: '+ Add Location', btnResetStops: 'Reset default',
     addStopHead: 'Add a new location to the trip', cancelLbl: 'Close', presetHint: 'Quick add (1 click with map coordinates):',

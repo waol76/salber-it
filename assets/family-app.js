@@ -6,7 +6,7 @@
   const LS_USER = 'salber-preview-user';
   const LS_INVITES = 'salber-preview-invites';
   const LS_MEMBERS = 'salber-preview-members';
-  const LS_PLANNER = 'salber-preview-planner-v3';
+  const LS_PLANNER = 'salber-preview-planner-v4';
 
   const DEFAULT_MEMBERS = [
     { email: 'waol76@gmail.com', name: 'Salvo', role: 'admin', joined_at: '2026-11-28' },
@@ -43,7 +43,7 @@
           upvotes: ['waol76@gmail.com'], created_at: '2026-11-28'
         },
         {
-          id: 'jp_seed4', option_id: 'alps', category: 'experience',
+          id: 'jp_seed4', option_id: 'takayama', category: 'experience',
           title: 'Cool alpine days in Kamikochi valley + e-bikes through Hida rice fields',
           note: '12–23 °C at 1,500m — the best mid-trip escape from August city humidity.',
           url: '', author_email: 'waol76@gmail.com', author_name: 'Salvo',
@@ -59,12 +59,12 @@
         }
       ],
       checklist: [
-        { id: 'jp_chk_1', label_it: 'Voli per tutti e 8 prenotati: 23 Lug AGP→NRT / 20 Ago KIX→AGP (rimborsabili)', label_en: 'Flights for all 8 booked: 23 Jul AGP→NRT / 20 Aug KIX→AGP (refundable)', done: 1 },
-        { id: 'jp_chk_2', label_it: 'Confermare tappe, notti per città e chi sale sul Monte Fuji', label_en: 'Finalize stops, nights per city & who climbs Mount Fuji', done: 0 },
-        { id: 'jp_chk_3', label_it: 'Controllare 6 mesi di validità su tutti gli 8 passaporti', label_en: 'Verify 6-month validity on all 8 passports', done: 0 },
-        { id: 'jp_chk_4', label_it: 'Prenotare alloggi per 8 (attenzione alla settimana di Obon a metà agosto!)', label_en: 'Book stays for 8 (extra early for mid-August Obon week!)', done: 0 },
-        { id: 'jp_chk_5', label_it: 'Bloccare rifugio all’8ª stazione e accesso sentiero Yoshida (Fuji)', label_en: 'Reserve Mount Fuji 8th-station hut & Yoshida trail pass', done: 0 },
-        { id: 'jp_chk_6', label_it: 'Prenotare posti Shinkansen per Obon (30 giorni prima), eSIM e Suica', label_en: 'Reserve Obon Shinkansen seats (30 days out), eSIMs & Suica', done: 0 }
+        { id: 'jp_chk_1', label_it: 'Voli per 8: 23 Lug AGP→NRT / 20 Ago KIX→AGP (rimborsabili)', label_en: 'Flights for 8: 23 Jul AGP→NRT / 20 Aug KIX→AGP (refundable)', done: 1 },
+        { id: 'jp_chk_2', label_it: 'Voli interni NRT→Sapporo (≥4h margine) e Sapporo→Haneda + HiAce/2 auto + Patente Internazionale 1949', label_en: 'Domestic flights NRT→Sapporo (4h+ buffer) & CTS→HND + HiAce/2 cars + 1949 IDP', done: 0 },
+        { id: 'jp_chk_3', label_it: 'Prenotare per primi: Kyoto Obon (12–17 ago), Shirakawa-go, Koyasan e Kawayu Onsen per 8', label_en: 'Book earliest for 8: Obon Kyoto (12–17 Aug), Shirakawa-go, Koyasan & Kawayu Onsen', done: 0 },
+        { id: 'jp_chk_4', label_it: 'Bloccare rifugio all’8ª stazione del Fuji + pass Yoshida (apertura primaverile)', label_en: 'Reserve Mount Fuji 8th-station hut & Yoshida trail pass (spring opening)', done: 0 },
+        { id: 'jp_chk_5', label_it: 'Riservare bus Seichi Junrei (o van privato per 8) Koyasan → Kawayu del 18 ago', label_en: 'Reserve Seichi Junrei bus (or private van for 8) Koyasan → Kawayu on 18 Aug', done: 0 },
+        { id: 'jp_chk_6', label_it: 'Posti Shinkansen Obon (30 giorni prima), Takkyubin Kyoto→KIX il 17 ago, eSIM e Suica', label_en: 'Obon Shinkansen seats (30 days out), Kyoto→KIX luggage forwarding on 17 Aug, eSIM & Suica', done: 0 }
       ]
     },
     'future-trips': {
