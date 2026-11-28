@@ -45,12 +45,12 @@
       [{ "it": "Giorni", "en": "Days" }, "30"],
       [{ "it": "Tappe", "en": "Stops" }, "14"],
       [{ "it": "Foto scattate", "en": "Photos taken" }, "2.618"],
-      [{ "it": "Foto scelte", "en": "Photos picked" }, "208"]
+      [{ "it": "Foto scelte", "en": "Photos picked" }, "416"]
     ],
     "stats": [
       ["7.299", { "it": "km su strada", "en": "km by road" }],
       ["30", { "it": "giorni on the road", "en": "days on the road" }],
-      ["208", { "it": "foto scelte", "en": "photos picked" }],
+      ["416", { "it": "foto scelte", "en": "photos picked" }],
       ["12", { "it": "capitoli", "en": "chapters" }]
     ],
     "frame": [-124.5, 46.5, -73.0, 32.5],
