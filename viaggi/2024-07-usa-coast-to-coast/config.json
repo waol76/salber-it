@@ -1,0 +1,426 @@
+{
+  "pagetitle": {
+    "it": "USA Coast to Coast, estate 2024",
+    "en": "USA Coast to Coast, Summer 2024"
+  },
+  "title": {
+    "it": "USA Coast to Coast",
+    "en": "USA Coast to Coast"
+  },
+  "dates": {
+    "it": "19 luglio – 17 agosto 2024",
+    "en": "19 July – 17 August 2024"
+  },
+  "region": {
+    "it": "Dall'Atlantico al Pacifico",
+    "en": "Atlantic to Pacific"
+  },
+  "hero": "u92_ggfam",
+  "hero_slides": [
+    "u92_ggfam",
+    "u16_niag_dawn",
+    "u47_bisonrd",
+    "u52_jenny",
+    "u60_bsunset",
+    "u67_gcgold"
+  ],
+  "heroalt": {
+    "it": "Tutta la famiglia a Battery Spencer con il Golden Gate Bridge e San Francisco",
+    "en": "The whole family at Battery Spencer overlooking the Golden Gate Bridge and San Francisco"
+  },
+  "sub": {
+    "it": "Trenta giorni on the road da Washington a San Francisco: Filadelfia, Niagara, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce, Lake Powell, Grand Canyon, Las Vegas, Los Angeles e il Golden Gate.",
+    "en": "Thirty days on the road from Washington, D.C. to San Francisco: Philadelphia, Niagara Falls, Chicago, the Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce Canyon, Lake Powell, Grand Canyon, Las Vegas, Los Angeles, and the Golden Gate."
+  },
+  "maptitle": {
+    "it": "Da Washington a San Francisco, costa a costa",
+    "en": "From Washington, D.C. to San Francisco, coast to coast"
+  },
+  "footer": {
+    "it": "Foto di famiglia, 19 luglio – 17 agosto 2024. Percorso stradale ricostruito dai dati delle foto.",
+    "en": "Family photos, 19 July – 17 August 2024. Road route rebuilt from the photo data."
+  },
+  "trip": {
+    "facts": [
+      [{ "it": "Giorni", "en": "Days" }, "30"],
+      [{ "it": "Tappe", "en": "Stops" }, "14"],
+      [{ "it": "Foto scattate", "en": "Photos taken" }, "2.618"],
+      [{ "it": "Foto scelte", "en": "Photos picked" }, "94"]
+    ],
+    "stats": [
+      ["≈ 7.800", { "it": "km su strada", "en": "km by road" }],
+      ["30", { "it": "giorni on the road", "en": "days on the road" }],
+      ["94", { "it": "foto scelte", "en": "photos picked" }],
+      ["12", { "it": "capitoli", "en": "chapters" }]
+    ],
+    "frame": [-124.5, 46.5, -73.0, 32.5],
+    "route": [
+      [-77.036, 38.895],
+      [-75.150, 39.950],
+      [-77.231, 39.814],
+      [-79.074, 43.082],
+      [-83.234, 42.303],
+      [-87.623, 41.883],
+      [-96.723, 43.559],
+      [-102.060, 43.800],
+      [-103.459, 43.879],
+      [-109.056, 44.526],
+      [-110.703, 44.650],
+      [-110.722, 43.750],
+      [-111.891, 40.770],
+      [-112.167, 37.608],
+      [-111.456, 36.995],
+      [-112.113, 36.054],
+      [-112.191, 35.249],
+      [-115.173, 36.115],
+      [-118.244, 34.052],
+      [-119.698, 34.420],
+      [-121.895, 36.600],
+      [-122.478, 37.827]
+    ],
+    "routeWaypoints": [
+      [-77.036, 38.895],
+      [-75.150, 39.950],
+      [-77.231, 39.814],
+      [-79.074, 43.082],
+      [-83.234, 42.303],
+      [-87.623, 41.883],
+      [-96.723, 43.559],
+      [-102.060, 43.800],
+      [-103.459, 43.879],
+      [-109.056, 44.526],
+      [-110.703, 44.650],
+      [-110.722, 43.750],
+      [-111.891, 40.770],
+      [-112.167, 37.608],
+      [-111.456, 36.995],
+      [-112.113, 36.054],
+      [-115.173, 36.115],
+      [-118.244, 34.052],
+      [-119.698, 34.420],
+      [-121.895, 36.600],
+      [-122.478, 37.827]
+    ],
+    "startStop": "dc",
+    "stops": [
+      {
+        "id": "dc", "n": 1, "name": "Washington, D.C.", "lat": 38.890, "lon": -77.036, "lx": 14, "ly": 5,
+        "when": { "it": "19–21 luglio", "en": "19–21 July" }, "photo": "u02_capitol", "go": "g1",
+        "text": {
+          "it": "Si atterra sulla East Coast: Campidoglio, National Mall, Casa Bianca, la vista dalla cima del Washington Monument e Ford’s Theatre.",
+          "en": "Touchdown on the East Coast: the U.S. Capitol, National Mall, White House, views from atop the Washington Monument, and Ford’s Theatre."
+        }
+      },
+      {
+        "id": "philly", "n": 2, "name": { "it": "Filadelfia & Gettysburg", "en": "Philadelphia & Gettysburg" }, "lat": 39.950, "lon": -75.150, "lx": 14, "ly": -8,
+        "when": { "it": "22–23 luglio", "en": "22–23 July" }, "photo": "u12_philly", "go": "g2",
+        "text": {
+          "it": "Campana della Libertà, Independence Hall, scalinata di Rocky e il giorno dopo il campo di battaglia e il ciclorama di Gettysburg.",
+          "en": "The Liberty Bell, Independence Hall, the Rocky Steps, and the next day the Gettysburg battlefield and Cyclorama."
+        }
+      },
+      {
+        "id": "niagara", "n": 3, "name": "Niagara Falls", "lat": 43.082, "lon": -79.074, "lx": 14, "ly": -10,
+        "when": { "it": "24 luglio", "en": "24 July" }, "photo": "u16_niag_dawn", "go": "g3",
+        "text": {
+          "it": "L’alba dorata sulla nebbia di Horseshoe Falls, il battello in poncho rosso, le passerelle di Cave of the Winds e i fuochi d’artificio di sera.",
+          "en": "Golden sunrise over Horseshoe Falls mist, the boat ride in red ponchos, Cave of the Winds decks, and fireworks over the illuminated falls."
+        }
+      },
+      {
+        "id": "detroit", "n": 4, "name": { "it": "Detroit · Henry Ford Museum", "en": "Detroit · Henry Ford Museum" }, "lat": 42.303, "lon": -83.234, "lx": -14, "ly": 16,
+        "when": { "it": "25 luglio", "en": "25 July" }, "photo": "u24_jfk", "go": "g4",
+        "text": {
+          "it": "Sosta a Dearborn tra locomotive colossali, auto presidenziali e storia industriale americana prima di puntare verso il Lago Michigan.",
+          "en": "Stop in Dearborn among colossal locomotives, presidential limousines, and American industrial history before heading toward Lake Michigan."
+        }
+      },
+      {
+        "id": "chicago", "n": 5, "name": "Chicago", "lat": 41.883, "lon": -87.623, "lx": -75, "ly": 16,
+        "when": { "it": "26–27 luglio", "en": "26–27 July" }, "photo": "u28_chisky", "go": "g4",
+        "text": {
+          "it": "Due giorni intensi tra crociera architettonica sul fiume, il Bean di notte, Millennium Park, Buckingham Fountain e lo skyline dall’alto.",
+          "en": "Two full days with a Chicago River architecture cruise, The Bean at night, Millennium Park, Buckingham Fountain, and skyline views from above."
+        }
+      },
+      {
+        "id": "badlands", "n": 6, "name": { "it": "Badlands & Mount Rushmore", "en": "Badlands & Mount Rushmore" }, "lat": 43.879, "lon": -103.459, "lx": 14, "ly": -10,
+        "when": { "it": "28–30 luglio", "en": "28–30 July" }, "photo": "u37_rushf", "go": "g5",
+        "text": {
+          "it": "Sioux Falls, le guglie delle Badlands, i primi bisonti, Mount Rushmore illuminato, Crazy Horse e bagno tra gli aghi di granito di Sylvan Lake.",
+          "en": "Sioux Falls, sculpted Badlands spires, our first wild bison, illuminated Mount Rushmore, Crazy Horse, and swimming at Sylvan Lake."
+        }
+      },
+      {
+        "id": "yellowstone", "n": 7, "name": { "it": "Cody & Yellowstone", "en": "Cody & Yellowstone" }, "lat": 44.650, "lon": -110.703, "lx": 14, "ly": -10,
+        "when": { "it": "31 lug – 2 ago", "en": "31 Jul – 2 Aug" }, "photo": "u47_bisonrd", "go": "g6",
+        "text": {
+          "it": "Orso nero lungo la strada, serata al Cody Nite Rodeo, poi Grand Prismatic Spring, ingorghi di bisonti, Mammoth Hot Springs e le Lower Falls.",
+          "en": "Roadside black bear, evening at the Cody Nite Rodeo, then Grand Prismatic Spring, bison traffic jams, Mammoth Hot Springs, and Lower Falls."
+        }
+      },
+      {
+        "id": "teton", "n": 8, "name": "Grand Teton", "lat": 43.750, "lon": -110.722, "lx": 14, "ly": 14,
+        "when": { "it": "3 agosto", "en": "3 August" }, "photo": "u52_jenny", "go": "g7",
+        "text": {
+          "it": "Le vette del Grand Teton riflesse in Jenny Lake e Jackson Lake, Snake River Overlook e arrivo in serata a Salt Lake City.",
+          "en": "The jagged Grand Teton peaks mirrored in Jenny Lake and Jackson Lake, Snake River Overlook, and an evening stop in Salt Lake City."
+        }
+      },
+      {
+        "id": "bryce", "n": 9, "name": "Bryce Canyon", "lat": 37.608, "lon": -112.167, "lx": -105, "ly": -10,
+        "when": { "it": "4–5 agosto", "en": "4–5 August" }, "photo": "u60_bsunset", "go": "g8",
+        "text": {
+          "it": "Discesa tra i pinnacoli arancioni di Navajo Loop e Wall Street, tramonto di fuoco sull’anfiteatro e alba alle 6:50 sul bordo.",
+          "en": "Hiking among orange hoodoos through Navajo Loop and Wall Street, a glowing crimson sunset over the amphitheater, and 6:50 AM sunrise on the rim."
+        }
+      },
+      {
+        "id": "powell", "n": 10, "name": "Lake Powell", "lat": 36.995, "lon": -111.456, "lx": 14, "ly": 4,
+        "when": { "it": "5 agosto", "en": "5 August" }, "photo": "u63_jetski", "go": "g8",
+        "text": {
+          "it": "Pomeriggio a tutta velocità in moto d’acqua dentro i canyon rossi sommersi di Lake Powell, con sosta bagno in baia.",
+          "en": "Full-throttle afternoon on jet skis weaving inside the flooded red-rock canyons of Lake Powell, with swimming breaks in quiet coves."
+        }
+      },
+      {
+        "id": "grandcanyon", "n": 11, "name": { "it": "Grand Canyon & Route 66", "en": "Grand Canyon & Route 66" }, "lat": 36.054, "lon": -112.113, "lx": 14, "ly": 14,
+        "when": { "it": "6–7 agosto", "en": "6–7 August" }, "photo": "u67_gcgold", "go": "g9",
+        "text": {
+          "it": "South Rim nella luce del tardo pomeriggio, discesa sul sentiero all’alba del mattino dopo e tappa storica sulla Route 66 a Williams.",
+          "en": "The South Rim in golden late-afternoon light, an early-morning hike down the switchbacks, and a historic Route 66 stop in Williams."
+        }
+      },
+      {
+        "id": "vegas", "n": 12, "name": "Las Vegas", "lat": 36.115, "lon": -115.173, "lx": -86, "ly": -10,
+        "when": { "it": "8 agosto", "en": "8 August" }, "photo": "u76_vegas", "go": "g10",
+        "text": {
+          "it": "Arrivo a mezzanotte tra Caesars Palace e Bellagio, i canali del Venetian e la serata sotto la volta luminosa di Fremont Street.",
+          "en": "Midnight arrival by Caesars Palace and the Bellagio fountains, the indoor canals of The Venetian, and evening under Fremont Street’s neon canopy."
+        }
+      },
+      {
+        "id": "la", "n": 13, "name": { "it": "Los Angeles & Santa Barbara", "en": "Los Angeles & Santa Barbara" }, "lat": 34.052, "lon": -118.244, "lx": -14, "ly": 18,
+        "when": { "it": "9–12 agosto", "en": "9–12 August" }, "photo": "u83_holly1", "go": "g11",
+        "text": {
+          "it": "Dodger Stadium, la fine della Route 66 sul molo di Santa Monica, Venice Beach, salita fin dietro la scritta HOLLYWOOD e tramonto a Santa Barbara.",
+          "en": "Dodger Stadium, the End of Route 66 on Santa Monica Pier, Venice Beach, hiking right behind the HOLLYWOOD sign, and sunset in Santa Barbara."
+        }
+      },
+      {
+        "id": "sf", "n": 14, "name": { "it": "Monterey & San Francisco", "en": "Monterey & San Francisco" }, "lat": 37.827, "lon": -122.478, "lx": 14, "ly": -10,
+        "when": { "it": "13–16 agosto", "en": "13–16 August" }, "photo": "u92_ggfam", "go": "g12",
+        "text": {
+          "it": "Acquario di Monterey, sequoie giganti, pedalata attraverso il Golden Gate Bridge, Alcatraz e la foto di famiglia a Battery Spencer.",
+          "en": "Monterey Bay Aquarium, giant coastal redwoods, biking across the Golden Gate Bridge, Alcatraz, and our finale family portrait at Battery Spencer."
+        }
+      }
+    ],
+    "days": [
+      {
+        "id": "g1",
+        "nav": { "it": "19–21 Lug · Washington", "en": "19–21 Jul · Washington" },
+        "date": { "it": "19 – 21 luglio 2024", "en": "19 – 21 July 2024" },
+        "title": { "it": "Si parte da Washington, D.C.", "en": "Starting in Washington, D.C." },
+        "where": ["Washington, D.C.", "National Mall", "Capitol Hill"],
+        "text": [
+          {
+            "it": "L’avventura coast to coast comincia sulla East Coast: atterriamo a Washington e il giorno dopo siamo già sul National Mall tra il Campidoglio e la Casa Bianca.",
+            "en": "The coast-to-coast journey begins on the East Coast: after touching down in Washington, we spend two full days walking the National Mall from the U.S. Capitol to the White House."
+          },
+          {
+            "it": "Saliamo fin sulla cima del Washington Monument per vedere il Jefferson Memorial riflesso sull’acqua, passiamo dalle cascate del Roosevelt Memorial e chiudiamo davanti al Campidoglio illuminato di notte.",
+            "en": "We ride to the top of the Washington Monument for sweeping views over the Jefferson Memorial, cool off by the FDR Memorial waterfalls, and end the night before the illuminated Capitol."
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "nav": { "it": "22–23 Lug · Filadelfia", "en": "22–23 Jul · Philadelphia" },
+        "date": { "it": "22 – 23 luglio 2024", "en": "22 – 23 July 2024" },
+        "title": { "it": "Filadelfia e Gettysburg", "en": "Philadelphia & Gettysburg" },
+        "where": ["Philadelphia", "Independence Hall", "Gettysburg"],
+        "text": [
+          {
+            "it": "Due giorni dentro la storia americana: a Filadelfia la Campana della Libertà, Independence Hall, i costumi della Rivoluzione Americana e la corsa finale sulla scalinata di Rocky.",
+            "en": "Two days steeped in American history: in Philadelphia we see the Liberty Bell, Independence Hall, try on Revolutionary War coats, and climb the Rocky Steps."
+          },
+          {
+            "it": "Il 23 attraversiamo la Pennsylvania fino a Gettysburg — il grande ciclorama e le colline del campo di battaglia — prima di guidare verso nord fino alle luci notturne di Niagara.",
+            "en": "On the 23rd we cross Pennsylvania to Gettysburg — taking in the Cyclorama and the rolling battlefield hills — before driving north to catch our first glimpse of Niagara lit up at night."
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "nav": { "it": "24 Lug · Niagara", "en": "24 Jul · Niagara" },
+        "date": { "it": "Mercoledì 24 luglio", "en": "Wednesday 24 July" },
+        "title": { "it": "Un giorno intero a Niagara Falls", "en": "A Full Day at Niagara Falls" },
+        "where": ["Horseshoe Falls", "Cave of the Winds", "Niagara"],
+        "text": [
+          {
+            "it": "Alba dorata sulla nube d’acqua di Horseshoe Falls e poi giù nel cuore del fragore: prima sul battello in poncho rosso sotto l’arco delle cascate, poi attraversando il ponte tra Stati Uniti e Canada.",
+            "en": "A golden sunrise over the mist of Horseshoe Falls kicks off a full day in the spray: first aboard the boat in red ponchos beneath the roaring wall of water, then walking across the bridge between the US and Canada."
+          },
+          {
+            "it": "Nel pomeriggio poncho gialli sulle passerelle di legno di Cave of the Winds fin sotto Bridal Veil Falls, e gran finale con i fuochi d’artificio sopra le cascate illuminate.",
+            "en": "In the afternoon we slip on yellow ponchos for the wooden Hurricane Deck at Cave of the Winds right beneath Bridal Veil Falls, closing with fireworks bursting over the illuminated water."
+          }
+        ]
+      },
+      {
+        "id": "g4",
+        "nav": { "it": "25–27 Lug · Chicago", "en": "25–27 Jul · Chicago" },
+        "date": { "it": "25 – 27 luglio 2024", "en": "25 – 27 July 2024" },
+        "title": { "it": "Detroit e i grattacieli di Chicago", "en": "Detroit & the Skyline of Chicago" },
+        "where": ["Dearborn", "Chicago River", "Millennium Park"],
+        "text": [
+          {
+            "it": "Lasciate le cascate puntiamo a ovest: tappa a Dearborn all’Henry Ford Museum tra la limousine di JFK e la colossale locomotiva Allegheny, poi via verso il Lago Michigan.",
+            "en": "Heading west from Niagara, we stop in Dearborn at the Henry Ford Museum — from JFK’s presidential limousine to the colossal Allegheny steam locomotive — before rolling into Chicago."
+          },
+          {
+            "it": "A Chicago ci godiamo la crociera architettonica sul fiume, un Cybertruck nero in strada, lo skyline dal lago, il Bean di notte, Millennium Park, Buckingham Fountain e le luci della città viste dall’alto.",
+            "en": "Two packed days in Chicago bring an architecture cruise along the river, spotting a matte-black Cybertruck, Lake Michigan skyline views, The Bean at night, Millennium Park, and the city glowing from above."
+          }
+        ]
+      },
+      {
+        "id": "g5",
+        "nav": { "it": "28–30 Lug · Badlands", "en": "28–30 Jul · Badlands" },
+        "date": { "it": "28 – 30 luglio 2024", "en": "28 – 30 July 2024" },
+        "title": { "it": "Praterie, Badlands e Mount Rushmore", "en": "Prairies, Badlands & Mount Rushmore" },
+        "where": ["Sioux Falls", "Badlands NP", "Mount Rushmore", "Sylvan Lake"],
+        "text": [
+          {
+            "it": "Colazione in un vero diner anni ’50 e centinaia di chilometri di Midwest fino al tramonto di Sioux Falls. Il giorno dopo il paesaggio si apre all’improvviso nelle guglie scolpite delle Badlands e appare il primo bisonte solitario.",
+            "en": "After a classic 1950s diner breakfast and miles of open Midwest highways to sunset at Sioux Falls, the prairie suddenly drops away into the sculpted spires of Badlands National Park and our first lone wild bison."
+          },
+          {
+            "it": "In serata arriviamo sotto i volti di granito di Mount Rushmore lungo l’Avenue of Flags, poi il giorno dopo Crazy Horse Memorial e un bagno indimenticabile tra le rocce di Sylvan Lake nelle Black Hills.",
+            "en": "By dusk we walk the Avenue of Flags to Mount Rushmore, followed the next day by the Crazy Horse Memorial and a refreshing swim framed by the granite spires of Sylvan Lake."
+          }
+        ]
+      },
+      {
+        "id": "g6",
+        "nav": { "it": "31 Lug–2 Ago · Yellowstone", "en": "31 Jul–2 Aug · Yellowstone" },
+        "date": { "it": "31 luglio – 2 agosto 2024", "en": "31 July – 2 August 2024" },
+        "title": { "it": "Wyoming, Rodeo e Yellowstone", "en": "Wyoming, Rodeo & Yellowstone" },
+        "where": ["Cody", "Grand Prismatic", "Mammoth", "Yellowstone"],
+        "text": [
+          {
+            "it": "Attraverso il Wyoming avvistiamo un orso nero a bordo strada e la sera ci immergiamo nell’arena del Cody Nite Rodeo.",
+            "en": "Crossing Wyoming brings a roadside black bear sighting and an unforgettable evening in the stands at the Cody Nite Rodeo."
+          },
+          {
+            "it": "Poi due giorni pieni dentro Yellowstone: le piscine turchesi di West Thumb, i colori irreali del Grand Prismatic Spring, un classico ingorgo di bisonti sulla carreggiata, Norris, le terrazze di Mammoth e le Lower Falls.",
+            "en": "Then two full days inside Yellowstone: turquoise pools at West Thumb, the surreal colors of Grand Prismatic Spring, a classic bison traffic jam on the road, steaming Norris Basin, Mammoth’s white terraces, and Lower Falls."
+          }
+        ]
+      },
+      {
+        "id": "g7",
+        "nav": { "it": "3 Ago · Grand Teton", "en": "3 Aug · Grand Teton" },
+        "date": { "it": "Sabato 3 agosto", "en": "Saturday 3 August" },
+        "title": { "it": "Gli specchi del Grand Teton", "en": "Mirrors of the Grand Teton" },
+        "where": ["Jenny Lake", "Jackson Lake", "Snake River", "Salt Lake City"],
+        "text": [
+          {
+            "it": "Mattina di luce limpida ai piedi delle vette seghettate del Grand Teton: Jenny Lake e Jackson Lake sembrano specchi immobili sotto le montagne.",
+            "en": "A crystal-clear morning beneath the jagged Grand Teton range: Jenny Lake and Jackson Lake sit completely still, mirroring every ridge."
+          },
+          {
+            "it": "Dopo la sosta panoramica allo Snake River Overlook puntiamo a sud verso lo Utah, chiudendo la giornata con una visita serale a Salt Lake City.",
+            "en": "After pausing at the iconic Snake River Overlook, we head south into Utah and finish the evening with a stop inside Salt Lake City’s Tabernacle."
+          }
+        ]
+      },
+      {
+        "id": "g8",
+        "nav": { "it": "4–5 Ago · Bryce & Powell", "en": "4–5 Aug · Bryce & Powell" },
+        "date": { "it": "4 – 5 agosto 2024", "en": "4 – 5 August 2024" },
+        "title": { "it": "Bryce Canyon e moto d’acqua su Lake Powell", "en": "Bryce Canyon & Jet Skis on Lake Powell" },
+        "where": ["Bryce Canyon", "Wall Street", "Lake Powell"],
+        "text": [
+          {
+            "it": "A Bryce Canyon scendiamo dentro l’anfiteatro di pinnacoli arancioni lungo Navajo Loop e la gola stretta di Wall Street, restando sul bordo per un tramonto infuocato e di nuovo all’alba alle 6:50.",
+            "en": "At Bryce Canyon we hike right down into the orange hoodoo amphitheater via Navajo Loop and the towering walls of Wall Street, staying on the rim for a blazing crimson sunset and returning at 6:50 AM for sunrise."
+          },
+          {
+            "it": "Nel pomeriggio del 5 cambia completamente scenario: moto d’acqua a tutta velocità dentro i canyon rossi sommersi di Lake Powell, con soste bagno tra pareti di arenaria.",
+            "en": "By afternoon on the 5th the scenery flips completely: full-throttle jet skis weaving through the submerged red-rock canyons of Lake Powell, with swimming stops in quiet sandstone coves."
+          }
+        ]
+      },
+      {
+        "id": "g9",
+        "nav": { "it": "6–7 Ago · Grand Canyon", "en": "6–7 Aug · Grand Canyon" },
+        "date": { "it": "6 – 7 agosto 2024", "en": "6 – 7 August 2024" },
+        "title": { "it": "Grand Canyon e Route 66", "en": "Grand Canyon & Route 66" },
+        "where": ["South Rim", "Williams", "Route 66"],
+        "text": [
+          {
+            "it": "Arrivo sul South Rim con il fiume Colorado che serpeggia lontanissimo sul fondo e le luci del tardo pomeriggio che scolpiscono ogni strato di roccia.",
+            "en": "We reach the South Rim with the Colorado River winding far below and late-afternoon sun carving shadows across every layer of canyon rock."
+          },
+          {
+            "it": "Il mattino dopo sveglia prima dell’alba (5:44) per scendere a piedi lungo i tornanti rossi nel canyon, poi tappa d’obbligo sulla storica Route 66 a Williams e corsa nel deserto al tramonto verso il Nevada.",
+            "en": "The next morning starts before dawn (5:44 AM) hiking down the red switchbacks into the gorge, followed by a classic Route 66 stop in Williams and a golden-hour desert run into Nevada."
+          }
+        ]
+      },
+      {
+        "id": "g10",
+        "nav": { "it": "8 Ago · Las Vegas", "en": "8 Aug · Las Vegas" },
+        "date": { "it": "Giovedì 8 agosto", "en": "Thursday 8 August" },
+        "title": { "it": "Un giorno tra i neon di Las Vegas", "en": "A Day in the Neon of Las Vegas" },
+        "where": ["The Strip", "The Venetian", "Fremont Street"],
+        "text": [
+          {
+            "it": "Dopo tanti parchi e chilometri di deserto, il contrasto totale: arriviamo a mezzanotte tra Caesars Palace e le fontane del Bellagio.",
+            "en": "After days of canyons and open desert, total contrast: arriving at midnight beside Caesars Palace and the Bellagio fountains."
+          },
+          {
+            "it": "Giornata sulla Strip tra i canali al coperto del Venetian e serata scatenata sotto la volta luminosa e i concerti di Fremont Street a Downtown Las Vegas.",
+            "en": "We spend the day strolling the Strip and the indoor canals of The Venetian, then wrap up under the glowing neon canopy and live music of Fremont Street."
+          }
+        ]
+      },
+      {
+        "id": "g11",
+        "nav": { "it": "9–12 Ago · Los Angeles", "en": "9–12 Aug · Los Angeles" },
+        "date": { "it": "9 – 12 agosto 2024", "en": "9 – 12 August 2024" },
+        "title": { "it": "Los Angeles, il Pacifico e Hollywood", "en": "Los Angeles, the Pacific & Hollywood" },
+        "where": ["Dodger Stadium", "Santa Monica", "Hollywood Sign", "Santa Barbara"],
+        "text": [
+          {
+            "it": "Sosta nel deserto del Mojave da Peggy Sue’s 50’s Diner e prima sera californiana allo stadio per la partita dei Los Angeles Dodgers!",
+            "en": "After a Mojave Desert pit stop at Peggy Sue’s 50’s Diner, our first California night takes us straight to Dodger Stadium for a Dodgers game!"
+          },
+          {
+            "it": "Finalmente tocchiamo l’Oceano Pacifico sul molo di Santa Monica — proprio al cartello «Route 66: End of the Trail» — pedaliamo a Venice Beach, saliamo a piedi fin dietro la scritta HOLLYWOOD su Mount Lee e ci godiamo il tramonto dal molo di Santa Barbara.",
+            "en": "At last we reach the Pacific on Santa Monica Pier — right at the «Route 66: End of the Trail» sign — explore Venice Beach, hike atop Mount Lee right behind the HOLLYWOOD sign, and catch ocean sunset in Santa Barbara."
+          }
+        ]
+      },
+      {
+        "id": "g12",
+        "nav": { "it": "13–16 Ago · San Francisco", "en": "13–16 Aug · San Francisco" },
+        "date": { "it": "13 – 16 agosto 2024", "en": "13 – 16 August 2024" },
+        "title": { "it": "Costa californiana e Golden Gate", "en": "California Coast & the Golden Gate" },
+        "where": ["Monterey", "Redwoods", "Golden Gate", "San Francisco"],
+        "text": [
+          {
+            "it": "Risaliamo la costa fino a Monterey — la foresta di kelp dell’acquario e Fisherman’s Wharf — poi una sosta col naso all’insù sotto le sequoie giganti prima di arrivare nella baia di San Francisco.",
+            "en": "We drive up the California coast to Monterey — exploring the Aquarium’s kelp forest and Old Fisherman’s Wharf — and pause beneath towering coastal redwoods on the way into San Francisco Bay."
+          },
+          {
+            "it": "Gran finale il 15 agosto sotto un cielo blu irreale: attraversiamo il Golden Gate Bridge in bicicletta, ricreiamo la foto davanti al Lone Sailor a Vista Point e saliamo tutti a Battery Spencer con il ponte, Alcatraz e la città intera ai nostri piedi. Il 16 si vola a casa, con l’America intera negli occhi.",
+            "en": "Grand finale on August 15 under an impossibly clear blue sky: we bike across the Golden Gate Bridge, pose beside the Lone Sailor at Vista Point, and gather at Battery Spencer with the bridge, Alcatraz, and San Francisco shining behind us. On the 16th we fly home, carrying all of America with us."
+          }
+        ]
+      }
+    ]
+  }
+}

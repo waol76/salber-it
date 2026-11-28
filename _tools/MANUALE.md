@@ -28,6 +28,7 @@ viaggi/                    album dei viaggi passati
   2026-07-provenza/        index.html, config.json, photos.json, foto/
   2026-08-ibiza-formentera/ index.html, config.json, photos.json, foto/
   2026-09-ronda/           index.html, config.json, photos.json, foto/
+  2024-07-usa-coast-to-coast/ index.html, config.json, photos.json, foto/ (94 foto, 12 capitoli)
 _tools/                    modello e script per costruire gli album
 robots.txt                 Disallow: /
 ```

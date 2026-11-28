@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "u01_flight",
+    "day": 1,
+    "cap": {
+      "it": "In volo verso Washington",
+      "en": "Flying to Washington, D.C."
+    },
+    "t": "22:33",
+    "w": 1800,
+    "h": 1350
+  },
+  {
+    "id": "u02_capitol",
+    "day": 1,
+    "cap": {
+      "it": "Davanti al Campidoglio",
+      "en": "In front of the U.S. Capitol"
+    },
+    "t": "10:44",
+    "w": 1800,
+    "h": 1012,
+    "lat": 38.88979,
+    "lon": -77.00742
+  },
+  {
+    "id": "u03_mall",
+    "day": 1,
+    "cap": {
+      "it": "Passeggiata sul National Mall",
+      "en": "Walking the National Mall"
+    },
+    "t": "14:21",
+    "w": 1350,
+    "h": 1800,
+    "lat": 38.88989,
+    "lon": -77.02948
+  },
+  {
+    "id": "u04_whouse",
+    "day": 1,
+    "cap": {
+      "it": "Tutti insieme davanti alla Casa Bianca",
+      "en": "All together outside the White House"
+    },
+    "t": "17:53",
+    "w": 1350,
+    "h": 1800,
+    "lat": 38.89856,
+    "lon": -77.03655
+  },
+  {
+    "id": "u05_obelisk",
+    "day": 1,
+    "cap": {
+      "it": "Il Washington Monument nel cielo terso",
+      "en": "The Washington Monument against a clear sky"
+    },
+    "t": "08:55",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u06_jeff",
+    "day": 1,
+    "cap": {
+      "it": "Il Jefferson Memorial visto dalla cima dell’obelisco",
+      "en": "The Jefferson Memorial from atop the monument"
+    },
+    "t": "09:21",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u07_fdr",
+    "day": 1,
+    "cap": {
+      "it": "Alle cascate del Roosevelt Memorial",
+      "en": "By the waterfalls of the FDR Memorial"
+    },
+    "t": "12:33",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u08_capnt",
+    "day": 1,
+    "cap": {
+      "it": "Il Campidoglio illuminato di notte",
+      "en": "The U.S. Capitol illuminated at night"
+    },
+    "t": "21:28",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u09_bell",
+    "day": 2,
+    "cap": {
+      "it": "La Campana della Libertà a Filadelfia",
+      "en": "The Liberty Bell in Philadelphia"
+    },
+    "t": "13:29",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94905,
+    "lon": -75.15001
+  },
+  {
+    "id": "u10_indhall",
+    "day": 2,
+    "cap": {
+      "it": "Dentro Independence Hall",
+      "en": "Inside Independence Hall"
+    },
+    "t": "13:45",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94907,
+    "lon": -75.15061
+  },
+  {
+    "id": "u11_revwar",
+    "day": 2,
+    "cap": {
+      "it": "In uniforme da Rivoluzione Americana",
+      "en": "Dressed up in Revolutionary War uniforms"
+    },
+    "t": "14:25",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94811,
+    "lon": -75.14571
+  },
+  {
+    "id": "u12_philly",
+    "day": 2,
+    "cap": {
+      "it": "Davanti a Independence Hall",
+      "en": "Outside Independence Hall"
+    },
+    "t": "17:14",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94972,
+    "lon": -75.14984
+  },
+  {
+    "id": "u13_rocky",
+    "day": 2,
+    "cap": {
+      "it": "Sulla scalinata di Rocky al Philadelphia Museum of Art",
+      "en": "On the Rocky Steps at the Philadelphia Museum of Art"
+    },
+    "t": "18:33",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.96512,
+    "lon": -75.18037
+  },
+  {
+    "id": "u14_cyclo",
+    "day": 2,
+    "cap": {
+      "it": "Davanti al ciclorama della battaglia di Gettysburg",
+      "en": "In front of the Gettysburg Battlefield Cyclorama"
+    },
+    "t": "09:40",
+    "w": 1800,
+    "h": 1012,
+    "lat": 39.81155,
+    "lon": -77.22579
+  },
+  {
+    "id": "u15_gettys",
+    "day": 2,
+    "cap": {
+      "it": "Le colline del campo di battaglia di Gettysburg",
+      "en": "Overlooking the rolling hills of Gettysburg"
+    },
+    "t": "14:12",
+    "w": 1800,
+    "h": 768,
+    "lat": 39.79247,
+    "lon": -77.23673
+  },
+  {
+    "id": "u16_niag_dawn",
+    "day": 3,
+    "cap": {
+      "it": "L’alba dorata sulla nebbia di Horseshoe Falls",
+      "en": "Golden sunrise over the mist of Horseshoe Falls"
+    },
+    "t": "07:17",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.07949,
+    "lon": -79.08221
+  },
+  {
+    "id": "u17_niag_boat",
+    "day": 3,
+    "cap": {
+      "it": "In poncho rosso sul battello sotto le cascate",
+      "en": "In red ponchos aboard the boat beneath the falls"
+    },
+    "t": "10:22",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.08571,
+    "lon": -79.07199
+  },
+  {
+    "id": "u18_niag_fam",
+    "day": 3,
+    "cap": {
+      "it": "Tutta la famiglia affacciata sul salto d’acqua",
+      "en": "The whole family overlooking the falls"
+    },
+    "t": "11:17",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.08238,
+    "lon": -79.07765
+  },
+  {
+    "id": "u19_niag_wide",
+    "day": 3,
+    "cap": {
+      "it": "L’arco imponente delle Horseshoe Falls",
+      "en": "The sweeping curve of Horseshoe Falls"
+    },
+    "t": "11:25",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.08109,
+    "lon": -79.07821
+  },
+  {
+    "id": "u20_niag_brg",
+    "day": 3,
+    "cap": {
+      "it": "Sul ponte tra Stati Uniti e Canada",
+      "en": "On the bridge between the US and Canada"
+    },
+    "t": "15:34",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.09045,
+    "lon": -79.06818
+  },
+  {
+    "id": "u21_niag_cave",
+    "day": 3,
+    "cap": {
+      "it": "Fradici e felici in poncho giallo a Cave of the Winds",
+      "en": "Soaked and smiling in yellow ponchos at Cave of the Winds"
+    },
+    "t": "17:11",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.08384,
+    "lon": -79.07153
+  },
+  {
+    "id": "u22_niag_deck",
+    "day": 3,
+    "cap": {
+      "it": "Sulle passerelle di legno fin sotto Bridal Veil Falls",
+      "en": "On the wooden decks right beneath Bridal Veil Falls"
+    },
+    "t": "17:22",
+    "w": 1012,
+    "h": 1800,
+    "lat": 43.0836,
+    "lon": -79.07107
+  },
+  {
+    "id": "u23_niag_fw",
+    "day": 3,
+    "cap": {
+      "it": "Fuochi d’artificio sulle cascate illuminate",
+      "en": "Fireworks bursting over the illuminated falls"
+    },
+    "t": "22:03",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.08786,
+    "lon": -79.07449
+  },
+  {
+    "id": "u24_jfk",
+    "day": 4,
+    "cap": {
+      "it": "La limousine presidenziale di JFK all’Henry Ford Museum",
+      "en": "JFK’s presidential limousine at the Henry Ford Museum"
+    },
+    "t": "15:02",
+    "w": 1800,
+    "h": 1350,
+    "lat": 42.30374,
+    "lon": -83.23345
+  },
+  {
+    "id": "u25_loco",
+    "day": 4,
+    "cap": {
+      "it": "Davanti alla gigantesca locomotiva a vapore Allegheny",
+      "en": "In front of the colossal Allegheny steam locomotive"
+    },
+    "t": "15:52",
+    "w": 1350,
+    "h": 1800,
+    "lat": 42.30411,
+    "lon": -83.23282
+  },
+  {
+    "id": "u26_chiriv",
+    "day": 4,
+    "cap": {
+      "it": "In battello sul Chicago River tra i grattacieli",
+      "en": "Architecture cruise along the Chicago River"
+    },
+    "t": "15:47",
+    "w": 1350,
+    "h": 1800,
+    "lat": 41.88903,
+    "lon": -87.62418
+  },
+  {
+    "id": "u27_cyber",
+    "day": 4,
+    "cap": {
+      "it": "Incontro con un Tesla Cybertruck nero a Chicago",
+      "en": "Spotting a black Tesla Cybertruck in Chicago"
+    },
+    "t": "17:54",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.89675,
+    "lon": -87.61783
+  },
+  {
+    "id": "u28_chisky",
+    "day": 4,
+    "cap": {
+      "it": "Lo skyline di Chicago dal Lago Michigan",
+      "en": "The Chicago skyline across Lake Michigan"
+    },
+    "t": "18:16",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.89106,
+    "lon": -87.60702
+  },
+  {
+    "id": "u29_bean",
+    "day": 4,
+    "cap": {
+      "it": "Sotto il Bean (Cloud Gate) di sera",
+      "en": "Under The Bean (Cloud Gate) at night"
+    },
+    "t": "21:57",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.88262,
+    "lon": -87.62353
+  },
+  {
+    "id": "u30_millen",
+    "day": 4,
+    "cap": {
+      "it": "Sul ponte sopra Millennium Park",
+      "en": "Crossing the bridge over Millennium Park"
+    },
+    "t": "09:33",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.86937,
+    "lon": -87.62219
+  },
+  {
+    "id": "u31_buck",
+    "day": 4,
+    "cap": {
+      "it": "Davanti alla Buckingham Fountain",
+      "en": "In front of Buckingham Fountain"
+    },
+    "t": "14:40",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.87616,
+    "lon": -87.61848
+  },
+  {
+    "id": "u32_chint",
+    "day": 4,
+    "cap": {
+      "it": "Chicago dall’alto di notte",
+      "en": "Chicago’s skyline glowing below at night"
+    },
+    "t": "20:55",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.8985,
+    "lon": -87.62405
+  },
+  {
+    "id": "u33_diner",
+    "day": 5,
+    "cap": {
+      "it": "Colazione in un vero diner americano anni ’50",
+      "en": "Breakfast inside a classic 1950s American diner"
+    },
+    "t": "10:48",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.18913,
+    "lon": -89.27764
+  },
+  {
+    "id": "u34_sioux",
+    "day": 5,
+    "cap": {
+      "it": "Tramonto sulle cascate di Sioux Falls",
+      "en": "Sunset by the cascades of Sioux Falls"
+    },
+    "t": "20:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.5562,
+    "lon": -96.7228
+  },
+  {
+    "id": "u35_badl",
+    "day": 5,
+    "cap": {
+      "it": "Tra le formazioni scolpite delle Badlands",
+      "en": "Among the sculpted spires of Badlands National Park"
+    },
+    "t": "14:28",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u36_bison1",
+    "day": 5,
+    "cap": {
+      "it": "Un bisonte solitario nella prateria del South Dakota",
+      "en": "A lone bison crossing the South Dakota prairie"
+    },
+    "t": "15:46",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.88448,
+    "lon": -102.23884
+  },
+  {
+    "id": "u37_rushf",
+    "day": 5,
+    "cap": {
+      "it": "Tutta la famiglia sotto il Monte Rushmore",
+      "en": "The whole family beneath Mount Rushmore"
+    },
+    "t": "19:22",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u38_rushfl",
+    "day": 5,
+    "cap": {
+      "it": "L’Avenue of Flags verso i volti di granito al tramonto",
+      "en": "The Avenue of Flags leading to Mount Rushmore at dusk"
+    },
+    "t": "20:34",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.87652,
+    "lon": -103.45516
+  },
+  {
+    "id": "u39_crazy",
+    "day": 5,
+    "cap": {
+      "it": "Davanti al Crazy Horse Memorial",
+      "en": "In front of the Crazy Horse Memorial"
+    },
+    "t": "10:16",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.82814,
+    "lon": -103.63116
+  },
+  {
+    "id": "u40_sylvsw",
+    "day": 5,
+    "cap": {
+      "it": "Bagno rinfrescante a Sylvan Lake nelle Black Hills",
+      "en": "Cooling off in Sylvan Lake in the Black Hills"
+    },
+    "t": "15:50",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.84734,
+    "lon": -103.56339
+  },
+  {
+    "id": "u41_sylvan",
+    "day": 5,
+    "cap": {
+      "it": "Gli aghi di granito riflessi in Sylvan Lake",
+      "en": "Granite spires reflected across Sylvan Lake"
+    },
+    "t": "17:43",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.84372,
+    "lon": -103.56132
+  },
+  {
+    "id": "u42_bear",
+    "day": 6,
+    "cap": {
+      "it": "Un orso nero avvistato lungo la strada nel Wyoming",
+      "en": "A wild black bear spotted by the roadside in Wyoming"
+    },
+    "t": "12:53",
+    "w": 1350,
+    "h": 1800,
+    "lat": 44.76824,
+    "lon": -107.43993
+  },
+  {
+    "id": "u43_rodeo",
+    "day": 6,
+    "cap": {
+      "it": "Serata al Cody Nite Rodeo",
+      "en": "Evening at the Cody Nite Rodeo"
+    },
+    "t": "21:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.51438,
+    "lon": -109.11035
+  },
+  {
+    "id": "u44_wthumb",
+    "day": 6,
+    "cap": {
+      "it": "Le acque turchesi di West Thumb Geyser Basin",
+      "en": "Turquoise thermal pools at West Thumb Geyser Basin"
+    },
+    "t": "16:59",
+    "w": 1800,
+    "h": 1012,
+    "lat": 44.41829,
+    "lon": -110.57205
+  },
+  {
+    "id": "u45_prism1",
+    "day": 6,
+    "cap": {
+      "it": "Le venature dorate del Grand Prismatic Spring",
+      "en": "Golden runoff channels at Grand Prismatic Spring"
+    },
+    "t": "18:53",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.52531,
+    "lon": -110.83718
+  },
+  {
+    "id": "u46_prism2",
+    "day": 6,
+    "cap": {
+      "it": "Davanti ai colori irreali del Grand Prismatic",
+      "en": "In front of Grand Prismatic Spring’s unreal colors"
+    },
+    "t": "19:02",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.52573,
+    "lon": -110.83821
+  },
+  {
+    "id": "u47_bisonrd",
+    "day": 6,
+    "cap": {
+      "it": "Ingorgo di bisonti sulla strada di Yellowstone",
+      "en": "Classic Yellowstone bison traffic jam right on the road"
+    },
+    "t": "20:17",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.67917,
+    "lon": -110.48836
+  },
+  {
+    "id": "u48_norris",
+    "day": 6,
+    "cap": {
+      "it": "Sorgente bollente tra alberi pietrificati a Norris",
+      "en": "Steaming sapphire pool among bleached trees at Norris"
+    },
+    "t": "11:05",
+    "w": 1800,
+    "h": 1012,
+    "lat": 44.72313,
+    "lon": -110.70398
+  },
+  {
+    "id": "u49_mammoth",
+    "day": 6,
+    "cap": {
+      "it": "Sulle terrazze bianche di Mammoth Hot Springs",
+      "en": "At the travertine terraces of Mammoth Hot Springs"
+    },
+    "t": "12:35",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.9672,
+    "lon": -110.706
+  },
+  {
+    "id": "u50_lfalls",
+    "day": 6,
+    "cap": {
+      "it": "Davanti alle Lower Falls del Grand Canyon dello Yellowstone",
+      "en": "In front of Lower Falls at the Grand Canyon of the Yellowstone"
+    },
+    "t": "19:09",
+    "w": 1800,
+    "h": 1436,
+    "lat": 44.71986,
+    "lon": -110.49022
+  },
+  {
+    "id": "u51_teton1",
+    "day": 7,
+    "cap": {
+      "it": "Le vette seghettate del Grand Teton al mattino",
+      "en": "The jagged peaks of the Grand Teton range in morning light"
+    },
+    "t": "08:52",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.71425,
+    "lon": -110.72777
+  },
+  {
+    "id": "u52_jenny",
+    "day": 7,
+    "cap": {
+      "it": "Jenny Lake specchio perfetto delle montagne",
+      "en": "Jenny Lake mirroring the Teton peaks"
+    },
+    "t": "09:33",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.76797,
+    "lon": -110.71761
+  },
+  {
+    "id": "u53_jennyf",
+    "day": 7,
+    "cap": {
+      "it": "Sul muretto di pietra affacciato su Jenny Lake",
+      "en": "Perched on the stone wall overlooking Jenny Lake"
+    },
+    "t": "09:36",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.76758,
+    "lon": -110.71755
+  },
+  {
+    "id": "u54_jacksf",
+    "day": 7,
+    "cap": {
+      "it": "Tutta la famiglia lungo le sponde di Jackson Lake",
+      "en": "All together along the shore of Jackson Lake"
+    },
+    "t": "11:39",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u55_snake",
+    "day": 7,
+    "cap": {
+      "it": "Lo Snake River Overlook (la vista di Ansel Adams)",
+      "en": "Snake River Overlook — the classic Ansel Adams view"
+    },
+    "t": "14:45",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.75435,
+    "lon": -110.62375
+  },
+  {
+    "id": "u56_slc",
+    "day": 7,
+    "cap": {
+      "it": "Sosta serale al Tabernacolo di Salt Lake City",
+      "en": "Evening stop inside Salt Lake City’s Tabernacle"
+    },
+    "t": "20:58",
+    "w": 1800,
+    "h": 1350,
+    "lat": 40.77231,
+    "lon": -111.8928
+  },
+  {
+    "id": "u57_barch",
+    "day": 8,
+    "cap": {
+      "it": "Incorniciati da un arco naturale su Bryce Canyon",
+      "en": "Framed through a natural red-rock arch over Bryce Canyon"
+    },
+    "t": "16:42",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.60542,
+    "lon": -112.15474
+  },
+  {
+    "id": "u58_bhoodoo",
+    "day": 8,
+    "cap": {
+      "it": "L’anfiteatro di pinnacoli lungo il Navajo Loop",
+      "en": "Orange hoodoo amphitheater along the Navajo Loop"
+    },
+    "t": "17:09",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.60783,
+    "lon": -112.16244
+  },
+  {
+    "id": "u59_bwall",
+    "day": 8,
+    "cap": {
+      "it": "Tra le pareti verticali di Wall Street e i pini giganti",
+      "en": "Walking between the towering walls of Wall Street"
+    },
+    "t": "19:25",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.62031,
+    "lon": -112.16632
+  },
+  {
+    "id": "u60_bsunset",
+    "day": 8,
+    "cap": {
+      "it": "Tramonto infuocato sull’anfiteatro di Bryce Canyon",
+      "en": "Crimson sunset glowing over Bryce Canyon"
+    },
+    "t": "20:31",
+    "w": 1800,
+    "h": 1012,
+    "lat": 37.60567,
+    "lon": -112.15757
+  },
+  {
+    "id": "u61_bdawn",
+    "day": 8,
+    "cap": {
+      "it": "Alba alle 6:50 sul bordo del canyon",
+      "en": "Sunrise at 6:50 AM on the canyon rim"
+    },
+    "t": "06:51",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.60569,
+    "lon": -112.15752
+  },
+  {
+    "id": "u62_powell1",
+    "day": 8,
+    "cap": {
+      "it": "Dentro i canyon rossi sommersi di Lake Powell",
+      "en": "Cruising inside the submerged red-rock canyons of Lake Powell"
+    },
+    "t": "16:07",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.95033,
+    "lon": -111.43767
+  },
+  {
+    "id": "u63_jetski",
+    "day": 8,
+    "cap": {
+      "it": "A tutta velocità in moto d’acqua su Lake Powell",
+      "en": "Full throttle on jet skis across Lake Powell"
+    },
+    "t": "16:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.94873,
+    "lon": -111.43676
+  },
+  {
+    "id": "u64_powell2",
+    "day": 8,
+    "cap": {
+      "it": "Sosta bagno in una baia tranquilla tra le rocce",
+      "en": "Swimming break in a quiet red-rock cove"
+    },
+    "t": "18:35",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.96214,
+    "lon": -111.39671
+  },
+  {
+    "id": "u65_gc1",
+    "day": 9,
+    "cap": {
+      "it": "Il fiume Colorado in fondo all’abisso del Grand Canyon",
+      "en": "The Colorado River winding deep inside the Grand Canyon"
+    },
+    "t": "13:40",
+    "w": 1800,
+    "h": 1012,
+    "lat": 36.03859,
+    "lon": -111.83738
+  },
+  {
+    "id": "u66_gcfam",
+    "day": 9,
+    "cap": {
+      "it": "Sul South Rim sotto grandi nuvole estive",
+      "en": "On the South Rim under dramatic summer clouds"
+    },
+    "t": "15:59",
+    "w": 1800,
+    "h": 1012,
+    "lat": 36.06154,
+    "lon": -112.10811
+  },
+  {
+    "id": "u67_gcgold",
+    "day": 9,
+    "cap": {
+      "it": "Luce dorata del tardo pomeriggio sulle pareti del canyon",
+      "en": "Late-afternoon light sculpting the canyon walls"
+    },
+    "t": "17:38",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.05824,
+    "lon": -112.13662
+  },
+  {
+    "id": "u68_gcdawn",
+    "day": 9,
+    "cap": {
+      "it": "Sveglia prima dell’alba per scendere nel canyon",
+      "en": "Pre-dawn start heading down into the canyon"
+    },
+    "t": "05:44",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.05899,
+    "lon": -112.14663
+  },
+  {
+    "id": "u69_gctrail",
+    "day": 9,
+    "cap": {
+      "it": "I tornanti di roccia rossa lungo il sentiero",
+      "en": "Descending the red-rock switchbacks into the gorge"
+    },
+    "t": "07:10",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.06307,
+    "lon": -112.14021
+  },
+  {
+    "id": "u70_r66",
+    "day": 9,
+    "cap": {
+      "it": "Sosta sulla mitica Route 66 a Williams, Arizona",
+      "en": "Classic stop along historic Route 66 in Williams, Arizona"
+    },
+    "t": "15:29",
+    "w": 1800,
+    "h": 1350,
+    "lat": 35.25277,
+    "lon": -112.18408
+  },
+  {
+    "id": "u71_desert",
+    "day": 9,
+    "cap": {
+      "it": "Strada dritta nel deserto al tramonto verso il Nevada",
+      "en": "Open desert highway at golden hour heading for Nevada"
+    },
+    "t": "19:10",
+    "w": 1800,
+    "h": 1350,
+    "lat": 35.44919,
+    "lon": -114.29661
+  },
+  {
+    "id": "u72_caesar",
+    "day": 10,
+    "cap": {
+      "it": "Arrivo di mezzanotte al Caesars Palace",
+      "en": "Midnight arrival at Caesars Palace"
+    },
+    "t": "00:07",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.11628,
+    "lon": -115.17481
+  },
+  {
+    "id": "u73_strip",
+    "day": 10,
+    "cap": {
+      "it": "Passeggiata lungo la Strip di Las Vegas",
+      "en": "Strolling the Las Vegas Strip"
+    },
+    "t": "12:55",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.11754,
+    "lon": -115.172
+  },
+  {
+    "id": "u74_venet",
+    "day": 10,
+    "cap": {
+      "it": "I canali al coperto del Venetian",
+      "en": "Inside The Venetian’s indoor Grand Canal"
+    },
+    "t": "15:47",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.12261,
+    "lon": -115.1692
+  },
+  {
+    "id": "u75_fremont",
+    "day": 10,
+    "cap": {
+      "it": "Sotto la volta luminosa di Fremont Street",
+      "en": "Under the neon canopy of Fremont Street"
+    },
+    "t": "20:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.17058,
+    "lon": -115.14421
+  },
+  {
+    "id": "u76_vegas",
+    "day": 10,
+    "cap": {
+      "it": "Welcome to Fabulous Downtown Las Vegas",
+      "en": "Welcome to Fabulous Downtown Las Vegas"
+    },
+    "t": "21:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.16927,
+    "lon": -115.14101
+  },
+  {
+    "id": "u77_peggy",
+    "day": 11,
+    "cap": {
+      "it": "Sosta nel Mojave da Peggy Sue’s 50’s Diner",
+      "en": "Mojave Desert pit stop at Peggy Sue’s 50’s Diner"
+    },
+    "t": "10:49",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.90136,
+    "lon": -116.8833
+  },
+  {
+    "id": "u78_dodgers",
+    "day": 11,
+    "cap": {
+      "it": "Partita dei Dodgers allo stadio di Los Angeles",
+      "en": "Catching a Dodgers game at Dodger Stadium"
+    },
+    "t": "21:54",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.07397,
+    "lon": -118.23916
+  },
+  {
+    "id": "u79_dodgfam",
+    "day": 11,
+    "cap": {
+      "it": "Tutti fuori dal Dodger Stadium a fine partita",
+      "en": "All together outside Dodger Stadium after the game"
+    },
+    "t": "22:19",
+    "w": 1350,
+    "h": 1800,
+    "lat": 34.07499,
+    "lon": -118.23929
+  },
+  {
+    "id": "u80_smonica",
+    "day": 11,
+    "cap": {
+      "it": "Sulla spiaggia di Santa Monica con il Pier sullo sfondo",
+      "en": "On Santa Monica Beach with the Pier ferris wheel behind"
+    },
+    "t": "12:28",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.01154,
+    "lon": -118.50123
+  },
+  {
+    "id": "u81_r66end",
+    "day": 11,
+    "cap": {
+      "it": "Route 66 — End of the Trail sul molo di Santa Monica!",
+      "en": "Route 66 — End of the Trail on Santa Monica Pier!"
+    },
+    "t": "12:48",
+    "w": 1350,
+    "h": 1800,
+    "lat": 34.00942,
+    "lon": -118.49731
+  },
+  {
+    "id": "u82_venice",
+    "day": 11,
+    "cap": {
+      "it": "Lo skatepark di Venice Beach tra le palme",
+      "en": "Venice Beach Skatepark framed by California palms"
+    },
+    "t": "15:16",
+    "w": 1800,
+    "h": 1350,
+    "lat": 33.98695,
+    "lon": -118.4754
+  },
+  {
+    "id": "u83_holly1",
+    "day": 11,
+    "cap": {
+      "it": "In cima a Mount Lee, proprio dietro la scritta HOLLYWOOD",
+      "en": "Atop Mount Lee, right behind the HOLLYWOOD sign"
+    },
+    "t": "10:06",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.13454,
+    "lon": -118.32186
+  },
+  {
+    "id": "u84_holly2",
+    "day": 11,
+    "cap": {
+      "it": "Tutta la famiglia sopra Los Angeles dietro l’insegna",
+      "en": "The whole crew overlooking Los Angeles above the sign"
+    },
+    "t": "10:09",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.13455,
+    "lon": -118.32182
+  },
+  {
+    "id": "u85_sbarb",
+    "day": 11,
+    "cap": {
+      "it": "Tramonto sull’oceano dal molo di Santa Barbara",
+      "en": "Ocean sunset from Santa Barbara’s Stearns Wharf"
+    },
+    "t": "18:24",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.40808,
+    "lon": -119.68492
+  },
+  {
+    "id": "u86_aquar",
+    "day": 12,
+    "cap": {
+      "it": "La foresta di kelp al Monterey Bay Aquarium",
+      "en": "The kelp forest at the Monterey Bay Aquarium"
+    },
+    "t": "15:20",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.61866,
+    "lon": -121.90207
+  },
+  {
+    "id": "u87_mont",
+    "day": 12,
+    "cap": {
+      "it": "Sera su Old Fisherman’s Wharf a Monterey",
+      "en": "Evening along Monterey’s Old Fisherman’s Wharf"
+    },
+    "t": "19:57",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.60395,
+    "lon": -121.89311
+  },
+  {
+    "id": "u88_redwood",
+    "day": 12,
+    "cap": {
+      "it": "Sotto le sequoie giganti della costa californiana",
+      "en": "Beneath towering California coastal redwoods"
+    },
+    "t": "10:19",
+    "w": 1160,
+    "h": 1800,
+    "lat": 37.1703,
+    "lon": -122.2234
+  },
+  {
+    "id": "u89_gg1",
+    "day": 12,
+    "cap": {
+      "it": "Il Golden Gate Bridge intero sotto un cielo perfetto",
+      "en": "The full span of the Golden Gate Bridge under clear blue sky"
+    },
+    "t": "10:51",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.80856,
+    "lon": -122.47062
+  },
+  {
+    "id": "u90_ggbike",
+    "day": 12,
+    "cap": {
+      "it": "In bicicletta attraverso il Golden Gate Bridge",
+      "en": "Biking across the Golden Gate Bridge"
+    },
+    "t": "11:27",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.82948,
+    "lon": -122.47952
+  },
+  {
+    "id": "u91_sailor",
+    "day": 12,
+    "cap": {
+      "it": "Accanto alla statua del Lone Sailor a Vista Point",
+      "en": "Beside the Lone Sailor statue at Vista Point"
+    },
+    "t": "11:50",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.83263,
+    "lon": -122.47992
+  },
+  {
+    "id": "u92_ggfam",
+    "day": 12,
+    "cap": {
+      "it": "Tutta la famiglia a Battery Spencer con il Golden Gate e San Francisco",
+      "en": "The whole family at Battery Spencer overlooking the Golden Gate & San Francisco"
+    },
+    "t": "15:47",
+    "w": 1800,
+    "h": 1012,
+    "lat": 37.82746,
+    "lon": -122.48187
+  },
+  {
+    "id": "u93_alcatr",
+    "day": 12,
+    "cap": {
+      "it": "L’isola di Alcatraz in mezzo alla baia",
+      "en": "Alcatraz Island in the middle of San Francisco Bay"
+    },
+    "t": "16:00",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.82773,
+    "lon": -122.4815
+  },
+  {
+    "id": "u94_home",
+    "day": 12,
+    "cap": {
+      "it": "Si rientra a casa dopo 30 giorni dall’Atlantico al Pacifico",
+      "en": "Flying home after 30 days from the Atlantic to the Pacific"
+    },
+    "t": "16:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.61291,
+    "lon": -122.38767
+  }
+]

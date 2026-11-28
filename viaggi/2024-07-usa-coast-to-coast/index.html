@@ -1,0 +1,2846 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<title>USA Coast to Coast, estate 2024</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Trenta giorni on the road da Washington a San Francisco: Filadelfia, Niagara, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce, Lake Powell, Grand Canyon, Las Vegas, Los Angeles e il Golden Gate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+/* ==========================================================================
+   SALBER — Editorial Travel Journal Stylesheet (shared across all albums)
+   ========================================================================== */
+:root {
+  --bg: #F5F0E8;
+  --bg-soft: #EDE6DA;
+  --surface: #FAF7F2;
+  --ink: #171614;
+  --ink-muted: #655F56;
+  --ink-subtle: #8A8378;
+  --obsidian: #0D0F0E;
+  --obsidian-soft: #171A18;
+  --brass: #B8824A;
+  --brass-light: #D9A971;
+  --slate: #2B5B6E;
+  --line: rgba(23, 22, 20, 0.11);
+  --shadow-sm: 0 4px 20px rgba(15, 14, 12, 0.06);
+  --shadow-lg: 0 24px 64px rgba(15, 14, 12, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --topbar-h: 66px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* ---------- Adaptive Floating Glass Header ---------- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 900;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+}
+
+.topbar--hero {
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0.62) 0%, rgba(13, 15, 14, 0) 100%);
+  color: #FAF7F2;
+}
+
+.topbar--solid {
+  background: rgba(245, 240, 232, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.topbar__inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 169, 113, 0.55);
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.topbar--solid .back-pill { border-color: var(--line); }
+.back-pill:hover { background: rgba(184, 130, 74, 0.16); transform: translateX(-2px); }
+
+.topbar__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#daynav {
+  list-style: none;
+  margin: 0;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+}
+#daynav::-webkit-scrollbar { display: none; }
+
+#daynav a {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 7px 11px;
+  border-radius: 999px;
+  opacity: 0.76;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+#daynav a:hover, #daynav a.on { opacity: 1; }
+.topbar--hero #daynav a.on { background: rgba(255, 255, 255, 0.18); }
+.topbar--solid #daynav a.on { background: rgba(23, 22, 20, 0.08); }
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.view-toggle, .lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(13, 15, 14, 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.topbar--solid .view-toggle,
+.topbar--solid .lang {
+  border-color: var(--line);
+  background: rgba(23, 22, 20, 0.05);
+}
+
+.view-toggle button, .lang button {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  opacity: 0.76;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), opacity 0.2s;
+}
+
+.view-toggle button[aria-pressed="true"],
+.lang button[aria-pressed="true"] {
+  opacity: 1;
+  background: #FAF7F2;
+  color: var(--obsidian);
+}
+
+.topbar--solid .view-toggle button[aria-pressed="true"],
+.topbar--solid .lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #FAF7F2;
+}
+
+/* ---------- Full-Bleed Hero Highlights Carousel ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 94svh;
+  min-height: 620px;
+  max-height: 960px;
+  background: var(--obsidian);
+  color: #FAF7F2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.slides { position: absolute; inset: 0; z-index: 1; }
+
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.85s var(--ease), transform 7.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.slides img.on {
+  opacity: 1;
+  transform: scale(1.0);
+  z-index: 2;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(10, 12, 11, 0.46) 0%, rgba(10, 12, 11, 0.08) 34%, rgba(10, 12, 11, 0.56) 66%, rgba(10, 12, 11, 0.92) 100%),
+    radial-gradient(ellipse at 18% 82%, rgba(10, 12, 11, 0.42) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.hero .inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(28px, 4.5vh, 48px);
+}
+
+.hero__topgrid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.hero__copy { max-width: 780px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.82);
+  margin: 0 0 14px;
+}
+
+.eyebrow a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(217, 169, 113, 0.7);
+}
+.eyebrow a:hover { color: var(--brass-light); }
+
+.sechead .eyebrow { color: var(--ink-muted); }
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 7.6vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  color: #FAF7F2;
+}
+
+.hero h1.long { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+
+.hero .sub {
+  font-weight: 300;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(250, 247, 242, 0.88);
+  margin: 0;
+  max-width: 58ch;
+}
+
+.hctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(13, 15, 14, 0.56);
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.hctl > button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: #FAF7F2;
+  transition: background 0.2s;
+}
+.hctl > button:hover { background: rgba(255, 255, 255, 0.16); }
+
+.hdots { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; }
+.hdots button {
+  width: 7px; height: 7px; border-radius: 999px;
+  background: rgba(250, 247, 242, 0.36);
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+.hdots button.on { width: 22px; background: var(--brass-light); }
+
+.hcount {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(250, 247, 242, 0.86);
+  padding: 0 4px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 38px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(250, 247, 242, 0.22);
+}
+
+.facts div span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.68);
+  margin-bottom: 4px;
+}
+
+.facts div b {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: #FAF7F2;
+  line-height: 1.1;
+}
+
+/* ---------- Layout & Route Atlas Band ---------- */
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.atlas-band {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+#percorso {
+  padding-block: clamp(48px, 6.5vw, 88px);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+.sechead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(26px, 3.5vw, 44px);
+}
+
+.sechead h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sechead .mapintro {
+  max-width: 48ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.mapgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.mapbox {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #DCE5E6;
+  min-height: 540px;
+  box-shadow: var(--shadow-sm);
+}
+
+#lmap { width: 100%; height: 100%; min-height: 540px; }
+#lmap.lmap--editorial .leaflet-tile-pane {
+  filter: sepia(0.14) saturate(0.80) contrast(0.97) brightness(1.01);
+}
+
+.mapmode {
+  position: absolute;
+  top: 16px; right: 16px;
+  z-index: 450;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.mapmode button {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.mapmode button[aria-pressed="true"] { background: var(--ink); color: #FAF7F2; }
+
+.pin {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--obsidian);
+  color: #FAF7F2;
+  border: 2px solid #FAF7F2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.pin.on {
+  background: var(--brass);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 5px rgba(184, 130, 74, 0.28), 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-tooltip.plabel {
+  background: var(--obsidian);
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.18);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+.leaflet-tooltip.plabel::before { display: none; }
+
+/* SVG Fallback Map */
+svg.map { width: 100%; height: auto; display: block; background: #E9E2D4; }
+svg.map .land { fill: #E9E2D4; }
+svg.map .sea { fill: #CFE0E5; }
+svg.map .route { fill: none; stroke: var(--brass); stroke-width: 4; stroke-linecap: round; }
+svg.map .stop { cursor: pointer; }
+svg.map .stop .halo { fill: var(--brass); opacity: 0; }
+svg.map .stop.on .halo { opacity: 0.22; }
+svg.map .stop .dot { fill: var(--obsidian); stroke: #FAF7F2; stroke-width: 2; }
+svg.map .stop.on .dot { fill: var(--brass); }
+svg.map .stop .n { fill: #FAF7F2; font: 500 11px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+svg.map .stop .nm { fill: var(--ink); font: 500 12px var(--font-sans); }
+.legend { display: flex; justify-content: space-between; padding: 10px 14px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); background: var(--surface); border-top: 1px solid var(--line); }
+
+/* Right Stop Panel + Stop Rail + Stats */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card .body {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card .when {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 10px;
+}
+
+.card p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.card a.go {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(43, 91, 110, 0.4);
+  transition: color 0.2s, border-color 0.2s;
+}
+.card a.go:hover { color: var(--brass); border-bottom-color: var(--brass); }
+
+.stop-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.stop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.stop-chip:hover { border-color: var(--brass); color: var(--ink); }
+.stop-chip.on { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stats div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stats b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.stats span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+/* ---------- Editorial Day Chapters (Story Mode) ---------- */
+#giorni { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 96px); }
+
+section.day {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.85fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: start;
+  padding-block: clamp(52px, 6.5vw, 88px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+section.day:last-child { border-bottom: 0; }
+
+.story {
+  position: sticky;
+  top: calc(var(--topbar-h) + 28px);
+}
+
+.story .num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 5.5vw, 4.8rem);
+  line-height: 0.85;
+  color: var(--brass);
+  margin-bottom: 14px;
+}
+
+.story .date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 10px;
+}
+
+.story h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+
+.story p {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+}
+.story p:first-of-type { color: var(--ink); }
+
+.story .where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.story .where span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+/* 12-Col Asymmetric Magazine Photo Spread */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wall figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: pointer;
+  grid-column: span 6;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.wall figure.big { grid-column: span 12; }
+.wall figure:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+.wall figure img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.wall figure.big img { aspect-ratio: 16 / 9; }
+.wall figure.p img { aspect-ratio: 4 / 5; }
+.wall figure.sq img { aspect-ratio: 1 / 1; }
+.wall figure:hover img { transform: scale(1.035); }
+
+.wall figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0) 0%, rgba(13, 15, 14, 0.80) 100%);
+  color: #FAF7F2;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.wall figure:hover figcaption,
+.wall figure:focus-visible figcaption,
+.wall figure.big figcaption { opacity: 1; }
+
+/* Contact Sheet Gallery Mode */
+.gallery-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  margin-bottom: 28px;
+}
+
+.gallery-toolbar h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin: 0;
+}
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.filter-pill.on { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.contact-grid figure { grid-column: span 1 !important; }
+.contact-grid figure img { aspect-ratio: 4 / 3 !important; }
+
+/* ---------- Cinema Lightbox with Filmstrip ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 12, 11, 0.96);
+  color: #FAF7F2;
+  backdrop-filter: blur(20px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 18px clamp(16px, 3vw, 36px) 16px;
+  gap: 12px;
+}
+
+.lb__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lb__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(250, 247, 242, 0.76);
+}
+.lb__counter { color: var(--brass-light); }
+
+.lb__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lb__close:hover { background: rgba(255, 255, 255, 0.14); }
+.lb__close kbd { font-family: var(--font-mono); font-size: 0.62rem; opacity: 0.6; }
+
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb__fig {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+#lbimg {
+  max-width: 100%;
+  max-height: calc(100vh - 215px);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+#lbcap {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-style: italic;
+  color: rgba(250, 247, 242, 0.94);
+  text-align: center;
+  max-width: 68ch;
+}
+
+.lb__arrow {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 247, 242, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  font-size: 1.2rem;
+}
+.lb__arrow:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--brass-light); }
+
+.lb__stripwrap { display: flex; justify-content: center; overflow: hidden; }
+.lb__strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 6px 4px;
+  scrollbar-width: none;
+}
+.lb__strip::-webkit-scrollbar { display: none; }
+
+.strip-thumb {
+  flex: 0 0 64px;
+  height: 44px;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0.45;
+  border: 2px solid transparent;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.strip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.strip-thumb:hover { opacity: 0.85; }
+.strip-thumb.on { opacity: 1; border-color: var(--brass-light); transform: translateY(-2px); }
+
+/* ---------- Footer ---------- */
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 36px clamp(20px, 4vw, 56px);
+}
+
+footer.site-footer .wrap {
+  padding-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+#footertext {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+footer.site-footer a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--brass);
+  padding-bottom: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .mapgrid { grid-template-columns: 1fr; }
+  .mapbox, #lmap { min-height: 420px; }
+  section.day { grid-template-columns: 1fr; }
+  .story { position: static; }
+}
+
+@media (max-width: 720px) {
+  :root { --topbar-h: 60px; }
+  .topbar__inner { padding: 0 12px; gap: 8px; }
+  .topbar__nav { display: none; }
+  .back-pill { padding: 6px 10px; font-size: 0.64rem; letter-spacing: 0.06em; }
+  .view-toggle button, .lang button { padding: 5px 8px; font-size: 0.62rem; }
+  .wall figure, .wall figure.big { grid-column: span 12; }
+  .wall figcaption { opacity: 1; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage { grid-template-columns: 1fr; position: relative; }
+  .lb__arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    z-index: 4; width: 38px; height: 38px;
+    background: rgba(13, 15, 14, 0.72);
+  }
+  #lbprev { left: 4px; }
+  #lbnext { right: 4px; }
+  .lb__close kbd { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<header class="topbar topbar--hero" id="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../" class="back-pill" id="backlink" data-t="allTripsShort">← Viaggi</a>
+
+    <nav class="topbar__nav" aria-label="Giorni" data-ta="aria-label:days">
+      <ul id="daynav">
+        <li><a href="#percorso" class="on" data-t="route">Percorso</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar__right">
+      <div class="view-toggle" role="group" aria-label="Modalità vista">
+        <button type="button" data-mode="story" aria-pressed="true" data-t="storyMode">Racconto</button>
+        <button type="button" data-mode="gallery" aria-pressed="false" data-t="galleryMode">Galleria</button>
+      </div>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides">
+    <img src="foto/u92_ggfam.webp" alt="Tutta la famiglia a Battery Spencer con il Golden Gate Bridge e San Francisco" id="heroimg" class="on" fetchpriority="high">
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="inner">
+    <div class="hero__topgrid">
+      <div class="hero__copy">
+        <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · 19 luglio – 17 agosto 2024 · Dall&#x27;Atlantico al Pacifico</p>
+        <h1 id="herotitle">USA Coast to Coast</h1>
+        <p class="sub" id="herosub">Trenta giorni on the road da Washington a San Francisco: Filadelfia, Niagara, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce, Lake Powell, Grand Canyon, Las Vegas, Los Angeles e il Golden Gate.</p>
+      </div>
+      <div class="hctl" id="hctl" hidden>
+        <button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button>
+        <div class="hdots" id="hdots"></div>
+        <span class="hcount" id="hcount">01 / 05</span>
+        <button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button>
+      </div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main>
+  <div class="atlas-band">
+    <section class="wrap" id="percorso">
+      <div class="sechead">
+        <div>
+          <p class="eyebrow" data-t="theRoute">Il percorso</p>
+          <h2 id="maptitle">Da Washington a San Francisco, costa a costa</h2>
+        </div>
+        <p class="mapintro" data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+      </div>
+      <div class="mapgrid">
+        <div class="mapbox">
+          <div id="lmap" hidden></div>
+          <div class="mapmode" id="mapmode" hidden>
+            <button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button>
+            <button type="button" data-l="dark" aria-pressed="false" data-t="darkMap">Scura</button>
+            <button type="button" data-l="sat" aria-pressed="false">Satellite</button>
+          </div>
+          <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
+            <rect class="land" width="760" height="640"/>
+            <path class="sea" id="sea"/>
+            <path class="route" id="route"/>
+            <g id="stops"></g>
+          </svg>
+          <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
+        </div>
+        <div class="panel">
+          <article class="card" id="card" aria-live="polite"></article>
+          <div class="stop-rail" id="stoprail"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="giorni"></div>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto" data-ta="aria-label:photo">
+  <div class="lb__top">
+    <div class="lb__meta">
+      <span class="lb__counter" id="lbcnt">01 / 50</span>
+      <span aria-hidden="true">·</span>
+      <span id="lbmeta"></span>
+    </div>
+    <button type="button" class="lb__close" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close">
+      <span data-t="close">Chiudi</span>
+      <kbd>ESC</kbd>
+    </button>
+  </div>
+  <div class="stage" id="lbstage">
+    <button type="button" class="lb__arrow" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">‹</button>
+    <figure class="lb__fig">
+      <img id="lbimg" alt="">
+      <figcaption id="lbcap"></figcaption>
+    </figure>
+    <button type="button" class="lb__arrow" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">›</button>
+  </div>
+  <div class="lb__stripwrap">
+    <div class="lb__strip" id="lbstrip" role="listbox" aria-label="Miniature"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footertext">Foto di famiglia, 19 luglio – 17 agosto 2024. Percorso stradale ricostruito dai dati delle foto.</p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="../../" data-t="homeLink">Home</a>
+      <a href="../../planner/" data-t="plannerLink">Planner</a>
+      <a href="../../next/" data-t="nextLink">Prossime Mete</a>
+      <a href="../" data-t="allTrips">← Tutti i viaggi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const CFG = {"pagetitle": {"it": "USA Coast to Coast, estate 2024", "en": "USA Coast to Coast, Summer 2024"}, "title": {"it": "USA Coast to Coast", "en": "USA Coast to Coast"}, "dates": {"it": "19 luglio – 17 agosto 2024", "en": "19 July – 17 August 2024"}, "region": {"it": "Dall'Atlantico al Pacifico", "en": "Atlantic to Pacific"}, "hero": "u92_ggfam", "hero_slides": ["u92_ggfam", "u16_niag_dawn", "u47_bisonrd", "u52_jenny", "u60_bsunset", "u67_gcgold"], "heroalt": {"it": "Tutta la famiglia a Battery Spencer con il Golden Gate Bridge e San Francisco", "en": "The whole family at Battery Spencer overlooking the Golden Gate Bridge and San Francisco"}, "sub": {"it": "Trenta giorni on the road da Washington a San Francisco: Filadelfia, Niagara, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce, Lake Powell, Grand Canyon, Las Vegas, Los Angeles e il Golden Gate.", "en": "Thirty days on the road from Washington, D.C. to San Francisco: Philadelphia, Niagara Falls, Chicago, the Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce Canyon, Lake Powell, Grand Canyon, Las Vegas, Los Angeles, and the Golden Gate."}, "maptitle": {"it": "Da Washington a San Francisco, costa a costa", "en": "From Washington, D.C. to San Francisco, coast to coast"}, "footer": {"it": "Foto di famiglia, 19 luglio – 17 agosto 2024. Percorso stradale ricostruito dai dati delle foto.", "en": "Family photos, 19 July – 17 August 2024. Road route rebuilt from the photo data."}, "trip": {"facts": [[{"it": "Giorni", "en": "Days"}, "30"], [{"it": "Tappe", "en": "Stops"}, "14"], [{"it": "Foto scattate", "en": "Photos taken"}, "2.618"], [{"it": "Foto scelte", "en": "Photos picked"}, "94"]], "stats": [["≈ 7.800", {"it": "km su strada", "en": "km by road"}], ["30", {"it": "giorni on the road", "en": "days on the road"}], ["94", {"it": "foto scelte", "en": "photos picked"}], ["12", {"it": "capitoli", "en": "chapters"}]], "frame": [-124.5, 46.5, -73.0, 32.5], "route": [[-77.036, 38.895], [-75.15, 39.95], [-77.231, 39.814], [-79.074, 43.082], [-83.234, 42.303], [-87.623, 41.883], [-96.723, 43.559], [-102.06, 43.8], [-103.459, 43.879], [-109.056, 44.526], [-110.703, 44.65], [-110.722, 43.75], [-111.891, 40.77], [-112.167, 37.608], [-111.456, 36.995], [-112.113, 36.054], [-112.191, 35.249], [-115.173, 36.115], [-118.244, 34.052], [-119.698, 34.42], [-121.895, 36.6], [-122.478, 37.827]], "routeWaypoints": [[-77.036, 38.895], [-75.15, 39.95], [-77.231, 39.814], [-79.074, 43.082], [-83.234, 42.303], [-87.623, 41.883], [-96.723, 43.559], [-102.06, 43.8], [-103.459, 43.879], [-109.056, 44.526], [-110.703, 44.65], [-110.722, 43.75], [-111.891, 40.77], [-112.167, 37.608], [-111.456, 36.995], [-112.113, 36.054], [-115.173, 36.115], [-118.244, 34.052], [-119.698, 34.42], [-121.895, 36.6], [-122.478, 37.827]], "startStop": "dc", "stops": [{"id": "dc", "n": 1, "name": "Washington, D.C.", "lat": 38.89, "lon": -77.036, "lx": 14, "ly": 5, "when": {"it": "19–21 luglio", "en": "19–21 July"}, "photo": "u02_capitol", "go": "g1", "text": {"it": "Si atterra sulla East Coast: Campidoglio, National Mall, Casa Bianca, la vista dalla cima del Washington Monument e Ford’s Theatre.", "en": "Touchdown on the East Coast: the U.S. Capitol, National Mall, White House, views from atop the Washington Monument, and Ford’s Theatre."}}, {"id": "philly", "n": 2, "name": {"it": "Filadelfia & Gettysburg", "en": "Philadelphia & Gettysburg"}, "lat": 39.95, "lon": -75.15, "lx": 14, "ly": -8, "when": {"it": "22–23 luglio", "en": "22–23 July"}, "photo": "u12_philly", "go": "g2", "text": {"it": "Campana della Libertà, Independence Hall, scalinata di Rocky e il giorno dopo il campo di battaglia e il ciclorama di Gettysburg.", "en": "The Liberty Bell, Independence Hall, the Rocky Steps, and the next day the Gettysburg battlefield and Cyclorama."}}, {"id": "niagara", "n": 3, "name": "Niagara Falls", "lat": 43.082, "lon": -79.074, "lx": 14, "ly": -10, "when": {"it": "24 luglio", "en": "24 July"}, "photo": "u16_niag_dawn", "go": "g3", "text": {"it": "L’alba dorata sulla nebbia di Horseshoe Falls, il battello in poncho rosso, le passerelle di Cave of the Winds e i fuochi d’artificio di sera.", "en": "Golden sunrise over Horseshoe Falls mist, the boat ride in red ponchos, Cave of the Winds decks, and fireworks over the illuminated falls."}}, {"id": "detroit", "n": 4, "name": {"it": "Detroit · Henry Ford Museum", "en": "Detroit · Henry Ford Museum"}, "lat": 42.303, "lon": -83.234, "lx": -14, "ly": 16, "when": {"it": "25 luglio", "en": "25 July"}, "photo": "u24_jfk", "go": "g4", "text": {"it": "Sosta a Dearborn tra locomotive colossali, auto presidenziali e storia industriale americana prima di puntare verso il Lago Michigan.", "en": "Stop in Dearborn among colossal locomotives, presidential limousines, and American industrial history before heading toward Lake Michigan."}}, {"id": "chicago", "n": 5, "name": "Chicago", "lat": 41.883, "lon": -87.623, "lx": -75, "ly": 16, "when": {"it": "26–27 luglio", "en": "26–27 July"}, "photo": "u28_chisky", "go": "g4", "text": {"it": "Due giorni intensi tra crociera architettonica sul fiume, il Bean di notte, Millennium Park, Buckingham Fountain e lo skyline dall’alto.", "en": "Two full days with a Chicago River architecture cruise, The Bean at night, Millennium Park, Buckingham Fountain, and skyline views from above."}}, {"id": "badlands", "n": 6, "name": {"it": "Badlands & Mount Rushmore", "en": "Badlands & Mount Rushmore"}, "lat": 43.879, "lon": -103.459, "lx": 14, "ly": -10, "when": {"it": "28–30 luglio", "en": "28–30 July"}, "photo": "u37_rushf", "go": "g5", "text": {"it": "Sioux Falls, le guglie delle Badlands, i primi bisonti, Mount Rushmore illuminato, Crazy Horse e bagno tra gli aghi di granito di Sylvan Lake.", "en": "Sioux Falls, sculpted Badlands spires, our first wild bison, illuminated Mount Rushmore, Crazy Horse, and swimming at Sylvan Lake."}}, {"id": "yellowstone", "n": 7, "name": {"it": "Cody & Yellowstone", "en": "Cody & Yellowstone"}, "lat": 44.65, "lon": -110.703, "lx": 14, "ly": -10, "when": {"it": "31 lug – 2 ago", "en": "31 Jul – 2 Aug"}, "photo": "u47_bisonrd", "go": "g6", "text": {"it": "Orso nero lungo la strada, serata al Cody Nite Rodeo, poi Grand Prismatic Spring, ingorghi di bisonti, Mammoth Hot Springs e le Lower Falls.", "en": "Roadside black bear, evening at the Cody Nite Rodeo, then Grand Prismatic Spring, bison traffic jams, Mammoth Hot Springs, and Lower Falls."}}, {"id": "teton", "n": 8, "name": "Grand Teton", "lat": 43.75, "lon": -110.722, "lx": 14, "ly": 14, "when": {"it": "3 agosto", "en": "3 August"}, "photo": "u52_jenny", "go": "g7", "text": {"it": "Le vette del Grand Teton riflesse in Jenny Lake e Jackson Lake, Snake River Overlook e arrivo in serata a Salt Lake City.", "en": "The jagged Grand Teton peaks mirrored in Jenny Lake and Jackson Lake, Snake River Overlook, and an evening stop in Salt Lake City."}}, {"id": "bryce", "n": 9, "name": "Bryce Canyon", "lat": 37.608, "lon": -112.167, "lx": -105, "ly": -10, "when": {"it": "4–5 agosto", "en": "4–5 August"}, "photo": "u60_bsunset", "go": "g8", "text": {"it": "Discesa tra i pinnacoli arancioni di Navajo Loop e Wall Street, tramonto di fuoco sull’anfiteatro e alba alle 6:50 sul bordo.", "en": "Hiking among orange hoodoos through Navajo Loop and Wall Street, a glowing crimson sunset over the amphitheater, and 6:50 AM sunrise on the rim."}}, {"id": "powell", "n": 10, "name": "Lake Powell", "lat": 36.995, "lon": -111.456, "lx": 14, "ly": 4, "when": {"it": "5 agosto", "en": "5 August"}, "photo": "u63_jetski", "go": "g8", "text": {"it": "Pomeriggio a tutta velocità in moto d’acqua dentro i canyon rossi sommersi di Lake Powell, con sosta bagno in baia.", "en": "Full-throttle afternoon on jet skis weaving inside the flooded red-rock canyons of Lake Powell, with swimming breaks in quiet coves."}}, {"id": "grandcanyon", "n": 11, "name": {"it": "Grand Canyon & Route 66", "en": "Grand Canyon & Route 66"}, "lat": 36.054, "lon": -112.113, "lx": 14, "ly": 14, "when": {"it": "6–7 agosto", "en": "6–7 August"}, "photo": "u67_gcgold", "go": "g9", "text": {"it": "South Rim nella luce del tardo pomeriggio, discesa sul sentiero all’alba del mattino dopo e tappa storica sulla Route 66 a Williams.", "en": "The South Rim in golden late-afternoon light, an early-morning hike down the switchbacks, and a historic Route 66 stop in Williams."}}, {"id": "vegas", "n": 12, "name": "Las Vegas", "lat": 36.115, "lon": -115.173, "lx": -86, "ly": -10, "when": {"it": "8 agosto", "en": "8 August"}, "photo": "u76_vegas", "go": "g10", "text": {"it": "Arrivo a mezzanotte tra Caesars Palace e Bellagio, i canali del Venetian e la serata sotto la volta luminosa di Fremont Street.", "en": "Midnight arrival by Caesars Palace and the Bellagio fountains, the indoor canals of The Venetian, and evening under Fremont Street’s neon canopy."}}, {"id": "la", "n": 13, "name": {"it": "Los Angeles & Santa Barbara", "en": "Los Angeles & Santa Barbara"}, "lat": 34.052, "lon": -118.244, "lx": -14, "ly": 18, "when": {"it": "9–12 agosto", "en": "9–12 August"}, "photo": "u83_holly1", "go": "g11", "text": {"it": "Dodger Stadium, la fine della Route 66 sul molo di Santa Monica, Venice Beach, salita fin dietro la scritta HOLLYWOOD e tramonto a Santa Barbara.", "en": "Dodger Stadium, the End of Route 66 on Santa Monica Pier, Venice Beach, hiking right behind the HOLLYWOOD sign, and sunset in Santa Barbara."}}, {"id": "sf", "n": 14, "name": {"it": "Monterey & San Francisco", "en": "Monterey & San Francisco"}, "lat": 37.827, "lon": -122.478, "lx": 14, "ly": -10, "when": {"it": "13–16 agosto", "en": "13–16 August"}, "photo": "u92_ggfam", "go": "g12", "text": {"it": "Acquario di Monterey, sequoie giganti, pedalata attraverso il Golden Gate Bridge, Alcatraz e la foto di famiglia a Battery Spencer.", "en": "Monterey Bay Aquarium, giant coastal redwoods, biking across the Golden Gate Bridge, Alcatraz, and our finale family portrait at Battery Spencer."}}], "days": [{"id": "g1", "nav": {"it": "19–21 Lug · Washington", "en": "19–21 Jul · Washington"}, "date": {"it": "19 – 21 luglio 2024", "en": "19 – 21 July 2024"}, "title": {"it": "Si parte da Washington, D.C.", "en": "Starting in Washington, D.C."}, "where": ["Washington, D.C.", "National Mall", "Capitol Hill"], "text": [{"it": "L’avventura coast to coast comincia sulla East Coast: atterriamo a Washington e il giorno dopo siamo già sul National Mall tra il Campidoglio e la Casa Bianca.", "en": "The coast-to-coast journey begins on the East Coast: after touching down in Washington, we spend two full days walking the National Mall from the U.S. Capitol to the White House."}, {"it": "Saliamo fin sulla cima del Washington Monument per vedere il Jefferson Memorial riflesso sull’acqua, passiamo dalle cascate del Roosevelt Memorial e chiudiamo davanti al Campidoglio illuminato di notte.", "en": "We ride to the top of the Washington Monument for sweeping views over the Jefferson Memorial, cool off by the FDR Memorial waterfalls, and end the night before the illuminated Capitol."}]}, {"id": "g2", "nav": {"it": "22–23 Lug · Filadelfia", "en": "22–23 Jul · Philadelphia"}, "date": {"it": "22 – 23 luglio 2024", "en": "22 – 23 July 2024"}, "title": {"it": "Filadelfia e Gettysburg", "en": "Philadelphia & Gettysburg"}, "where": ["Philadelphia", "Independence Hall", "Gettysburg"], "text": [{"it": "Due giorni dentro la storia americana: a Filadelfia la Campana della Libertà, Independence Hall, i costumi della Rivoluzione Americana e la corsa finale sulla scalinata di Rocky.", "en": "Two days steeped in American history: in Philadelphia we see the Liberty Bell, Independence Hall, try on Revolutionary War coats, and climb the Rocky Steps."}, {"it": "Il 23 attraversiamo la Pennsylvania fino a Gettysburg — il grande ciclorama e le colline del campo di battaglia — prima di guidare verso nord fino alle luci notturne di Niagara.", "en": "On the 23rd we cross Pennsylvania to Gettysburg — taking in the Cyclorama and the rolling battlefield hills — before driving north to catch our first glimpse of Niagara lit up at night."}]}, {"id": "g3", "nav": {"it": "24 Lug · Niagara", "en": "24 Jul · Niagara"}, "date": {"it": "Mercoledì 24 luglio", "en": "Wednesday 24 July"}, "title": {"it": "Un giorno intero a Niagara Falls", "en": "A Full Day at Niagara Falls"}, "where": ["Horseshoe Falls", "Cave of the Winds", "Niagara"], "text": [{"it": "Alba dorata sulla nube d’acqua di Horseshoe Falls e poi giù nel cuore del fragore: prima sul battello in poncho rosso sotto l’arco delle cascate, poi attraversando il ponte tra Stati Uniti e Canada.", "en": "A golden sunrise over the mist of Horseshoe Falls kicks off a full day in the spray: first aboard the boat in red ponchos beneath the roaring wall of water, then walking across the bridge between the US and Canada."}, {"it": "Nel pomeriggio poncho gialli sulle passerelle di legno di Cave of the Winds fin sotto Bridal Veil Falls, e gran finale con i fuochi d’artificio sopra le cascate illuminate.", "en": "In the afternoon we slip on yellow ponchos for the wooden Hurricane Deck at Cave of the Winds right beneath Bridal Veil Falls, closing with fireworks bursting over the illuminated water."}]}, {"id": "g4", "nav": {"it": "25–27 Lug · Chicago", "en": "25–27 Jul · Chicago"}, "date": {"it": "25 – 27 luglio 2024", "en": "25 – 27 July 2024"}, "title": {"it": "Detroit e i grattacieli di Chicago", "en": "Detroit & the Skyline of Chicago"}, "where": ["Dearborn", "Chicago River", "Millennium Park"], "text": [{"it": "Lasciate le cascate puntiamo a ovest: tappa a Dearborn all’Henry Ford Museum tra la limousine di JFK e la colossale locomotiva Allegheny, poi via verso il Lago Michigan.", "en": "Heading west from Niagara, we stop in Dearborn at the Henry Ford Museum — from JFK’s presidential limousine to the colossal Allegheny steam locomotive — before rolling into Chicago."}, {"it": "A Chicago ci godiamo la crociera architettonica sul fiume, un Cybertruck nero in strada, lo skyline dal lago, il Bean di notte, Millennium Park, Buckingham Fountain e le luci della città viste dall’alto.", "en": "Two packed days in Chicago bring an architecture cruise along the river, spotting a matte-black Cybertruck, Lake Michigan skyline views, The Bean at night, Millennium Park, and the city glowing from above."}]}, {"id": "g5", "nav": {"it": "28–30 Lug · Badlands", "en": "28–30 Jul · Badlands"}, "date": {"it": "28 – 30 luglio 2024", "en": "28 – 30 July 2024"}, "title": {"it": "Praterie, Badlands e Mount Rushmore", "en": "Prairies, Badlands & Mount Rushmore"}, "where": ["Sioux Falls", "Badlands NP", "Mount Rushmore", "Sylvan Lake"], "text": [{"it": "Colazione in un vero diner anni ’50 e centinaia di chilometri di Midwest fino al tramonto di Sioux Falls. Il giorno dopo il paesaggio si apre all’improvviso nelle guglie scolpite delle Badlands e appare il primo bisonte solitario.", "en": "After a classic 1950s diner breakfast and miles of open Midwest highways to sunset at Sioux Falls, the prairie suddenly drops away into the sculpted spires of Badlands National Park and our first lone wild bison."}, {"it": "In serata arriviamo sotto i volti di granito di Mount Rushmore lungo l’Avenue of Flags, poi il giorno dopo Crazy Horse Memorial e un bagno indimenticabile tra le rocce di Sylvan Lake nelle Black Hills.", "en": "By dusk we walk the Avenue of Flags to Mount Rushmore, followed the next day by the Crazy Horse Memorial and a refreshing swim framed by the granite spires of Sylvan Lake."}]}, {"id": "g6", "nav": {"it": "31 Lug–2 Ago · Yellowstone", "en": "31 Jul–2 Aug · Yellowstone"}, "date": {"it": "31 luglio – 2 agosto 2024", "en": "31 July – 2 August 2024"}, "title": {"it": "Wyoming, Rodeo e Yellowstone", "en": "Wyoming, Rodeo & Yellowstone"}, "where": ["Cody", "Grand Prismatic", "Mammoth", "Yellowstone"], "text": [{"it": "Attraverso il Wyoming avvistiamo un orso nero a bordo strada e la sera ci immergiamo nell’arena del Cody Nite Rodeo.", "en": "Crossing Wyoming brings a roadside black bear sighting and an unforgettable evening in the stands at the Cody Nite Rodeo."}, {"it": "Poi due giorni pieni dentro Yellowstone: le piscine turchesi di West Thumb, i colori irreali del Grand Prismatic Spring, un classico ingorgo di bisonti sulla carreggiata, Norris, le terrazze di Mammoth e le Lower Falls.", "en": "Then two full days inside Yellowstone: turquoise pools at West Thumb, the surreal colors of Grand Prismatic Spring, a classic bison traffic jam on the road, steaming Norris Basin, Mammoth’s white terraces, and Lower Falls."}]}, {"id": "g7", "nav": {"it": "3 Ago · Grand Teton", "en": "3 Aug · Grand Teton"}, "date": {"it": "Sabato 3 agosto", "en": "Saturday 3 August"}, "title": {"it": "Gli specchi del Grand Teton", "en": "Mirrors of the Grand Teton"}, "where": ["Jenny Lake", "Jackson Lake", "Snake River", "Salt Lake City"], "text": [{"it": "Mattina di luce limpida ai piedi delle vette seghettate del Grand Teton: Jenny Lake e Jackson Lake sembrano specchi immobili sotto le montagne.", "en": "A crystal-clear morning beneath the jagged Grand Teton range: Jenny Lake and Jackson Lake sit completely still, mirroring every ridge."}, {"it": "Dopo la sosta panoramica allo Snake River Overlook puntiamo a sud verso lo Utah, chiudendo la giornata con una visita serale a Salt Lake City.", "en": "After pausing at the iconic Snake River Overlook, we head south into Utah and finish the evening with a stop inside Salt Lake City’s Tabernacle."}]}, {"id": "g8", "nav": {"it": "4–5 Ago · Bryce & Powell", "en": "4–5 Aug · Bryce & Powell"}, "date": {"it": "4 – 5 agosto 2024", "en": "4 – 5 August 2024"}, "title": {"it": "Bryce Canyon e moto d’acqua su Lake Powell", "en": "Bryce Canyon & Jet Skis on Lake Powell"}, "where": ["Bryce Canyon", "Wall Street", "Lake Powell"], "text": [{"it": "A Bryce Canyon scendiamo dentro l’anfiteatro di pinnacoli arancioni lungo Navajo Loop e la gola stretta di Wall Street, restando sul bordo per un tramonto infuocato e di nuovo all’alba alle 6:50.", "en": "At Bryce Canyon we hike right down into the orange hoodoo amphitheater via Navajo Loop and the towering walls of Wall Street, staying on the rim for a blazing crimson sunset and returning at 6:50 AM for sunrise."}, {"it": "Nel pomeriggio del 5 cambia completamente scenario: moto d’acqua a tutta velocità dentro i canyon rossi sommersi di Lake Powell, con soste bagno tra pareti di arenaria.", "en": "By afternoon on the 5th the scenery flips completely: full-throttle jet skis weaving through the submerged red-rock canyons of Lake Powell, with swimming stops in quiet sandstone coves."}]}, {"id": "g9", "nav": {"it": "6–7 Ago · Grand Canyon", "en": "6–7 Aug · Grand Canyon"}, "date": {"it": "6 – 7 agosto 2024", "en": "6 – 7 August 2024"}, "title": {"it": "Grand Canyon e Route 66", "en": "Grand Canyon & Route 66"}, "where": ["South Rim", "Williams", "Route 66"], "text": [{"it": "Arrivo sul South Rim con il fiume Colorado che serpeggia lontanissimo sul fondo e le luci del tardo pomeriggio che scolpiscono ogni strato di roccia.", "en": "We reach the South Rim with the Colorado River winding far below and late-afternoon sun carving shadows across every layer of canyon rock."}, {"it": "Il mattino dopo sveglia prima dell’alba (5:44) per scendere a piedi lungo i tornanti rossi nel canyon, poi tappa d’obbligo sulla storica Route 66 a Williams e corsa nel deserto al tramonto verso il Nevada.", "en": "The next morning starts before dawn (5:44 AM) hiking down the red switchbacks into the gorge, followed by a classic Route 66 stop in Williams and a golden-hour desert run into Nevada."}]}, {"id": "g10", "nav": {"it": "8 Ago · Las Vegas", "en": "8 Aug · Las Vegas"}, "date": {"it": "Giovedì 8 agosto", "en": "Thursday 8 August"}, "title": {"it": "Un giorno tra i neon di Las Vegas", "en": "A Day in the Neon of Las Vegas"}, "where": ["The Strip", "The Venetian", "Fremont Street"], "text": [{"it": "Dopo tanti parchi e chilometri di deserto, il contrasto totale: arriviamo a mezzanotte tra Caesars Palace e le fontane del Bellagio.", "en": "After days of canyons and open desert, total contrast: arriving at midnight beside Caesars Palace and the Bellagio fountains."}, {"it": "Giornata sulla Strip tra i canali al coperto del Venetian e serata scatenata sotto la volta luminosa e i concerti di Fremont Street a Downtown Las Vegas.", "en": "We spend the day strolling the Strip and the indoor canals of The Venetian, then wrap up under the glowing neon canopy and live music of Fremont Street."}]}, {"id": "g11", "nav": {"it": "9–12 Ago · Los Angeles", "en": "9–12 Aug · Los Angeles"}, "date": {"it": "9 – 12 agosto 2024", "en": "9 – 12 August 2024"}, "title": {"it": "Los Angeles, il Pacifico e Hollywood", "en": "Los Angeles, the Pacific & Hollywood"}, "where": ["Dodger Stadium", "Santa Monica", "Hollywood Sign", "Santa Barbara"], "text": [{"it": "Sosta nel deserto del Mojave da Peggy Sue’s 50’s Diner e prima sera californiana allo stadio per la partita dei Los Angeles Dodgers!", "en": "After a Mojave Desert pit stop at Peggy Sue’s 50’s Diner, our first California night takes us straight to Dodger Stadium for a Dodgers game!"}, {"it": "Finalmente tocchiamo l’Oceano Pacifico sul molo di Santa Monica — proprio al cartello «Route 66: End of the Trail» — pedaliamo a Venice Beach, saliamo a piedi fin dietro la scritta HOLLYWOOD su Mount Lee e ci godiamo il tramonto dal molo di Santa Barbara.", "en": "At last we reach the Pacific on Santa Monica Pier — right at the «Route 66: End of the Trail» sign — explore Venice Beach, hike atop Mount Lee right behind the HOLLYWOOD sign, and catch ocean sunset in Santa Barbara."}]}, {"id": "g12", "nav": {"it": "13–16 Ago · San Francisco", "en": "13–16 Aug · San Francisco"}, "date": {"it": "13 – 16 agosto 2024", "en": "13 – 16 August 2024"}, "title": {"it": "Costa californiana e Golden Gate", "en": "California Coast & the Golden Gate"}, "where": ["Monterey", "Redwoods", "Golden Gate", "San Francisco"], "text": [{"it": "Risaliamo la costa fino a Monterey — la foresta di kelp dell’acquario e Fisherman’s Wharf — poi una sosta col naso all’insù sotto le sequoie giganti prima di arrivare nella baia di San Francisco.", "en": "We drive up the California coast to Monterey — exploring the Aquarium’s kelp forest and Old Fisherman’s Wharf — and pause beneath towering coastal redwoods on the way into San Francisco Bay."}, {"it": "Gran finale il 15 agosto sotto un cielo blu irreale: attraversiamo il Golden Gate Bridge in bicicletta, ricreiamo la foto davanti al Lone Sailor a Vista Point e saliamo tutti a Battery Spencer con il ponte, Alcatraz e la città intera ai nostri piedi. Il 16 si vola a casa, con l’America intera negli occhi.", "en": "Grand finale on August 15 under an impossibly clear blue sky: we bike across the Golden Gate Bridge, pose beside the Lone Sailor at Vista Point, and gather at Battery Spencer with the bridge, Alcatraz, and San Francisco shining behind us. On the 16th we fly home, carrying all of America with us."}]}]}};
+const TRIP = CFG.trip;
+const PHOTOS = [
+  {
+    "id": "u01_flight",
+    "day": 1,
+    "cap": {
+      "it": "In volo verso Washington",
+      "en": "Flying to Washington, D.C."
+    },
+    "t": "22:33",
+    "w": 1800,
+    "h": 1350
+  },
+  {
+    "id": "u02_capitol",
+    "day": 1,
+    "cap": {
+      "it": "Davanti al Campidoglio",
+      "en": "In front of the U.S. Capitol"
+    },
+    "t": "10:44",
+    "w": 1800,
+    "h": 1012,
+    "lat": 38.88979,
+    "lon": -77.00742
+  },
+  {
+    "id": "u03_mall",
+    "day": 1,
+    "cap": {
+      "it": "Passeggiata sul National Mall",
+      "en": "Walking the National Mall"
+    },
+    "t": "14:21",
+    "w": 1350,
+    "h": 1800,
+    "lat": 38.88989,
+    "lon": -77.02948
+  },
+  {
+    "id": "u04_whouse",
+    "day": 1,
+    "cap": {
+      "it": "Tutti insieme davanti alla Casa Bianca",
+      "en": "All together outside the White House"
+    },
+    "t": "17:53",
+    "w": 1350,
+    "h": 1800,
+    "lat": 38.89856,
+    "lon": -77.03655
+  },
+  {
+    "id": "u05_obelisk",
+    "day": 1,
+    "cap": {
+      "it": "Il Washington Monument nel cielo terso",
+      "en": "The Washington Monument against a clear sky"
+    },
+    "t": "08:55",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u06_jeff",
+    "day": 1,
+    "cap": {
+      "it": "Il Jefferson Memorial visto dalla cima dell’obelisco",
+      "en": "The Jefferson Memorial from atop the monument"
+    },
+    "t": "09:21",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u07_fdr",
+    "day": 1,
+    "cap": {
+      "it": "Alle cascate del Roosevelt Memorial",
+      "en": "By the waterfalls of the FDR Memorial"
+    },
+    "t": "12:33",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u08_capnt",
+    "day": 1,
+    "cap": {
+      "it": "Il Campidoglio illuminato di notte",
+      "en": "The U.S. Capitol illuminated at night"
+    },
+    "t": "21:28",
+    "w": 1012,
+    "h": 1800
+  },
+  {
+    "id": "u09_bell",
+    "day": 2,
+    "cap": {
+      "it": "La Campana della Libertà a Filadelfia",
+      "en": "The Liberty Bell in Philadelphia"
+    },
+    "t": "13:29",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94905,
+    "lon": -75.15001
+  },
+  {
+    "id": "u10_indhall",
+    "day": 2,
+    "cap": {
+      "it": "Dentro Independence Hall",
+      "en": "Inside Independence Hall"
+    },
+    "t": "13:45",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94907,
+    "lon": -75.15061
+  },
+  {
+    "id": "u11_revwar",
+    "day": 2,
+    "cap": {
+      "it": "In uniforme da Rivoluzione Americana",
+      "en": "Dressed up in Revolutionary War uniforms"
+    },
+    "t": "14:25",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94811,
+    "lon": -75.14571
+  },
+  {
+    "id": "u12_philly",
+    "day": 2,
+    "cap": {
+      "it": "Davanti a Independence Hall",
+      "en": "Outside Independence Hall"
+    },
+    "t": "17:14",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.94972,
+    "lon": -75.14984
+  },
+  {
+    "id": "u13_rocky",
+    "day": 2,
+    "cap": {
+      "it": "Sulla scalinata di Rocky al Philadelphia Museum of Art",
+      "en": "On the Rocky Steps at the Philadelphia Museum of Art"
+    },
+    "t": "18:33",
+    "w": 1800,
+    "h": 1350,
+    "lat": 39.96512,
+    "lon": -75.18037
+  },
+  {
+    "id": "u14_cyclo",
+    "day": 2,
+    "cap": {
+      "it": "Davanti al ciclorama della battaglia di Gettysburg",
+      "en": "In front of the Gettysburg Battlefield Cyclorama"
+    },
+    "t": "09:40",
+    "w": 1800,
+    "h": 1012,
+    "lat": 39.81155,
+    "lon": -77.22579
+  },
+  {
+    "id": "u15_gettys",
+    "day": 2,
+    "cap": {
+      "it": "Le colline del campo di battaglia di Gettysburg",
+      "en": "Overlooking the rolling hills of Gettysburg"
+    },
+    "t": "14:12",
+    "w": 1800,
+    "h": 768,
+    "lat": 39.79247,
+    "lon": -77.23673
+  },
+  {
+    "id": "u16_niag_dawn",
+    "day": 3,
+    "cap": {
+      "it": "L’alba dorata sulla nebbia di Horseshoe Falls",
+      "en": "Golden sunrise over the mist of Horseshoe Falls"
+    },
+    "t": "07:17",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.07949,
+    "lon": -79.08221
+  },
+  {
+    "id": "u17_niag_boat",
+    "day": 3,
+    "cap": {
+      "it": "In poncho rosso sul battello sotto le cascate",
+      "en": "In red ponchos aboard the boat beneath the falls"
+    },
+    "t": "10:22",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.08571,
+    "lon": -79.07199
+  },
+  {
+    "id": "u18_niag_fam",
+    "day": 3,
+    "cap": {
+      "it": "Tutta la famiglia affacciata sul salto d’acqua",
+      "en": "The whole family overlooking the falls"
+    },
+    "t": "11:17",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.08238,
+    "lon": -79.07765
+  },
+  {
+    "id": "u19_niag_wide",
+    "day": 3,
+    "cap": {
+      "it": "L’arco imponente delle Horseshoe Falls",
+      "en": "The sweeping curve of Horseshoe Falls"
+    },
+    "t": "11:25",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.08109,
+    "lon": -79.07821
+  },
+  {
+    "id": "u20_niag_brg",
+    "day": 3,
+    "cap": {
+      "it": "Sul ponte tra Stati Uniti e Canada",
+      "en": "On the bridge between the US and Canada"
+    },
+    "t": "15:34",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.09045,
+    "lon": -79.06818
+  },
+  {
+    "id": "u21_niag_cave",
+    "day": 3,
+    "cap": {
+      "it": "Fradici e felici in poncho giallo a Cave of the Winds",
+      "en": "Soaked and smiling in yellow ponchos at Cave of the Winds"
+    },
+    "t": "17:11",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.08384,
+    "lon": -79.07153
+  },
+  {
+    "id": "u22_niag_deck",
+    "day": 3,
+    "cap": {
+      "it": "Sulle passerelle di legno fin sotto Bridal Veil Falls",
+      "en": "On the wooden decks right beneath Bridal Veil Falls"
+    },
+    "t": "17:22",
+    "w": 1012,
+    "h": 1800,
+    "lat": 43.0836,
+    "lon": -79.07107
+  },
+  {
+    "id": "u23_niag_fw",
+    "day": 3,
+    "cap": {
+      "it": "Fuochi d’artificio sulle cascate illuminate",
+      "en": "Fireworks bursting over the illuminated falls"
+    },
+    "t": "22:03",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.08786,
+    "lon": -79.07449
+  },
+  {
+    "id": "u24_jfk",
+    "day": 4,
+    "cap": {
+      "it": "La limousine presidenziale di JFK all’Henry Ford Museum",
+      "en": "JFK’s presidential limousine at the Henry Ford Museum"
+    },
+    "t": "15:02",
+    "w": 1800,
+    "h": 1350,
+    "lat": 42.30374,
+    "lon": -83.23345
+  },
+  {
+    "id": "u25_loco",
+    "day": 4,
+    "cap": {
+      "it": "Davanti alla gigantesca locomotiva a vapore Allegheny",
+      "en": "In front of the colossal Allegheny steam locomotive"
+    },
+    "t": "15:52",
+    "w": 1350,
+    "h": 1800,
+    "lat": 42.30411,
+    "lon": -83.23282
+  },
+  {
+    "id": "u26_chiriv",
+    "day": 4,
+    "cap": {
+      "it": "In battello sul Chicago River tra i grattacieli",
+      "en": "Architecture cruise along the Chicago River"
+    },
+    "t": "15:47",
+    "w": 1350,
+    "h": 1800,
+    "lat": 41.88903,
+    "lon": -87.62418
+  },
+  {
+    "id": "u27_cyber",
+    "day": 4,
+    "cap": {
+      "it": "Incontro con un Tesla Cybertruck nero a Chicago",
+      "en": "Spotting a black Tesla Cybertruck in Chicago"
+    },
+    "t": "17:54",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.89675,
+    "lon": -87.61783
+  },
+  {
+    "id": "u28_chisky",
+    "day": 4,
+    "cap": {
+      "it": "Lo skyline di Chicago dal Lago Michigan",
+      "en": "The Chicago skyline across Lake Michigan"
+    },
+    "t": "18:16",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.89106,
+    "lon": -87.60702
+  },
+  {
+    "id": "u29_bean",
+    "day": 4,
+    "cap": {
+      "it": "Sotto il Bean (Cloud Gate) di sera",
+      "en": "Under The Bean (Cloud Gate) at night"
+    },
+    "t": "21:57",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.88262,
+    "lon": -87.62353
+  },
+  {
+    "id": "u30_millen",
+    "day": 4,
+    "cap": {
+      "it": "Sul ponte sopra Millennium Park",
+      "en": "Crossing the bridge over Millennium Park"
+    },
+    "t": "09:33",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.86937,
+    "lon": -87.62219
+  },
+  {
+    "id": "u31_buck",
+    "day": 4,
+    "cap": {
+      "it": "Davanti alla Buckingham Fountain",
+      "en": "In front of Buckingham Fountain"
+    },
+    "t": "14:40",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.87616,
+    "lon": -87.61848
+  },
+  {
+    "id": "u32_chint",
+    "day": 4,
+    "cap": {
+      "it": "Chicago dall’alto di notte",
+      "en": "Chicago’s skyline glowing below at night"
+    },
+    "t": "20:55",
+    "w": 1800,
+    "h": 1350,
+    "lat": 41.8985,
+    "lon": -87.62405
+  },
+  {
+    "id": "u33_diner",
+    "day": 5,
+    "cap": {
+      "it": "Colazione in un vero diner americano anni ’50",
+      "en": "Breakfast inside a classic 1950s American diner"
+    },
+    "t": "10:48",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.18913,
+    "lon": -89.27764
+  },
+  {
+    "id": "u34_sioux",
+    "day": 5,
+    "cap": {
+      "it": "Tramonto sulle cascate di Sioux Falls",
+      "en": "Sunset by the cascades of Sioux Falls"
+    },
+    "t": "20:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.5562,
+    "lon": -96.7228
+  },
+  {
+    "id": "u35_badl",
+    "day": 5,
+    "cap": {
+      "it": "Tra le formazioni scolpite delle Badlands",
+      "en": "Among the sculpted spires of Badlands National Park"
+    },
+    "t": "14:28",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u36_bison1",
+    "day": 5,
+    "cap": {
+      "it": "Un bisonte solitario nella prateria del South Dakota",
+      "en": "A lone bison crossing the South Dakota prairie"
+    },
+    "t": "15:46",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.88448,
+    "lon": -102.23884
+  },
+  {
+    "id": "u37_rushf",
+    "day": 5,
+    "cap": {
+      "it": "Tutta la famiglia sotto il Monte Rushmore",
+      "en": "The whole family beneath Mount Rushmore"
+    },
+    "t": "19:22",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u38_rushfl",
+    "day": 5,
+    "cap": {
+      "it": "L’Avenue of Flags verso i volti di granito al tramonto",
+      "en": "The Avenue of Flags leading to Mount Rushmore at dusk"
+    },
+    "t": "20:34",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.87652,
+    "lon": -103.45516
+  },
+  {
+    "id": "u39_crazy",
+    "day": 5,
+    "cap": {
+      "it": "Davanti al Crazy Horse Memorial",
+      "en": "In front of the Crazy Horse Memorial"
+    },
+    "t": "10:16",
+    "w": 1350,
+    "h": 1800,
+    "lat": 43.82814,
+    "lon": -103.63116
+  },
+  {
+    "id": "u40_sylvsw",
+    "day": 5,
+    "cap": {
+      "it": "Bagno rinfrescante a Sylvan Lake nelle Black Hills",
+      "en": "Cooling off in Sylvan Lake in the Black Hills"
+    },
+    "t": "15:50",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.84734,
+    "lon": -103.56339
+  },
+  {
+    "id": "u41_sylvan",
+    "day": 5,
+    "cap": {
+      "it": "Gli aghi di granito riflessi in Sylvan Lake",
+      "en": "Granite spires reflected across Sylvan Lake"
+    },
+    "t": "17:43",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.84372,
+    "lon": -103.56132
+  },
+  {
+    "id": "u42_bear",
+    "day": 6,
+    "cap": {
+      "it": "Un orso nero avvistato lungo la strada nel Wyoming",
+      "en": "A wild black bear spotted by the roadside in Wyoming"
+    },
+    "t": "12:53",
+    "w": 1350,
+    "h": 1800,
+    "lat": 44.76824,
+    "lon": -107.43993
+  },
+  {
+    "id": "u43_rodeo",
+    "day": 6,
+    "cap": {
+      "it": "Serata al Cody Nite Rodeo",
+      "en": "Evening at the Cody Nite Rodeo"
+    },
+    "t": "21:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.51438,
+    "lon": -109.11035
+  },
+  {
+    "id": "u44_wthumb",
+    "day": 6,
+    "cap": {
+      "it": "Le acque turchesi di West Thumb Geyser Basin",
+      "en": "Turquoise thermal pools at West Thumb Geyser Basin"
+    },
+    "t": "16:59",
+    "w": 1800,
+    "h": 1012,
+    "lat": 44.41829,
+    "lon": -110.57205
+  },
+  {
+    "id": "u45_prism1",
+    "day": 6,
+    "cap": {
+      "it": "Le venature dorate del Grand Prismatic Spring",
+      "en": "Golden runoff channels at Grand Prismatic Spring"
+    },
+    "t": "18:53",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.52531,
+    "lon": -110.83718
+  },
+  {
+    "id": "u46_prism2",
+    "day": 6,
+    "cap": {
+      "it": "Davanti ai colori irreali del Grand Prismatic",
+      "en": "In front of Grand Prismatic Spring’s unreal colors"
+    },
+    "t": "19:02",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.52573,
+    "lon": -110.83821
+  },
+  {
+    "id": "u47_bisonrd",
+    "day": 6,
+    "cap": {
+      "it": "Ingorgo di bisonti sulla strada di Yellowstone",
+      "en": "Classic Yellowstone bison traffic jam right on the road"
+    },
+    "t": "20:17",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.67917,
+    "lon": -110.48836
+  },
+  {
+    "id": "u48_norris",
+    "day": 6,
+    "cap": {
+      "it": "Sorgente bollente tra alberi pietrificati a Norris",
+      "en": "Steaming sapphire pool among bleached trees at Norris"
+    },
+    "t": "11:05",
+    "w": 1800,
+    "h": 1012,
+    "lat": 44.72313,
+    "lon": -110.70398
+  },
+  {
+    "id": "u49_mammoth",
+    "day": 6,
+    "cap": {
+      "it": "Sulle terrazze bianche di Mammoth Hot Springs",
+      "en": "At the travertine terraces of Mammoth Hot Springs"
+    },
+    "t": "12:35",
+    "w": 1800,
+    "h": 1350,
+    "lat": 44.9672,
+    "lon": -110.706
+  },
+  {
+    "id": "u50_lfalls",
+    "day": 6,
+    "cap": {
+      "it": "Davanti alle Lower Falls del Grand Canyon dello Yellowstone",
+      "en": "In front of Lower Falls at the Grand Canyon of the Yellowstone"
+    },
+    "t": "19:09",
+    "w": 1800,
+    "h": 1436,
+    "lat": 44.71986,
+    "lon": -110.49022
+  },
+  {
+    "id": "u51_teton1",
+    "day": 7,
+    "cap": {
+      "it": "Le vette seghettate del Grand Teton al mattino",
+      "en": "The jagged peaks of the Grand Teton range in morning light"
+    },
+    "t": "08:52",
+    "w": 1800,
+    "h": 1350,
+    "lat": 43.71425,
+    "lon": -110.72777
+  },
+  {
+    "id": "u52_jenny",
+    "day": 7,
+    "cap": {
+      "it": "Jenny Lake specchio perfetto delle montagne",
+      "en": "Jenny Lake mirroring the Teton peaks"
+    },
+    "t": "09:33",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.76797,
+    "lon": -110.71761
+  },
+  {
+    "id": "u53_jennyf",
+    "day": 7,
+    "cap": {
+      "it": "Sul muretto di pietra affacciato su Jenny Lake",
+      "en": "Perched on the stone wall overlooking Jenny Lake"
+    },
+    "t": "09:36",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.76758,
+    "lon": -110.71755
+  },
+  {
+    "id": "u54_jacksf",
+    "day": 7,
+    "cap": {
+      "it": "Tutta la famiglia lungo le sponde di Jackson Lake",
+      "en": "All together along the shore of Jackson Lake"
+    },
+    "t": "11:39",
+    "w": 1800,
+    "h": 1012
+  },
+  {
+    "id": "u55_snake",
+    "day": 7,
+    "cap": {
+      "it": "Lo Snake River Overlook (la vista di Ansel Adams)",
+      "en": "Snake River Overlook — the classic Ansel Adams view"
+    },
+    "t": "14:45",
+    "w": 1800,
+    "h": 1012,
+    "lat": 43.75435,
+    "lon": -110.62375
+  },
+  {
+    "id": "u56_slc",
+    "day": 7,
+    "cap": {
+      "it": "Sosta serale al Tabernacolo di Salt Lake City",
+      "en": "Evening stop inside Salt Lake City’s Tabernacle"
+    },
+    "t": "20:58",
+    "w": 1800,
+    "h": 1350,
+    "lat": 40.77231,
+    "lon": -111.8928
+  },
+  {
+    "id": "u57_barch",
+    "day": 8,
+    "cap": {
+      "it": "Incorniciati da un arco naturale su Bryce Canyon",
+      "en": "Framed through a natural red-rock arch over Bryce Canyon"
+    },
+    "t": "16:42",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.60542,
+    "lon": -112.15474
+  },
+  {
+    "id": "u58_bhoodoo",
+    "day": 8,
+    "cap": {
+      "it": "L’anfiteatro di pinnacoli lungo il Navajo Loop",
+      "en": "Orange hoodoo amphitheater along the Navajo Loop"
+    },
+    "t": "17:09",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.60783,
+    "lon": -112.16244
+  },
+  {
+    "id": "u59_bwall",
+    "day": 8,
+    "cap": {
+      "it": "Tra le pareti verticali di Wall Street e i pini giganti",
+      "en": "Walking between the towering walls of Wall Street"
+    },
+    "t": "19:25",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.62031,
+    "lon": -112.16632
+  },
+  {
+    "id": "u60_bsunset",
+    "day": 8,
+    "cap": {
+      "it": "Tramonto infuocato sull’anfiteatro di Bryce Canyon",
+      "en": "Crimson sunset glowing over Bryce Canyon"
+    },
+    "t": "20:31",
+    "w": 1800,
+    "h": 1012,
+    "lat": 37.60567,
+    "lon": -112.15757
+  },
+  {
+    "id": "u61_bdawn",
+    "day": 8,
+    "cap": {
+      "it": "Alba alle 6:50 sul bordo del canyon",
+      "en": "Sunrise at 6:50 AM on the canyon rim"
+    },
+    "t": "06:51",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.60569,
+    "lon": -112.15752
+  },
+  {
+    "id": "u62_powell1",
+    "day": 8,
+    "cap": {
+      "it": "Dentro i canyon rossi sommersi di Lake Powell",
+      "en": "Cruising inside the submerged red-rock canyons of Lake Powell"
+    },
+    "t": "16:07",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.95033,
+    "lon": -111.43767
+  },
+  {
+    "id": "u63_jetski",
+    "day": 8,
+    "cap": {
+      "it": "A tutta velocità in moto d’acqua su Lake Powell",
+      "en": "Full throttle on jet skis across Lake Powell"
+    },
+    "t": "16:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.94873,
+    "lon": -111.43676
+  },
+  {
+    "id": "u64_powell2",
+    "day": 8,
+    "cap": {
+      "it": "Sosta bagno in una baia tranquilla tra le rocce",
+      "en": "Swimming break in a quiet red-rock cove"
+    },
+    "t": "18:35",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.96214,
+    "lon": -111.39671
+  },
+  {
+    "id": "u65_gc1",
+    "day": 9,
+    "cap": {
+      "it": "Il fiume Colorado in fondo all’abisso del Grand Canyon",
+      "en": "The Colorado River winding deep inside the Grand Canyon"
+    },
+    "t": "13:40",
+    "w": 1800,
+    "h": 1012,
+    "lat": 36.03859,
+    "lon": -111.83738
+  },
+  {
+    "id": "u66_gcfam",
+    "day": 9,
+    "cap": {
+      "it": "Sul South Rim sotto grandi nuvole estive",
+      "en": "On the South Rim under dramatic summer clouds"
+    },
+    "t": "15:59",
+    "w": 1800,
+    "h": 1012,
+    "lat": 36.06154,
+    "lon": -112.10811
+  },
+  {
+    "id": "u67_gcgold",
+    "day": 9,
+    "cap": {
+      "it": "Luce dorata del tardo pomeriggio sulle pareti del canyon",
+      "en": "Late-afternoon light sculpting the canyon walls"
+    },
+    "t": "17:38",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.05824,
+    "lon": -112.13662
+  },
+  {
+    "id": "u68_gcdawn",
+    "day": 9,
+    "cap": {
+      "it": "Sveglia prima dell’alba per scendere nel canyon",
+      "en": "Pre-dawn start heading down into the canyon"
+    },
+    "t": "05:44",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.05899,
+    "lon": -112.14663
+  },
+  {
+    "id": "u69_gctrail",
+    "day": 9,
+    "cap": {
+      "it": "I tornanti di roccia rossa lungo il sentiero",
+      "en": "Descending the red-rock switchbacks into the gorge"
+    },
+    "t": "07:10",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.06307,
+    "lon": -112.14021
+  },
+  {
+    "id": "u70_r66",
+    "day": 9,
+    "cap": {
+      "it": "Sosta sulla mitica Route 66 a Williams, Arizona",
+      "en": "Classic stop along historic Route 66 in Williams, Arizona"
+    },
+    "t": "15:29",
+    "w": 1800,
+    "h": 1350,
+    "lat": 35.25277,
+    "lon": -112.18408
+  },
+  {
+    "id": "u71_desert",
+    "day": 9,
+    "cap": {
+      "it": "Strada dritta nel deserto al tramonto verso il Nevada",
+      "en": "Open desert highway at golden hour heading for Nevada"
+    },
+    "t": "19:10",
+    "w": 1800,
+    "h": 1350,
+    "lat": 35.44919,
+    "lon": -114.29661
+  },
+  {
+    "id": "u72_caesar",
+    "day": 10,
+    "cap": {
+      "it": "Arrivo di mezzanotte al Caesars Palace",
+      "en": "Midnight arrival at Caesars Palace"
+    },
+    "t": "00:07",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.11628,
+    "lon": -115.17481
+  },
+  {
+    "id": "u73_strip",
+    "day": 10,
+    "cap": {
+      "it": "Passeggiata lungo la Strip di Las Vegas",
+      "en": "Strolling the Las Vegas Strip"
+    },
+    "t": "12:55",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.11754,
+    "lon": -115.172
+  },
+  {
+    "id": "u74_venet",
+    "day": 10,
+    "cap": {
+      "it": "I canali al coperto del Venetian",
+      "en": "Inside The Venetian’s indoor Grand Canal"
+    },
+    "t": "15:47",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.12261,
+    "lon": -115.1692
+  },
+  {
+    "id": "u75_fremont",
+    "day": 10,
+    "cap": {
+      "it": "Sotto la volta luminosa di Fremont Street",
+      "en": "Under the neon canopy of Fremont Street"
+    },
+    "t": "20:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.17058,
+    "lon": -115.14421
+  },
+  {
+    "id": "u76_vegas",
+    "day": 10,
+    "cap": {
+      "it": "Welcome to Fabulous Downtown Las Vegas",
+      "en": "Welcome to Fabulous Downtown Las Vegas"
+    },
+    "t": "21:08",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.16927,
+    "lon": -115.14101
+  },
+  {
+    "id": "u77_peggy",
+    "day": 11,
+    "cap": {
+      "it": "Sosta nel Mojave da Peggy Sue’s 50’s Diner",
+      "en": "Mojave Desert pit stop at Peggy Sue’s 50’s Diner"
+    },
+    "t": "10:49",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.90136,
+    "lon": -116.8833
+  },
+  {
+    "id": "u78_dodgers",
+    "day": 11,
+    "cap": {
+      "it": "Partita dei Dodgers allo stadio di Los Angeles",
+      "en": "Catching a Dodgers game at Dodger Stadium"
+    },
+    "t": "21:54",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.07397,
+    "lon": -118.23916
+  },
+  {
+    "id": "u79_dodgfam",
+    "day": 11,
+    "cap": {
+      "it": "Tutti fuori dal Dodger Stadium a fine partita",
+      "en": "All together outside Dodger Stadium after the game"
+    },
+    "t": "22:19",
+    "w": 1350,
+    "h": 1800,
+    "lat": 34.07499,
+    "lon": -118.23929
+  },
+  {
+    "id": "u80_smonica",
+    "day": 11,
+    "cap": {
+      "it": "Sulla spiaggia di Santa Monica con il Pier sullo sfondo",
+      "en": "On Santa Monica Beach with the Pier ferris wheel behind"
+    },
+    "t": "12:28",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.01154,
+    "lon": -118.50123
+  },
+  {
+    "id": "u81_r66end",
+    "day": 11,
+    "cap": {
+      "it": "Route 66 — End of the Trail sul molo di Santa Monica!",
+      "en": "Route 66 — End of the Trail on Santa Monica Pier!"
+    },
+    "t": "12:48",
+    "w": 1350,
+    "h": 1800,
+    "lat": 34.00942,
+    "lon": -118.49731
+  },
+  {
+    "id": "u82_venice",
+    "day": 11,
+    "cap": {
+      "it": "Lo skatepark di Venice Beach tra le palme",
+      "en": "Venice Beach Skatepark framed by California palms"
+    },
+    "t": "15:16",
+    "w": 1800,
+    "h": 1350,
+    "lat": 33.98695,
+    "lon": -118.4754
+  },
+  {
+    "id": "u83_holly1",
+    "day": 11,
+    "cap": {
+      "it": "In cima a Mount Lee, proprio dietro la scritta HOLLYWOOD",
+      "en": "Atop Mount Lee, right behind the HOLLYWOOD sign"
+    },
+    "t": "10:06",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.13454,
+    "lon": -118.32186
+  },
+  {
+    "id": "u84_holly2",
+    "day": 11,
+    "cap": {
+      "it": "Tutta la famiglia sopra Los Angeles dietro l’insegna",
+      "en": "The whole crew overlooking Los Angeles above the sign"
+    },
+    "t": "10:09",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.13455,
+    "lon": -118.32182
+  },
+  {
+    "id": "u85_sbarb",
+    "day": 11,
+    "cap": {
+      "it": "Tramonto sull’oceano dal molo di Santa Barbara",
+      "en": "Ocean sunset from Santa Barbara’s Stearns Wharf"
+    },
+    "t": "18:24",
+    "w": 1800,
+    "h": 1350,
+    "lat": 34.40808,
+    "lon": -119.68492
+  },
+  {
+    "id": "u86_aquar",
+    "day": 12,
+    "cap": {
+      "it": "La foresta di kelp al Monterey Bay Aquarium",
+      "en": "The kelp forest at the Monterey Bay Aquarium"
+    },
+    "t": "15:20",
+    "w": 1350,
+    "h": 1800,
+    "lat": 36.61866,
+    "lon": -121.90207
+  },
+  {
+    "id": "u87_mont",
+    "day": 12,
+    "cap": {
+      "it": "Sera su Old Fisherman’s Wharf a Monterey",
+      "en": "Evening along Monterey’s Old Fisherman’s Wharf"
+    },
+    "t": "19:57",
+    "w": 1800,
+    "h": 1350,
+    "lat": 36.60395,
+    "lon": -121.89311
+  },
+  {
+    "id": "u88_redwood",
+    "day": 12,
+    "cap": {
+      "it": "Sotto le sequoie giganti della costa californiana",
+      "en": "Beneath towering California coastal redwoods"
+    },
+    "t": "10:19",
+    "w": 1160,
+    "h": 1800,
+    "lat": 37.1703,
+    "lon": -122.2234
+  },
+  {
+    "id": "u89_gg1",
+    "day": 12,
+    "cap": {
+      "it": "Il Golden Gate Bridge intero sotto un cielo perfetto",
+      "en": "The full span of the Golden Gate Bridge under clear blue sky"
+    },
+    "t": "10:51",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.80856,
+    "lon": -122.47062
+  },
+  {
+    "id": "u90_ggbike",
+    "day": 12,
+    "cap": {
+      "it": "In bicicletta attraverso il Golden Gate Bridge",
+      "en": "Biking across the Golden Gate Bridge"
+    },
+    "t": "11:27",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.82948,
+    "lon": -122.47952
+  },
+  {
+    "id": "u91_sailor",
+    "day": 12,
+    "cap": {
+      "it": "Accanto alla statua del Lone Sailor a Vista Point",
+      "en": "Beside the Lone Sailor statue at Vista Point"
+    },
+    "t": "11:50",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.83263,
+    "lon": -122.47992
+  },
+  {
+    "id": "u92_ggfam",
+    "day": 12,
+    "cap": {
+      "it": "Tutta la famiglia a Battery Spencer con il Golden Gate e San Francisco",
+      "en": "The whole family at Battery Spencer overlooking the Golden Gate & San Francisco"
+    },
+    "t": "15:47",
+    "w": 1800,
+    "h": 1012,
+    "lat": 37.82746,
+    "lon": -122.48187
+  },
+  {
+    "id": "u93_alcatr",
+    "day": 12,
+    "cap": {
+      "it": "L’isola di Alcatraz in mezzo alla baia",
+      "en": "Alcatraz Island in the middle of San Francisco Bay"
+    },
+    "t": "16:00",
+    "w": 1800,
+    "h": 1350,
+    "lat": 37.82773,
+    "lon": -122.4815
+  },
+  {
+    "id": "u94_home",
+    "day": 12,
+    "cap": {
+      "it": "Si rientra a casa dopo 30 giorni dall’Atlantico al Pacifico",
+      "en": "Flying home after 30 days from the Atlantic to the Pacific"
+    },
+    "t": "16:43",
+    "w": 1350,
+    "h": 1800,
+    "lat": 37.61291,
+    "lon": -122.38767
+  }
+];
+const STOPS = TRIP.stops, DAYS = TRIP.days;
+const UI = {
+  it: {
+    route: "Percorso", theRoute: "Atlante del Percorso",
+    mapIntro: "Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; scegli tra mappa, scura o satellite.",
+    map: "Mappa", darkMap: "Scura", legend1: "— percorso", legend2: "Mappa schematica: costa approssimata",
+    close: "Chiudi", allTrips: "← Tutti i viaggi", allTripsShort: "← Diari",
+    homeLink: "Home", plannerLink: "Planner", nextLink: "Prossime Mete",
+    storyMode: "Racconto", galleryMode: "Galleria", contactSheet: "Provini a Contatto",
+    photographs: "fotografie", allDays: "Tutti i giorni",
+    days: "Giorni", mapAria: "Mappa schematica del percorso",
+    prev: "Foto precedente", next: "Foto successiva", goDay: "Vai al capitolo →",
+    trips: "Viaggi", of: "di", photo: "Foto", slide: "Immagine"
+  },
+  en: {
+    route: "Route", theRoute: "Interactive Route Atlas",
+    mapIntro: "Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the individual photos; switch between Atlas, Noir, or Satellite.",
+    map: "Atlas", darkMap: "Noir", legend1: "— route", legend2: "Sketch map: coastline approximate",
+    close: "Close", allTrips: "← All trips", allTripsShort: "← Journals",
+    homeLink: "Home", plannerLink: "Planner", nextLink: "Next Trips",
+    storyMode: "Story", galleryMode: "Gallery", contactSheet: "Contact Sheet",
+    photographs: "Photographs", allDays: "All Days",
+    days: "Days", mapAria: "Sketch map of the route",
+    prev: "Previous photo", next: "Next photo", goDay: "Read chapter →",
+    trips: "Trips", of: "of", photo: "Photo", slide: "Slide"
+  }
+};
+
+let LANG = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "it" || q === "en") return q;
+    const s = localStorage.getItem("salber-lang");
+    if (s === "it" || s === "en") return s;
+  } catch (e) {}
+  return "it";
+})();
+
+const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[LANG] ?? v.it) : v;
+const u = k => UI[LANG][k];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, ns) {
+  const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(PHOTOS.map(p => [p.id, p]));
+const cap = p => (p && t(p.cap)) || "";
+const fext = id => (byId[id] && byId[id].ext) || "webp";
+const thumbSrc = id => "foto/" + id + "-t." + fext(id);
+const fullSrc = id => "foto/" + id + "." + fext(id);
+const fmtCoord = (lat, lon) => (lat != null && lon != null)
+  ? `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} · ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`
+  : "";
+
+let curStop = TRIP.startStop, kmVal = null, mapHooks = null, mapInstance = null;
+let viewMode = "story", galleryDay = "all";
+
+/* adaptive header theme */
+function syncHeader() {
+  const hero = $("top"), bar = $("topbar");
+  if (!hero || !bar) return;
+  const solid = scrollY > hero.offsetHeight - 88;
+  bar.classList.toggle("topbar--solid", solid);
+  bar.classList.toggle("topbar--hero", !solid);
+}
+addEventListener("scroll", syncHeader, { passive: true });
+addEventListener("resize", syncHeader);
+
+/* page texts */
+function renderTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t(CFG.pagetitle);
+  $("heroimg").alt = t(CFG.heroalt);
+  const ey = $("heroeye");
+  ey.textContent = "";
+  el("a", { href: "../../" }, ey).textContent = "SALBER";
+  ey.append(" · ");
+  el("a", { href: "../" }, ey).textContent = u("trips");
+  ey.append(" · " + t(CFG.dates) + " · " + t(CFG.region));
+  const titleStr = t(CFG.title);
+  $("herotitle").textContent = titleStr;
+  $("herotitle").classList.toggle("long", Math.max(...titleStr.split(" ").map(w => w.length)) > 9 || titleStr.length > 14);
+  $("herosub").textContent = t(CFG.sub);
+  $("maptitle").textContent = t(CFG.maptitle);
+  $("footertext").textContent = t(CFG.footer);
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = u(e.dataset.t); });
+  document.querySelectorAll("[data-ta]").forEach(e => { const [a, k] = e.dataset.ta.split(":"); e.setAttribute(a, u(k)); });
+
+  const f = $("facts"); f.innerHTML = "";
+  TRIP.facts.forEach(([k, v]) => {
+    const d = el("div", {}, f);
+    el("span", {}, d).textContent = t(k);
+    el("b", {}, d).textContent = t(v);
+  });
+
+  const s = $("stats"); s.innerHTML = "";
+  TRIP.stats.forEach(([v, k], i) => {
+    const d = el("div", {}, s);
+    const b = el("b", {}, d);
+    b.textContent = (i === 0 && kmVal != null) ? kmVal : t(v);
+    if (i === 0) b.id = "km";
+    el("span", {}, d).textContent = t(k);
+  });
+
+  const n = $("daynav");
+  n.querySelectorAll("li.d").forEach(x => x.remove());
+  DAYS.forEach(d => {
+    const li = el("li", { class: "d" }, n);
+    el("a", { href: "#" + d.id }, li).textContent = t(d.nav);
+  });
+
+  const rail = $("stoprail"); rail.innerHTML = "";
+  STOPS.forEach(st => {
+    const btn = el("button", { type: "button", class: "stop-chip" + (st.id === curStop ? " on" : ""), "data-stop": st.id }, rail);
+    btn.textContent = st.n + " · " + t(st.name);
+    btn.addEventListener("click", () => select(st.id, true));
+  });
+
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+  document.querySelectorAll(".view-toggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === viewMode ? "true" : "false"));
+}
+
+/* SVG fallback map */
+const F = TRIP.frame;
+const P = (lon, lat) => [((lon - F[0]) / (F[2] - F[0]) * 760).toFixed(1), ((F[1] - lat) / (F[1] - F[3]) * 640).toFixed(1)];
+(function () {
+  if (TRIP.sea) $("sea").setAttribute("d", "M" + TRIP.sea.map(([a, b]) => P(a, b).join(" ")).join(" L") + " Z");
+  const pts = TRIP.route.map(([a, b]) => P(a, b).map(Number));
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`;
+  }
+  d += ` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  $("route").setAttribute("d", d);
+})();
+
+function renderSvgStops() {
+  const sg = $("stops"); sg.innerHTML = "";
+  STOPS.forEach(s => {
+    const [x, y] = P(s.lon, s.lat);
+    const g = el("g", { class: "stop" + (s.id === curStop ? " on" : ""), tabindex: "0", role: "button", "aria-label": t(s.name), "data-id": s.id }, sg, true);
+    el("circle", { class: "halo", cx: x, cy: y, r: 20 }, g, true);
+    el("circle", { class: "dot", cx: x, cy: y, r: 11 }, g, true);
+    el("text", { class: "n", x: x, y: +y + 0.5 }, g, true).textContent = s.n;
+    el("text", { class: "nm", x: +x + (s.lx ?? 14), y: +y + (s.ly ?? 5) }, g, true).textContent = t(s.name);
+    g.addEventListener("click", () => select(s.id));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s.id); } });
+  });
+}
+
+function select(id, fly = false) {
+  curStop = id;
+  const s = STOPS.find(x => x.id === id) || STOPS[0], card = $("card");
+  document.querySelectorAll(".map .stop").forEach(g => g.classList.toggle("on", g.dataset.id === id));
+  document.querySelectorAll(".pin").forEach(p => p.classList.toggle("on", p.dataset.id === id));
+  document.querySelectorAll("#stoprail .stop-chip").forEach(c => c.classList.toggle("on", c.dataset.stop === id));
+  card.innerHTML = "";
+  const img = el("img", { src: thumbSrc(s.photo), alt: (byId[s.photo] && cap(byId[s.photo])) || t(s.name), loading: "lazy" }, card);
+  img.addEventListener("click", () => openLB(PHOTOS.indexOf(byId[s.photo])));
+  const b = el("div", { class: "body" }, card);
+  el("span", { class: "when" }, b).textContent = t(s.when) + " · " + fmtCoord(s.lat, s.lon);
+  el("h3", {}, b).textContent = t(s.name);
+  el("p", {}, b).textContent = t(s.text);
+  if (s.go) {
+    const a = el("a", { class: "go", href: "#" + s.go }, b);
+    a.textContent = u("goDay");
+    a.addEventListener("click", () => {
+      if (viewMode === "gallery") { viewMode = "story"; renderAll(); }
+    });
+  }
+  if (window.stopLabels) stopLabels();
+  if (fly && mapInstance) {
+    mapInstance.flyTo([s.lat, s.lon], Math.max(mapInstance.getZoom(), 11), { duration: 0.7 });
+  }
+}
+
+/* story & gallery rendering */
+function makeFigure(p, fallbackTitle, extraCls) {
+  const cls = (p.w === p.h ? "sq" : (p.w >= p.h ? "l" : "p")) + (extraCls ? " " + extraCls : "");
+  const f = el("figure", { class: cls, tabindex: "0", role: "button", "aria-label": cap(p) || fallbackTitle });
+  el("img", { src: thumbSrc(p.id), alt: cap(p) || fallbackTitle, loading: "lazy", decoding: "async", width: p.w, height: p.h }, f);
+  if (cap(p)) el("figcaption", {}, f).textContent = cap(p);
+  const idx = PHOTOS.indexOf(p);
+  f.addEventListener("click", () => openLB(idx));
+  f.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      requestAnimationFrame(() => openLB(idx));
+    }
+  });
+  return f;
+}
+
+function renderDays() {
+  const root = $("giorni"); root.innerHTML = "";
+  if (viewMode === "gallery") {
+    const filtered = galleryDay === "all" ? PHOTOS : PHOTOS.filter(p => p.day === Number(galleryDay));
+    const tb = el("div", { class: "gallery-toolbar" }, root);
+    const left = el("div", {}, tb);
+    el("p", { class: "eyebrow" }, left).textContent = u("contactSheet");
+    left.firstChild.style.color = "var(--ink-muted)";
+    el("h2", {}, left).textContent = filtered.length + " " + u("photographs");
+    const pills = el("div", { class: "filter-pills", role: "group" }, tb);
+    const allBtn = el("button", { type: "button", class: "filter-pill" + (galleryDay === "all" ? " on" : "") }, pills);
+    allBtn.textContent = u("allDays");
+    allBtn.addEventListener("click", () => { galleryDay = "all"; renderDays(); });
+    DAYS.forEach((d, di) => {
+      const btn = el("button", { type: "button", class: "filter-pill" + (String(galleryDay) === String(di + 1) ? " on" : "") }, pills);
+      btn.textContent = t(d.nav);
+      btn.addEventListener("click", () => { galleryDay = String(di + 1); renderDays(); });
+    });
+    const grid = el("div", { class: "wall contact-grid" }, root);
+    filtered.forEach(p => grid.appendChild(makeFigure(p, t(DAYS[p.day - 1].title), "")));
+    return;
+  }
+
+  DAYS.forEach((d, di) => {
+    const sec = el("section", { class: "day", id: d.id }, root);
+    const st = el("div", { class: "story" }, sec);
+    el("div", { class: "num" }, st).textContent = String(di + 1).padStart(2, "0");
+    el("span", { class: "date" }, st).textContent = t(d.date);
+    el("h3", {}, st).textContent = t(d.title);
+    t(d.text).forEach(x => { el("p", {}, st).textContent = t(x); });
+    const wh = el("div", { class: "where" }, st);
+    d.where.forEach(w => { el("span", {}, wh).textContent = t(w); });
+    const wall = el("div", { class: "wall" }, sec);
+    PHOTOS.filter(p => p.day === di + 1).forEach((p, k) => {
+      const big = k === 0 && p.w >= p.h;
+      wall.appendChild(makeFigure(p, t(d.title), big ? "big" : ""));
+    });
+  });
+}
+
+/* hero highlights carousel */
+const SLIDES = (() => {
+  const ids = (CFG.hero_slides || []).filter(id => byId[id] && id !== CFG.hero);
+  return ids.length ? [CFG.hero, ...ids] : [CFG.hero];
+})();
+let slideI = 0, slidePaused = false, slideStopped = false;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function slideAlt(i) { return i === 0 ? t(CFG.heroalt) : (cap(byId[SLIDES[i]]) || t(CFG.title)); }
+function renderSlideTexts() {
+  $("slides").querySelectorAll("img").forEach((im, i) => { im.alt = slideAlt(i); });
+  $("hdots").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-label", u("slide") + " " + (i + 1)));
+}
+function goSlide(i) {
+  if (SLIDES.length < 2) return;
+  slideI = (i + SLIDES.length) % SLIDES.length;
+  $("slides").querySelectorAll("img").forEach((im, k) => {
+    const on = k === slideI;
+    im.classList.toggle("on", on);
+    im.setAttribute("aria-hidden", on ? "false" : "true");
+  });
+  $("hdots").querySelectorAll("button").forEach((b, k) => {
+    b.classList.toggle("on", k === slideI);
+    b.setAttribute("aria-current", k === slideI ? "true" : "false");
+  });
+  $("hcount").textContent = String(slideI + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
+}
+if (SLIDES.length > 1) {
+  const box = $("slides"), dots = $("hdots"), ctl = $("hctl"), hero = $("top");
+  SLIDES.slice(1).forEach(id => { el("img", { "data-src": fullSrc(id), alt: "", decoding: "async", "aria-hidden": "true" }, box); });
+  SLIDES.forEach((_, i) => { const b = el("button", { type: "button" }, dots); b.addEventListener("click", () => { slideStopped = true; goSlide(i); }); });
+  ctl.hidden = false;
+  $("hprev").addEventListener("click", () => { slideStopped = true; goSlide(slideI - 1); });
+  $("hnext").addEventListener("click", () => { slideStopped = true; goSlide(slideI + 1); });
+  hero.addEventListener("mouseenter", () => { slidePaused = true; });
+  hero.addEventListener("mouseleave", () => { slidePaused = false; });
+  ctl.addEventListener("focusin", () => { slidePaused = true; });
+  ctl.addEventListener("focusout", () => { slidePaused = false; });
+  let sx = null, sy = null;
+  hero.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { slideStopped = true; goSlide(slideI + (dx < 0 ? 1 : -1)); }
+    sx = null;
+  }, { passive: true });
+  const loadRest = () => box.querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+  if (document.readyState === "complete") setTimeout(loadRest, 250);
+  else addEventListener("load", () => setTimeout(loadRest, 250));
+  goSlide(0);
+  if (!reduceMotion) setInterval(() => { if (!slidePaused && !slideStopped && !document.hidden) goSlide(slideI + 1); }, 6200);
+}
+
+/* cinema lightbox with filmstrip */
+const lb = $("lb"), lbimg = $("lbimg"), lbcap = $("lbcap"), lbstrip = $("lbstrip");
+let cur = 0, lastFocus = null, stripBuilt = false;
+
+function buildStrip() {
+  if (stripBuilt) return;
+  stripBuilt = true;
+  lbstrip.innerHTML = "";
+  PHOTOS.forEach((p, i) => {
+    const b = el("button", { type: "button", class: "strip-thumb", "aria-label": cap(p) || (u("photo") + " " + (i + 1)) }, lbstrip);
+    el("img", { src: thumbSrc(p.id), alt: "", loading: "lazy" }, b);
+    b.addEventListener("click", () => show(i));
+  });
+}
+
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[cur], k = cur;
+  lbimg.src = thumbSrc(p.id);
+  const full = new Image();
+  full.onload = () => { if (cur === k) lbimg.src = full.src; };
+  full.src = fullSrc(p.id);
+  lbimg.alt = cap(p) || u("photo");
+  lbcap.textContent = cap(p) || "";
+  $("lbcnt").textContent = String(cur + 1).padStart(2, "0") + " / " + String(PHOTOS.length).padStart(2, "0");
+  const coords = fmtCoord(p.lat, p.lon);
+  $("lbmeta").textContent = t(DAYS[p.day - 1].date) + (p.t ? " · " + p.t : "") + (coords ? " · " + coords : "");
+  lbstrip.querySelectorAll(".strip-thumb").forEach((th, idx) => {
+    const on = idx === cur;
+    th.classList.toggle("on", on);
+    if (on) th.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+}
+
+function openLB(i) {
+  if (i < 0) return;
+  buildStrip();
+  lastFocus = document.activeElement;
+  show(i);
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => $("lbclose").focus());
+}
+
+function closeLB() {
+  lb.hidden = true;
+  document.body.style.overflow = "";
+  lastFocus && lastFocus.focus();
+}
+
+$("lbprev").onclick = () => show(cur - 1);
+$("lbnext").onclick = () => show(cur + 1);
+$("lbclose").onclick = closeLB;
+lb.addEventListener("click", e => { if (e.target === lb || e.target === $("lbstage")) closeLB(); });
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+let tx = null;
+$("lbstage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("lbstage").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 48) show(cur + (dx < 0 ? 1 : -1));
+  tx = null;
+}, { passive: true });
+
+function renderAll() {
+  renderTexts();
+  if (SLIDES.length > 1) renderSlideTexts();
+  renderSvgStops();
+  select(curStop, false);
+  renderDays();
+  if (!lb.hidden) show(cur);
+  if (mapHooks) mapHooks();
+  syncHeader();
+}
+renderAll();
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === LANG) return;
+  LANG = b.dataset.lang;
+  try { localStorage.setItem("salber-lang", LANG); } catch (e) {}
+  const y = scrollY;
+  renderAll();
+  scrollTo(0, y);
+}));
+
+document.querySelectorAll(".view-toggle button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.mode === viewMode) return;
+  viewMode = b.dataset.mode;
+  document.querySelectorAll(".view-toggle button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === viewMode ? "true" : "false"));
+  renderDays();
+  $("giorni").scrollIntoView({ behavior: "smooth" });
+}));
+
+/* real Leaflet map: OSRM winding road routes on land (no straight lines!), dashed sea track on boat trips */
+(function () {
+  if (!window.L) return;
+  const box = $("lmap"), svg = $("svgmap"), legend = $("legend"), mode = $("mapmode");
+  box.hidden = false;
+  box.classList.add("lmap--editorial");
+  const map = L.map(box, { scrollWheelZoom: false });
+  mapInstance = map;
+
+  const layers = {
+    map: L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }),
+    dark: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Tiles © Esri" }),
+    sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar" })
+  };
+
+  let fails = 0, loaded = 0;
+  layers.map.on("tileload", () => { loaded++; });
+  layers.map.on("tileerror", () => { fails++; if (fails > 3 && loaded === 0) fallback(); });
+  layers.map.addTo(map);
+  setTimeout(() => { if (loaded === 0) fallback(); }, 6000);
+
+  function fallback() {
+    try { map.remove(); } catch (e) {}
+    mapInstance = null; mapHooks = null;
+    box.hidden = true; mode.hidden = true;
+    svg.style.display = ""; legend.style.display = "";
+  }
+  svg.style.display = "none"; legend.style.display = "none"; mode.hidden = false;
+
+  mode.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    Object.values(layers).forEach(l => map.removeLayer(l));
+    layers[b.dataset.l].addTo(map);
+    box.classList.toggle("lmap--editorial", b.dataset.l === "map");
+    mode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+
+  /* Land trips: start empty and draw ONLY real OSRM winding road geometry (never ugly straight lines).
+     Sea trips (routing === false): draw dashed maritime track along coastal waypoints. */
+  const isSea = TRIP.routing === false;
+  const line = L.polyline(
+    isSea ? TRIP.route.map(([a, b]) => [b, a]) : [],
+    { color: "#B8824A", weight: isSea ? 3.5 : 4.5, opacity: 0.92, dashArray: isSea ? "6 7" : null }
+  ).addTo(map);
+
+  if (!isSea) {
+    const wp = TRIP.routeWaypoints || STOPS.map(s => [s.lon, s.lat]);
+    fetch("https://router.project-osrm.org/route/v1/driving/" + wp.map(([a, b]) => a + "," + b).join(";") + "?overview=full&geometries=geojson")
+      .then(r => r.json())
+      .then(j => {
+        const c = j.routes && j.routes[0] && j.routes[0].geometry.coordinates;
+        if (c) {
+          line.setLatLngs(c.map(([x, y]) => [y, x]));
+          kmVal = Math.round(j.routes[0].distance / 1000);
+          const k = $("km");
+          if (k) k.textContent = kmVal;
+        }
+      })
+      .catch(() => {});
+  }
+
+  const tip = p => '<img src="' + thumbSrc(p.id) + '" style="width:140px;display:block;border-radius:4px" alt="">' + (cap(p) ? '<div style="max-width:140px;white-space:normal;margin-top:4px;font-size:12px"></div>' : '');
+  const pm = [], sm = [];
+  PHOTOS.forEach((p, i) => {
+    if (p.lat == null) return;
+    const j = (i % 5 - 2) * 0.00012;
+    pm.push([p, L.circleMarker([p.lat + j, p.lon - j], { radius: 5, color: "#FAF7F2", weight: 1.5, fillColor: "#2B5B6E", fillOpacity: 0.95 })
+      .bindTooltip("", { direction: "top", offset: [0, -6] })
+      .on("click", () => openLB(i))
+      .addTo(map)]);
+  });
+
+  STOPS.forEach(s => {
+    const m = L.marker([s.lat, s.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="pin" data-id="' + s.id + '">' + s.n + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(map);
+    m.on("click", () => select(s.id, false));
+    sm.push([s, m]);
+  });
+
+  window.stopLabels = () => sm.forEach(([s, m]) => {
+    const on = s.id === curStop;
+    m.unbindTooltip();
+    m.bindTooltip(t(s.name), { permanent: on, direction: "right", offset: [16, 0], className: "plabel" });
+    m.setZIndexOffset(on ? 1000 : 0);
+  });
+
+  mapHooks = () => {
+    pm.forEach(([p, m]) => {
+      const w = document.createElement("div");
+      w.innerHTML = tip(p);
+      const c = w.querySelector("div");
+      if (c) c.textContent = cap(p);
+      m.setTooltipContent(w);
+    });
+    stopLabels();
+  };
+  mapHooks();
+  map.fitBounds(L.latLngBounds(STOPS.map(s => [s.lat, s.lon])), { paddingTopLeft: [44, 50], paddingBottomRight: [140, 44] });
+  map.on("click", () => map.scrollWheelZoom.enable());
+  select(curStop, false);
+})();
+
+/* scroll-spy nav highlight */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll("#daynav a").forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  const watch = () => {
+    io.disconnect();
+    document.querySelectorAll("#daynav a").forEach(l => {
+      const s = document.querySelector(l.getAttribute("href"));
+      s && io.observe(s);
+    });
+  };
+  watch();
+  document.querySelectorAll(".lang button, .view-toggle button").forEach(b => b.addEventListener("click", watch));
+})();
+</script>
+
+</body>
+</html>

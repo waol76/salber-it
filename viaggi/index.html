@@ -76,7 +76,7 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(250,247,242,.34);color:#FAF7F2;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
 .btn-ghost:hover{background:rgba(255,255,255,.14)}
 
-.spotlight-rail{margin-top:32px;padding-top:20px;border-top:1px solid rgba(250,247,242,.18);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:16px;align-items:center}
+.spotlight-rail{margin-top:32px;padding-top:20px;border-top:1px solid rgba(250,247,242,.18);display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:14px;align-items:center}
 .spotlight-tab{text-align:left;padding:8px 4px 10px;position:relative;opacity:.56;transition:opacity .25s}
 .spotlight-tab:hover,.spotlight-tab.on{opacity:1}
 .spotlight-tab__num{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;color:var(--brass-light);display:block;margin-bottom:4px}
@@ -309,6 +309,23 @@ const TRIPS = [
     cover: "2026-07-provenza/foto/f106.webp",
     thumb: "2026-07-provenza/foto/f106-t.webp",
     center: [43.88, 5.65]
+  },
+  {
+    href: "2024-07-usa-coast-to-coast/",
+    title: { it: "USA Coast to Coast", en: "USA Coast to Coast" },
+    display: { it: "USA <em>Coast to Coast</em>", en: "USA <em>Coast to Coast</em>" },
+    dates: { it: "19 luglio – 17 agosto 2024", en: "19 July – 17 August 2024" },
+    shortDate: { it: "Est 2024", en: "Sum 2024" },
+    country: { it: "Stati Uniti", en: "United States" },
+    region: { it: "Dall'Atlantico al Pacifico", en: "Atlantic to Pacific" },
+    summary: {
+      it: "Trenta giorni on the road da Washington a San Francisco: Filadelfia, Niagara Falls, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce, Lake Powell, Grand Canyon, Las Vegas, Los Angeles e il Golden Gate.",
+      en: "Thirty days on the road from Washington, D.C. to San Francisco: Philadelphia, Niagara Falls, Chicago, Badlands, Mount Rushmore, Yellowstone, Grand Teton, Bryce Canyon, Lake Powell, Grand Canyon, Las Vegas, Los Angeles, and the Golden Gate."
+    },
+    meta: { it: "30 giorni · 94 foto", en: "30 days · 94 photos" },
+    cover: "2024-07-usa-coast-to-coast/foto/u92_ggfam.webp",
+    thumb: "2024-07-usa-coast-to-coast/foto/u92_ggfam-t.webp",
+    center: [39.80, -105.50]
   }
 ];
 
@@ -317,27 +334,27 @@ const UI = {
     pageTitle: "SALBER — Diario di Viaggio", sub: "Casa dei Viaggi",
     navHome: "Home", navPlanner: "Planner", navNext: "Prossime Mete", navJournals: "Diari", invite: "Invita",
     explore: "Apri il Diario", viewAtlas: "Vedi Atlante", read: "Leggi",
-    archiveEye: "Collezione 2026 · Quattro Viaggi",
+    archiveEye: "Collezione 2024 – 2026 · Cinque Viaggi",
     archiveTitle: "I Diari di <em>Famiglia</em>",
-    archiveDesc: "Quattro racconti tra Mediterraneo, Andalusia, Provenza e Lazio — ricostruiti dalle foto, dalle rotte e dagli appunti di famiglia.",
-    atlasEye: "Europa del Sud · Atlante Interattivo",
-    atlasTitle: "Dove ci ha portato <em>l’anno</em>",
+    archiveDesc: "Cinque racconti tra Stati Uniti, Mediterraneo, Andalusia, Provenza e Lazio — ricostruiti dalle foto, dalle rotte e dagli appunti di famiglia.",
+    atlasEye: "Europa & Stati Uniti · Atlante Interattivo",
+    atlasTitle: "Dove ci hanno portato <em>i viaggi</em>",
     atlasDesc: "Seleziona un numero sulla mappa o un viaggio qui sotto per l’anteprima e per aprire il diario completo.",
     map: "Mappa",
-    footerNote: "Archivio privato di viaggi di famiglia · Italia, Spagna e Francia"
+    footerNote: "Archivio privato di viaggi di famiglia · Stati Uniti, Italia, Spagna e Francia"
   },
   en: {
     pageTitle: "SALBER — Travel Journal", sub: "Travel House",
     navHome: "Home", navPlanner: "Planner", navNext: "Next Trips", navJournals: "Journals", invite: "Invite",
     explore: "Explore Journal", viewAtlas: "View Atlas", read: "Read Journal",
-    archiveEye: "2026 Collection · Four Journeys",
+    archiveEye: "2024 – 2026 Collection · Five Journeys",
     archiveTitle: "The Family <em>Journals</em>",
-    archiveDesc: "Four dispatches across the Mediterranean, Andalusia, Provence, and Lazio — stitched together from camera rolls, routes, and family notes.",
-    atlasEye: "Southern Europe · Interactive Atlas",
-    atlasTitle: "Where the <em>year</em> took us",
+    archiveDesc: "Five dispatches across the United States, the Mediterranean, Andalusia, Provence, and Lazio — stitched together from camera rolls, routes, and family notes.",
+    atlasEye: "Europe & United States · Interactive Atlas",
+    atlasTitle: "Where the <em>road</em> took us",
     atlasDesc: "Click any numbered marker or trip chip below to preview the journey and open its full photo essay.",
     map: "Atlas",
-    footerNote: "Private family travel archive · Italy, Spain & France"
+    footerNote: "Private family travel archive · United States, Italy, Spain & France"
   }
 };
 
@@ -413,7 +430,7 @@ function selectAtlasTrip(i, fly = false) {
     m.bindTooltip(t(TRIPS[k].title), { permanent: on, direction: "right", offset: [16, 0], className: "plabel" });
     if (on) m.openTooltip();
   });
-  if (fly && homeMap) homeMap.flyTo(tr.center, 7, { duration: 0.85 });
+  if (fly && homeMap) homeMap.flyTo(tr.center, tr.href.includes("usa") ? 4 : 7, { duration: 0.85 });
 }
 
 function renderAll() {
@@ -506,7 +523,7 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
     m.on("click", () => selectAtlasTrip(i, true));
     return m;
   });
-  homeMap.fitBounds(L.latLngBounds(TRIPS.map(tr => tr.center)), { paddingTopLeft: [55, 55], paddingBottomRight: [145, 55], maxZoom: 6 });
+  homeMap.fitBounds(L.latLngBounds(TRIPS.map(tr => tr.center)), { paddingTopLeft: [45, 45], paddingBottomRight: [120, 45], maxZoom: 4 });
   selectAtlasTrip(0, false);
 })();
 
