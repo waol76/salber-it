@@ -1,0 +1,22 @@
+{"pagetitle":"Ronda, settembre 2026","title":"Ronda","dates":"26 settembre 2026","region":"Andalusia",
+ "hero":"r02","heroalt":"La gola del Tajo a Ronda sotto un cielo limpido",
+ "sub":"Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.",
+ "maptitle":"Da Málaga alla città sul precipizio",
+ "footer":"Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.",
+ "trip":{
+  "facts":[["Giorni","1"],["Tappe","4"],["Km, andata","≈ 100"],["Foto scattate","25"]],
+  "stats":[["≈ 100","km da Málaga"],["100","m, la gola del Tajo"],["12","foto scelte"],["739","m di quota"]],
+  "frame":[-5.4,37.0,-4.2,36.4],
+  "sea":[[-5.4,36.42],[-5.2,36.48],[-4.9,36.5],[-4.6,36.55],[-4.45,36.7],[-4.2,36.72],[-4.2,36.4],[-5.4,36.4]],
+  "route":[[-4.42,36.72],[-4.75,36.74],[-5.0,36.78],[-5.166,36.7408],[-5.161,36.7544]],
+  "routeWaypoints":[[-4.42,36.72],[-5.166,36.7408],[-5.161,36.7544]],
+  "startStop":"tajo",
+  "stops":[
+   {"id":"mirador","n":1,"name":"Belvedere sul Tajo","lat":36.7408,"lon":-5.166,"lx":14,"ly":-12,"when":"12:10","photo":"r00","go":"g1","text":"Primo affaccio sulla gola, con le case bianche appese al bordo."},
+   {"id":"tajo","n":2,"name":"Sentiero nella gola","lat":36.7394,"lon":-5.1675,"lx":-150,"ly":18,"when":"12:30","photo":"r06","go":"g1","text":"Con il casco, lungo la passerella che scende dentro il Tajo, tra pareti di roccia e l'acqua verde del Guadalevín sul fondo."},
+   {"id":"serrania","n":3,"name":"Mirador","lat":36.7412,"lon":-5.168,"lx":-80,"ly":-14,"when":"13:40","photo":"r16","go":"g1","text":"La vista aperta sulla Serranía de Ronda, con la campagna dorata di fine settembre."},
+   {"id":"pranzo","n":4,"name":"Il pranzo","lat":36.7544,"lon":-5.161,"lx":14,"ly":5,"when":"14:45","photo":"r20","go":"g1","text":"Tavolata lunga, carne alla brace servita sulla pietra e un Ribera del Duero."}
+  ],
+  "days":[{"id":"g1","nav":"Sab 26 · Ronda","date":"Sabato 26 settembre","title":"Sul bordo del Tajo","where":["Ronda","Tajo","Serranía"],
+   "text":["Un'ora e mezza di curve da Málaga e si arriva nella città costruita sull'orlo di una gola profonda cento metri.","Prima il belvedere, poi giù: caschi bianchi in testa e passerella dentro il Tajo, con la roccia a un palmo e il fiume in fondo.","Risaliti, il mirador sulla Serranía e infine il meritato pranzo: una tavolata, la chuleta sulla pietra, il vino giusto."]}]
+ }}

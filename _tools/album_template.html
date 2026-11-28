@@ -1,0 +1,171 @@
+<header class="hero" id="top">
+  <img src="foto/__HERO__.webp" alt="__HEROALT__">
+  <div class="wrap inner">
+    <p class="eyebrow">Viaggi · __DATES__ · __REGION__</p>
+    <h1>__TITLE__</h1>
+    <p class="sub">__SUB__</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<nav class="days" aria-label="Giorni"><div class="wrap"><ul id="daynav">
+  <li><a href="#percorso">Percorso</a></li>
+</ul></div></nav>
+
+<main>
+<section class="wrap" id="percorso">
+  <div class="sechead">
+    <p class="eyebrow">Il percorso</p>
+    <h2>__MAPTITLE__</h2>
+    <p>Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+  </div>
+  <div class="mapgrid">
+    <div class="mapbox">
+      <div id="lmap" hidden></div>
+      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
+      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso">
+        <rect class="land" width="760" height="640"/>
+        <path class="sea" id="sea"/>
+        <path class="route" id="route"/>
+        <g id="stops"></g>
+      </svg>
+      <div class="legend" id="legend"><span>— percorso</span><span>Mappa schematica: costa approssimata</span></div>
+    </div>
+    <div class="panel">
+      <article class="card" id="card" aria-live="polite"></article>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="giorni"></div>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="stage"><img id="lbimg" alt=""></div>
+  <div class="bar">
+    <div class="cap" id="lbcap"></div>
+    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente">←</button><button type="button" id="lbnext" aria-label="Foto successiva">→</button><button type="button" id="lbclose" aria-label="Chiudi">Chiudi</button></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>__FOOTER__</p>
+  <p><a href="../">← Tutti i viaggi</a></p>
+</footer>
+
+<script>
+const TRIP = __TRIP__;
+const PHOTOS = __PHOTOS__;
+const STOPS = TRIP.stops, DAYS = TRIP.days;
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,ns){const e=ns?document.createElementNS(NS,tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const byId=Object.fromEntries(PHOTOS.map(p=>[p.id,p]));
+
+/* facts, stats, day nav */
+(function(){
+  const f=document.getElementById("facts");TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=k;el("b",{},d).textContent=v;});
+  const s=document.getElementById("stats");TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=v;if(i===0)b.id="km";el("span",{},d).textContent=k;});
+  const n=document.getElementById("daynav");DAYS.forEach(d=>{const li=el("li",{},n);el("a",{href:"#"+d.id},li).textContent=d.nav;});
+})();
+
+/* drawn fallback map */
+const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
+const P=(lon,lat)=>[((lon-F[0])/(F[2]-F[0])*760).toFixed(1),((F[1]-lat)/(F[1]-F[3])*640).toFixed(1)];
+(function(){
+  if(TRIP.sea)document.getElementById("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
+  const pts=TRIP.route.map(([a,b])=>P(a,b).map(Number));
+  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}d+=` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  document.getElementById("route").setAttribute("d",d);
+  const sg=document.getElementById("stops");
+  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop",tabindex:"0",role:"button","aria-label":s.name,"data-id":s.id},sg,true);
+    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
+    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=s.name;
+    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+})();
+function select(id){
+  const s=STOPS.find(x=>x.id===id),card=document.getElementById("card");
+  document.querySelectorAll(".map .stop").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
+  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.id===id));
+  card.innerHTML="";
+  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:byId[s.photo]?.cap||s.name,loading:"lazy"},card);
+  img.addEventListener("click",()=>openLB(PHOTOS.indexOf(byId[s.photo])));
+  const b=el("div",{class:"body"},card);
+  el("span",{class:"when"},b).textContent=s.when;el("h3",{},b).textContent=s.name;el("p",{},b).textContent=s.text;
+  el("a",{class:"go",href:"#"+s.go},b).textContent="Vai al giorno →";
+}
+select(TRIP.startStop);
+
+/* days */
+(function(){
+  const root=document.getElementById("giorni");
+  DAYS.forEach((d,di)=>{
+    const sec=el("section",{class:"day",id:d.id},root);
+    const st=el("div",{class:"story"},sec);
+    el("div",{class:"num"},st).textContent=di+1;
+    el("span",{class:"date"},st).textContent=d.date;
+    el("h3",{},st).textContent=d.title;
+    d.text.forEach(t=>{el("p",{},st).textContent=t;});
+    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=w;});
+    const wall=el("div",{class:"wall"},sec);
+    PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
+      const big=k===0||(p.cap&&k%5===0);
+      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0"},wall);
+      el("img",{src:"foto/"+p.id+"-t.webp",alt:p.cap||d.title,loading:"lazy",width:p.w,height:p.h},f);
+      if(p.cap)el("figcaption",{},f).textContent=p.cap;
+      const open=()=>openLB(PHOTOS.indexOf(p));
+      f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    });
+  });
+})();
+
+/* lightbox */
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+let cur=0,lastFocus=null;
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbimg.src="foto/"+p.id+".webp";lbimg.alt=p.cap||"Foto";lbcap.innerHTML="";lbcap.append(document.createTextNode(p.cap||" "));const s=document.createElement("small");s.textContent=DAYS[p.day-1].date+(p.t?" · "+p.t:"")+" · "+(cur+1)+" di "+PHOTOS.length;lbcap.append(s);}
+function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;document.getElementById("lbclose").focus();document.body.style.overflow="hidden";}
+function closeLB(){lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
+document.getElementById("lbprev").onclick=()=>show(cur-1);
+document.getElementById("lbnext").onclick=()=>show(cur+1);
+document.getElementById("lbclose").onclick=closeLB;
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))closeLB();});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
+
+/* real map (on salber.it); stays on the drawn map if tiles can't load */
+(function(){
+  if(!window.L)return;
+  const box=document.getElementById("lmap"),svg=document.getElementById("svgmap"),legend=document.getElementById("legend"),mode=document.getElementById("mapmode");
+  box.hidden=false;
+  const map=L.map(box,{scrollWheelZoom:false});
+  const layers={map:L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+                sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar"})};
+  let fails=0,loaded=0;
+  layers.map.on("tileload",()=>{loaded++;});layers.map.on("tileerror",()=>{fails++;if(fails>3&&loaded===0)fallback();});
+  layers.map.addTo(map);setTimeout(()=>{if(loaded===0)fallback();},6000);
+  function fallback(){try{map.remove();}catch(e){}box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
+  svg.style.display="none";legend.style.display="none";mode.hidden=false;
+  mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
+  const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
+  const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
+  fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
+    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));const k=document.getElementById("km");if(k)k.textContent=Math.round(j.routes[0].distance/1000);}}).catch(()=>{});
+  PHOTOS.forEach((p,i)=>{if(p.lat==null)return;const j=(i%5-2)*0.00012;
+    L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
+     .bindTooltip('<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px">'+(p.cap?'<div style="max-width:140px;white-space:normal;margin-top:4px">'+p.cap+'</div>':''),{direction:"top",offset:[0,-6]})
+     .on("click",()=>openLB(i)).addTo(map);});
+  STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+    m.bindTooltip(s.name,{permanent:true,direction:"right",offset:[16,0],className:"plabel"});m.on("click",()=>select(s.id));});
+  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])).pad(0.12));
+  map.on("click",()=>map.scrollWheelZoom.enable());
+  select(TRIP.startStop);
+})();
+
+/* nav highlight */
+(function(){
+  const links=[...document.querySelectorAll("nav.days a")];if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
+  links.forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});
+})();
+</script>
