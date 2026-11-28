@@ -227,9 +227,15 @@ table.matrix tbody tr:last-child td{border-bottom:0}
 @media(max-width:720px){
   :root{--topbar-h:60px}
   .brand__sub,.user-pill{display:none}
-  .topbar__inner{padding:0 12px;gap:6px}
-  .nav-pill{padding:6px 8px;font-size:.64rem}
-  .invite-btn{padding:5px 9px;font-size:.6rem}
+  .topbar__inner{padding:0 10px;gap:4px}
+  .brand{gap:6px}
+  .brand__text{font-size:.68rem;letter-spacing:.14em}
+  .topbar__nav{gap:2px}
+  .nav-pill{padding:5px 7px;font-size:.6rem;letter-spacing:.06em}
+  .topbar__right{gap:5px}
+  .invite-btn{padding:4px 8px;font-size:.58rem;letter-spacing:.06em}
+  .lang{padding:2px}
+  .lang button{padding:4px 6px;font-size:.58rem}
   .ccard__fact{grid-template-columns:1fr;gap:2px}
 }
 </style>
@@ -494,7 +500,7 @@ const OPTIONS = [
     short: { it: 'Perù', en: 'Peru' },
     tag: { it: 'Opzione 2 · Ande & Amazzonia', en: 'Option 2 · Andes & Amazon' },
     title: { it: 'Perù, Ande e Amazzonia', en: 'Peru: Andes to Amazon' },
-    route: 'Lima · Valle Sacra · Salkantay & Machu Picchu · Tambopata · Colca',
+    route: { it: 'Lima · Valle Sacra · Salkantay & Machu Picchu · Tambopata · Colca', en: 'Lima · Sacred Valley · Salkantay & Machu Picchu · Tambopata · Colca' },
     summary: {
       it: 'Cinque giorni a piedi fino a Machu Picchu all’alba, tre notti nella foresta amazzonica, i condor del Colca e la cucina di Lima. Il viaggio più attivo e più vario.',
       en: 'Five days trekking into Machu Picchu at sunrise, three nights deep in the Amazon rainforest, Colca Canyon condors, and Lima’s food scene. The most active and varied journey.'
@@ -509,7 +515,7 @@ const OPTIONS = [
     short: { it: 'Cina & Giappone', en: 'China & Japan' },
     tag: { it: 'Opzione 3 · Oriente', en: 'Option 3 · East Asia' },
     title: { it: 'Cina e Giappone', en: 'China & Japan' },
-    route: 'Pechino · Xi’an · Chengdu · Shanghai · Tokyo · Monte Fuji · Kyoto',
+    route: { it: 'Pechino · Xi’an · Chengdu · Shanghai · Tokyo · Monte Fuji · Kyoto', en: 'Beijing · Xi’an · Chengdu · Shanghai · Tokyo · Mount Fuji · Kyoto' },
     summary: {
       it: 'La Grande Muraglia, i guerrieri di terracotta e i panda di Chengdu, poi Tokyo, l’alba dalla cima del Monte Fuji e i templi silenziosi di Kyoto.',
       en: 'The Great Wall, Terracotta Warriors and Chengdu pandas, followed by electric Tokyo, sunrise from Mount Fuji’s summit, and Kyoto’s timeless temples.'
@@ -724,6 +730,20 @@ function renderAll() {
   const isAdmin = session?.user?.role === 'admin';
   const myEmail = session?.user?.email || '';
 
+  // Localize placeholders & select option labels cleanly
+  document.getElementById('idea-title').placeholder = LANG === 'it' ? 'Es. Mongolfiera all’alba sul Mara' : 'e.g. Sunrise hot-air balloon over the Mara';
+  document.getElementById('idea-note').placeholder = LANG === 'it' ? 'Aggiungi un consiglio o cosa vorresti fare...' : 'Share why this would be unforgettable...';
+  document.getElementById('comment-body').placeholder = LANG === 'it' ? 'Scrivi dubbi, preferenze di date o proposte per la famiglia...' : 'Share a thought, date preference, or question...';
+  ['winner-select', 'idea-opt', 'comment-opt'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    [...sel.options].forEach(o => {
+      if (o.value === 'safari') o.textContent = LANG === 'it' ? 'Kenya Safari & Mare' : 'Kenya Safari & Ocean';
+      if (o.value === 'peru') o.textContent = LANG === 'it' ? 'Perù: Ande & Amazzonia' : 'Peru: Andes & Amazon';
+      if (o.value === 'japan-china') o.textContent = LANG === 'it' ? 'Cina & Giappone' : 'China & Japan';
+    });
+  });
+
   // Hero status & metadata
   const sp = document.getElementById('status-pill');
   sp.classList.toggle('confirmed', Boolean(winnerId));
@@ -786,7 +806,7 @@ function renderAll() {
           <span class="ccard__score">${pts} ${u('votesUnit')}</span>
         </div>
         <h3>${t(opt.title)}</h3>
-        <p class="ccard__route">${esc(opt.route)}</p>
+        <p class="ccard__route">${esc(t(opt.route))}</p>
         <p class="ccard__summary">${t(opt.summary)}</p>
         <div class="ccard__facts">
           <div class="ccard__fact"><span>${u('momentLbl')}</span><b>${t(opt.moment)}</b></div>

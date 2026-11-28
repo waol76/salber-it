@@ -134,9 +134,15 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 @media(max-width:720px){
   :root{--topbar-h:60px}
   .brand__sub,.user-pill{display:none}
-  .topbar__inner{padding:0 12px;gap:6px}
-  .nav-pill{padding:6px 8px;font-size:.64rem}
-  .invite-btn{padding:5px 9px;font-size:.6rem}
+  .topbar__inner{padding:0 10px;gap:4px}
+  .brand{gap:6px}
+  .brand__text{font-size:.68rem;letter-spacing:.14em}
+  .topbar__nav{gap:2px}
+  .nav-pill{padding:5px 7px;font-size:.6rem;letter-spacing:.06em}
+  .topbar__right{gap:5px}
+  .invite-btn{padding:4px 8px;font-size:.58rem;letter-spacing:.06em}
+  .lang{padding:2px}
+  .lang button{padding:4px 6px;font-size:.58rem}
   .world-map-wrap{height:380px}
 }
 </style>
@@ -181,7 +187,7 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
         <div><span data-t="stNext">Prossima Partenza</span><b id="st-next">22 Lug 2027</b></div>
         <div><span data-t="stCountdown">Mancano</span><b id="st-days">—</b></div>
         <div><span data-t="stOptions">Opzioni sul Tavolo</span><b id="st-opts">3</b></div>
-        <div><span data-t="stJournals">Diari Pubblicati</span><b>4 · 146 foto</b></div>
+        <div><span data-t="stJournals">Diari Pubblicati</span><b id="st-journals">4 · 146 foto</b></div>
       </div>
     </div>
   </section>
@@ -256,7 +262,7 @@ const OPTIONS = [
     id: 'peru',
     tag: { it: 'Opzione 2 · Ande & Amazzonia', en: 'Option 2 · Andes & Amazon' },
     title: { it: 'Perù, Ande e Amazzonia', en: 'Peru: Andes to Amazon' },
-    route: 'Lima · Valle Sacra · Salkantay & Machu Picchu · Tambopata · Colca',
+    route: { it: 'Lima · Valle Sacra · Salkantay & Machu Picchu · Tambopata · Colca', en: 'Lima · Sacred Valley · Salkantay & Machu Picchu · Tambopata · Colca' },
     desc: {
       it: 'Cinque giorni di trekking fino a Machu Picchu all’alba, tre notti nella foresta amazzonica, i condor del Colca e la cucina di Lima.',
       en: 'Five days trekking into Machu Picchu at sunrise, three nights deep in the Amazon rainforest, Colca Canyon condors, and Lima’s food scene.'
@@ -267,7 +273,7 @@ const OPTIONS = [
     id: 'japan-china',
     tag: { it: 'Opzione 3 · Oriente', en: 'Option 3 · East Asia' },
     title: { it: 'Cina e Giappone', en: 'China & Japan' },
-    route: 'Pechino · Xi’an · Chengdu · Tokyo · Monte Fuji · Kyoto',
+    route: { it: 'Pechino · Xi’an · Chengdu · Tokyo · Monte Fuji · Kyoto', en: 'Beijing · Xi’an · Chengdu · Tokyo · Mount Fuji · Kyoto' },
     desc: {
       it: 'La Grande Muraglia, i panda di Chengdu, poi Tokyo, l’alba dalla cima del Monte Fuji e i templi silenziosi di Kyoto.',
       en: 'The Great Wall and Chengdu pandas, followed by neon Tokyo, sunrise from the summit of Mount Fuji, and Kyoto’s timeless temples.'
@@ -357,20 +363,22 @@ function render() {
   const dLeft = Math.max(0, Math.floor((dep - new Date()) / 864e5));
   document.getElementById('st-days').textContent = `${dLeft} ${u('daysWord')}`;
   document.getElementById('st-next').textContent = LANG === 'it' ? '22 Lug 2027' : '22 Jul 2027';
+  document.getElementById('st-journals').textContent = LANG === 'it' ? '4 · 146 foto' : '4 · 146 photos';
 
   const votes = plannerState?.votes || [];
   document.getElementById('options-grid').innerHTML = OPTIONS.map(opt => {
     const ov = votes.filter(v => v.option_id === opt.id);
     const tops = ov.filter(v => v.rank === 'top').length;
     const isWin = winnerId === opt.id;
+    const voteWord = LANG === 'it' ? (ov.length === 1 ? 'voto' : 'voti') : (ov.length === 1 ? 'vote' : 'votes');
     return `
       <a class="opt-card ${isWin ? 'winner' : ''}" href="/planner/#opt-${opt.id}">
         <div class="opt-top">
           <span class="opt-tag">${isWin ? '★ ' : ''}${t(opt.tag)}</span>
-          <span class="opt-votes">${tops ? `★ ${tops} · ` : ''}${ov.length} ${u('votesLabel')}</span>
+          <span class="opt-votes">${tops ? `★ ${tops} · ` : ''}${ov.length} ${voteWord}</span>
         </div>
         <h3>${t(opt.title)}</h3>
-        <p class="opt-route">${opt.route}</p>
+        <p class="opt-route">${t(opt.route)}</p>
         <p class="opt-desc">${t(opt.desc)}</p>
         <div class="opt-foot">
           <span>21 ${u('daysWord')} · 6</span>
