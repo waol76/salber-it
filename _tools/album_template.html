@@ -150,8 +150,11 @@ function renderDays(){
 const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
 let cur=0,lastFocus=null;
 function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur],k=cur;lbimg.src="foto/"+p.id+"-t.webp";const full=new Image();full.onload=()=>{if(cur===k)lbimg.src=full.src;};full.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
-function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;$("lbclose").focus();document.body.style.overflow="hidden";}
-function closeLB(){lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
+let openedAt=0;
+/* focus moves to Close only after the opening key is released, so Enter can't also press Close */
+function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;openedAt=performance.now();document.body.style.overflow="hidden";
+  const f=()=>{if(!lb.hidden)$("lbclose").focus();};document.addEventListener("keyup",f,{once:true});setTimeout(f,400);}
+function closeLB(){if(performance.now()-openedAt<350)return;lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
 $("lbprev").onclick=()=>show(cur-1);
 $("lbnext").onclick=()=>show(cur+1);
 $("lbclose").onclick=closeLB;
