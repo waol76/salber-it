@@ -10,6 +10,12 @@
  },
  "region": "Andalusia",
  "hero": "r02",
+ "hero_slides": [
+  "r02",
+  "r16",
+  "r09",
+  "r03"
+ ],
  "heroalt": {
   "it": "La gola del Tajo a Ronda sotto un cielo limpido",
   "en": "The Tajo gorge in Ronda under a clear sky"

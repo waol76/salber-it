@@ -16,6 +16,13 @@
   "en": "Balearic Islands"
  },
  "hero": "c5902",
+ "hero_slides": [
+  "c5902",
+  "c5889",
+  "c5783",
+  "c5943",
+  "c5977"
+ ],
  "heroalt": {
   "it": "Il sole eclissato, a falce, sopra il mare al tramonto, con uno yacht che passa",
   "en": "The eclipsed sun, a crescent over the sea at sunset, with a yacht passing"

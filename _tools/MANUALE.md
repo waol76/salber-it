@@ -46,9 +46,10 @@ Gli album sono pubblici ma nascosti: `noindex, nofollow` in ogni pagina e `robot
    - le posizioni esatte sulla mappa vanno bene.
 5. **Convertire** in WebP senza EXIF: `<id>.webp` a 1800 px (qualità 74) e `<id>-t.webp` a 720 px (qualità 70), in `foto/`.
 6. **Scrivere** `photos.json` (id, giorno, didascalia, ora, larghezza, altezza, lat, lon) e `config.json` (titoli, fatti, tappe con coordinate, giorni con testo). Usare come esempio `viaggi/2026-09-ronda/config.json`. Ogni testo (titoli, fatti, tappe, giorni, didascalie) si scrive in due lingue: `{"it": "...", "en": "..."}`; i nomi di luogo uguali nelle due lingue restano stringhe semplici.
-7. Per i viaggi in barca mettere `"routing": false` in `trip`, così il percorso resta una linea in mare invece di seguire le strade.
-8. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
-9. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
+7. Facoltativo: `"hero_slides"` in `config.json`, 4–5 id di foto orizzontali per il carosello in copertina (la prima è sempre `hero`). Scorre da solo ogni 6 secondi, si ferma col mouse sopra o dopo un clic, e resta fermo se il sistema chiede meno animazioni. Senza l'elenco la copertina resta fissa.
+8. Per i viaggi in barca mettere `"routing": false` in `trip`, così il percorso resta una linea in mare invece di seguire le strade.
+9. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
+10. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
 
 La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite Esri, percorso, punto per ogni foto, tappe numerate), capitoli per giorno, griglia di foto e visualizzatore a schermo intero. Stile: font Bricolage Grotesque, Newsreader e DM Mono, tema chiaro e scuro.
 

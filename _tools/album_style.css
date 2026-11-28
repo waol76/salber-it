@@ -31,9 +31,12 @@ button{font:inherit; color:inherit}
 
 /* hero: a real photo */
 .hero{position:relative; min-height:min(86vh,780px); display:grid; align-items:end; color:#F4EFE4; overflow:hidden; isolation:isolate; background:#1a1a1a}
-.hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+.slides{position:absolute; inset:0; z-index:-2}
+.slides img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .7s ease}
+.slides img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 /* dark scrim behind all hero text and stats; the fade to the page starts only below the stats row */
-.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(10,14,12,.15) 0%,rgba(10,14,12,.05) 28%,rgba(10,14,12,.72) 62%,rgba(10,14,12,.82) calc(100% - 64px),var(--bg) 100%)}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(10,14,12,.38) 0%,rgba(10,14,12,.12) 30%,rgba(10,14,12,.72) 62%,rgba(10,14,12,.82) calc(100% - 64px),var(--bg) 100%)}
 .hero .inner{display:grid; gap:18px; padding-block:48px 34px; margin-bottom:56px; text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero .eyebrow a{color:inherit; text-decoration:underline; text-decoration-color:rgba(244,239,228,.45); text-underline-offset:3px}
 .hero .eyebrow a:hover{text-decoration-color:currentColor}
@@ -146,3 +149,15 @@ footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--mu
 #percorso,.day{scroll-margin-top:64px}
 /* right-edge fade when the day nav has more items off screen */
 nav.days ul.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+
+/* hero carousel controls: in the band below the stats, clear of the text and the IT/EN switch */
+.hctl{position:absolute; z-index:2; right:clamp(16px,4vw,40px); bottom:12px; display:flex; align-items:center; gap:6px; padding:3px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
+.hctl[hidden]{display:none}
+.hctl > button{all:unset; cursor:pointer; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:#F4EFE4; font:400 20px/1 var(--display); opacity:.8}
+.hctl > button:hover{opacity:1; background:rgba(255,255,255,.12)}
+.hdots{display:flex; gap:2px}
+.hdots button{all:unset; cursor:pointer; width:18px; height:30px; display:grid; place-items:center}
+.hdots button::before{content:""; width:6px; height:6px; border-radius:50%; background:#F4EFE4; opacity:.4; transition:opacity .3s, transform .3s}
+.hdots button.on::before{opacity:1; transform:scale(1.3)}
+.hctl button:focus-visible{outline:2px solid #E0A43C; outline-offset:1px}
+@media (max-width:640px){.hctl{right:auto; left:50%; transform:translateX(-50%)}}

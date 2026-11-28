@@ -1,7 +1,8 @@
 <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span class="fl" aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span class="fl" aria-hidden="true">🇬🇧</span>EN</button></div>
 
 <header class="hero" id="top">
-  <img src="foto/__HERO__.webp" alt="__HEROALT__" id="heroimg">
+  <div class="slides" id="slides"><img src="foto/__HERO__.webp" alt="__HEROALT__" id="heroimg" class="on" fetchpriority="high"></div>
+  <div class="hctl" id="hctl" hidden><button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button><div class="hdots" id="hdots"></div><button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button></div>
   <div class="wrap inner">
     <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · __DATES__ · __REGION__</p>
     <h1 id="herotitle">__TITLE__</h1>
@@ -62,8 +63,8 @@ const TRIP = CFG.trip;
 const PHOTOS = __PHOTOS__;
 const STOPS = TRIP.stops, DAYS = TRIP.days;
 const UI={
- it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto"},
- en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo"}};
+ it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto",slide:"Immagine"},
+ en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo",slide:"Slide"}};
 let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
 const t=v=>(v&&typeof v==="object"&&!Array.isArray(v))?(v[LANG]??v.it):v;
 const u=k=>UI[LANG][k];
@@ -146,6 +147,40 @@ function renderDays(){
   });
 }
 
+/* hero highlights: crossfade carousel (optional "hero_slides" in config) */
+const SLIDES=(()=>{const ids=(CFG.hero_slides||[]).filter(id=>byId[id]&&id!==CFG.hero);return ids.length?[CFG.hero,...ids]:[CFG.hero];})();
+let slideI=0,slideTimer=null,slidePaused=false,slideStopped=false;
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function slideAlt(i){return i===0?t(CFG.heroalt):(cap(byId[SLIDES[i]])||t(CFG.title));}
+function renderSlideTexts(){
+  const imgs=$("slides").querySelectorAll("img");imgs.forEach((im,i)=>{im.alt=slideAlt(i);});
+  $("hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-label",u("slide")+" "+(i+1)));
+}
+function goSlide(i){
+  if(SLIDES.length<2)return;slideI=(i+SLIDES.length)%SLIDES.length;
+  $("slides").querySelectorAll("img").forEach((im,k)=>{const on=k===slideI;im.classList.toggle("on",on);im.setAttribute("aria-hidden",on?"false":"true");});
+  $("hdots").querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",k===slideI);b.setAttribute("aria-current",k===slideI?"true":"false");});
+}
+function tick(){if(!slidePaused&&!slideStopped&&!document.hidden)goSlide(slideI+1);}
+function manual(i){slideStopped=true;goSlide(i);}
+if(SLIDES.length>1){
+  const box=$("slides"),dots=$("hdots"),ctl=$("hctl"),hero=document.querySelector(".hero");
+  SLIDES.slice(1).forEach(id=>{el("img",{"data-src":"foto/"+id+".webp",alt:"",decoding:"async","aria-hidden":"true"},box);});
+  SLIDES.forEach((id,i)=>{const b=el("button",{type:"button"},dots);b.addEventListener("click",()=>manual(i));});
+  ctl.hidden=false;
+  $("hprev").addEventListener("click",()=>manual(slideI-1));$("hnext").addEventListener("click",()=>manual(slideI+1));
+  hero.addEventListener("mouseenter",()=>{slidePaused=true;});hero.addEventListener("mouseleave",()=>{slidePaused=false;});
+  ctl.addEventListener("focusin",()=>{slidePaused=true;});ctl.addEventListener("focusout",()=>{slidePaused=false;});
+  let sx=null,sy=null;
+  hero.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  hero.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))manual(slideI+(dx<0?1:-1));sx=null;},{passive:true});
+  /* the first photo loads as before; the others only after the page has loaded */
+  const loadRest=()=>box.querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src");});
+  if(document.readyState==="complete")setTimeout(loadRest,300);else addEventListener("load",()=>setTimeout(loadRest,300));
+  goSlide(0);
+  if(!reduceMotion)slideTimer=setInterval(tick,6000);
+}
+
 /* lightbox */
 const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
 let cur=0,lastFocus=null;
@@ -163,7 +198,7 @@ document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")
 let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
 
-function renderAll(){renderTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
+function renderAll(){renderTexts();if(typeof renderSlideTexts==="function"&&SLIDES.length>1)renderSlideTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
 renderAll();
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem("salber-lang",LANG);}catch(e){}

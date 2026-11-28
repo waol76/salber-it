@@ -13,6 +13,13 @@
   "en": "Province of Viterbo"
  },
  "hero": "6375",
+ "hero_slides": [
+  "6375",
+  "6380",
+  "6326",
+  "6378",
+  "6363"
+ ],
  "heroalt": {
   "it": "La piazza di Vallerano con il campanile, in una mattina di sole",
   "en": "The square in Vallerano with its bell tower, on a sunny morning"

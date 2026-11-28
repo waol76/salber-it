@@ -16,6 +16,13 @@
   "en": "France"
  },
  "hero": "f068",
+ "hero_slides": [
+  "f068",
+  "f024",
+  "f097",
+  "f106",
+  "f095"
+ ],
  "heroalt": {
   "it": "Filari di lavanda in fiore sotto il cielo di Valensole",
   "en": "Rows of lavender in bloom under the Valensole sky"

@@ -13,6 +13,8 @@ Per i viaggi in barca, "routing": false in trip lascia il percorso come linea
 tra i punti di "route" invece di seguire le strade.
 La pagina ha il selettore IT / EN e mostra la lingua scelta (default: italiano,
 inglese se il browser e' in inglese; ?lang=en forza la lingua).
+"hero_slides" (facoltativo): elenco di id di foto per il carosello in copertina; la prima
+foto e' sempre "hero", senza l'elenco la copertina resta fissa.
 Lo stile e' in _tools/album_style.css, uguale per tutti gli album.
 """
 import html, json, os, sys
@@ -38,6 +40,10 @@ head = ('<title>' + it(cfg['pagetitle']) + '</title>\n<meta name="robots" conten
         '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n'
         '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\n')
 body = open(os.path.join(ROOT, '_tools/album_template.html')).read()
+ids = {p['id'] for p in json.loads(photos)}
+missing = [i for i in cfg.get('hero_slides', []) if i not in ids]
+if missing:
+    sys.exit('hero_slides: foto non trovate in photos.json: ' + ', '.join(missing))
 for k, v in {'__HERO__': cfg['hero'], '__HEROALT__': it(cfg['heroalt']), '__DATES__': it(cfg['dates']),
              '__REGION__': it(cfg['region']), '__TITLE__': it(cfg['title']), '__SUB__': it(cfg['sub']),
              '__MAPTITLE__': it(cfg['maptitle']), '__FOOTER__': it(cfg['footer']),
