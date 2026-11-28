@@ -21,13 +21,33 @@ a.trip div{padding:16px 18px 18px;display:grid;gap:4px}
 a.trip b{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-size:28px}
 a.trip span{font-family:"DM Mono",monospace;font-size:12.5px;color:var(--muted)}
 a.trip:hover{border-color:var(--accent)}
+.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:20;display:flex;padding:3px;gap:2px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.lang button{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;font:400 12.5px/1 "DM Mono",monospace;letter-spacing:.08em;color:var(--muted);display:flex;gap:6px;align-items:center}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head><body><main class="wrap">
-<p class="eyebrow">Famiglia Salber · album di viaggio</p>
-<h1>Viaggi</h1>
+<p class="eyebrow" data-it="Famiglia Salber · album di viaggio" data-en="Salber family · trip albums">Famiglia Salber · album di viaggio</p>
+<h1 data-it="Viaggi" data-en="Trips">Viaggi</h1>
 <div class="grid">
-<a class="trip" href="2026-10-tuscia/"><img src="2026-10-tuscia/foto/6375-t.webp" alt="La piazza di Vallerano"><div><span>23 – 25 ottobre 2026 · Italia</span><b>Tuscia</b><span>Vallerano, San Martino al Cimino</span></div></a>
-<a class="trip" href="2026-07-provenza/"><img src="2026-07-provenza/foto/f068-t.webp" alt="Lavanda a Valensole"><div><span>1 – 6 luglio 2026 · Francia</span><b>Provenza</b><span>Verdon, Valensole, Roussillon, Sorgue</span></div></a>
-<a class="trip" href="2026-09-ronda/"><img src="2026-09-ronda/foto/r02-t.webp" alt="Il Tajo di Ronda"><div><span>26 settembre 2026 · Spagna</span><b>Ronda</b><span>Il Tajo, la Serranía</span></div></a>
+<a class="trip" href="2026-10-tuscia/"><img src="2026-10-tuscia/foto/6375-t.webp" alt="La piazza di Vallerano" data-alt-en="The square in Vallerano"><div><span data-it="23 – 25 ottobre 2026 · Italia" data-en="23 – 25 October 2026 · Italy">23 – 25 ottobre 2026 · Italia</span><b>Tuscia</b><span>Vallerano, San Martino al Cimino</span></div></a>
+<a class="trip" href="2026-07-provenza/"><img src="2026-07-provenza/foto/f068-t.webp" alt="Lavanda a Valensole" data-alt-en="Lavender in Valensole"><div><span data-it="1 – 6 luglio 2026 · Francia" data-en="1 – 6 July 2026 · France">1 – 6 luglio 2026 · Francia</span><b data-it="Provenza" data-en="Provence">Provenza</b><span>Verdon, Valensole, Roussillon, Sorgue</span></div></a>
+<a class="trip" href="2026-09-ronda/"><img src="2026-09-ronda/foto/r02-t.webp" alt="Il Tajo di Ronda" data-alt-en="The Tajo of Ronda"><div><span data-it="26 settembre 2026 · Spagna" data-en="26 September 2026 · Spain">26 settembre 2026 · Spagna</span><b>Ronda</b><span data-it="Il Tajo, la Serranía" data-en="The Tajo, the Serranía">Il Tajo, la Serranía</span></div></a>
 </div>
-</main></body></html>
+</main>
+<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span>EN</button></div>
+<script>
+(function(){
+  let L=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
+  document.querySelectorAll("img[data-alt-en]").forEach(i=>{i.dataset.altIt=i.alt;});
+  function apply(){
+    document.documentElement.lang=L;document.title=L==="en"?"Trips":"Viaggi";
+    document.querySelectorAll("[data-it]").forEach(e=>{e.textContent=e.dataset[L];});
+    document.querySelectorAll("img[data-alt-en]").forEach(i=>{i.alt=L==="en"?i.dataset.altEn:i.dataset.altIt;});
+    document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L?"true":"false"));
+  }
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;try{localStorage.setItem("salber-lang",L);}catch(e){}apply();}));
+  apply();
+})();
+</script>
+</body></html>

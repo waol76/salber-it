@@ -1,0 +1,380 @@
+{
+ "pagetitle": {
+  "it": "Tuscia, ottobre 2026",
+  "en": "Tuscia, October 2026"
+ },
+ "title": "Tuscia",
+ "dates": {
+  "it": "23 – 25 ottobre 2026",
+  "en": "23 – 25 October 2026"
+ },
+ "region": {
+  "it": "Provincia di Viterbo",
+  "en": "Province of Viterbo"
+ },
+ "hero": "6375",
+ "heroalt": {
+  "it": "La piazza di Vallerano con il campanile, in una mattina di sole",
+  "en": "The square in Vallerano with its bell tower, on a sunny morning"
+ },
+ "sub": {
+  "it": "Tre giorni a Vallerano e dintorni: la campagna dei Monti Cimini, i 50 anni festeggiati a San Martino, la fiera dei trattori in piazza.",
+  "en": "Three days in and around Vallerano: the Monti Cimini countryside, a 50th birthday in San Martino, the tractor fair on the square."
+ },
+ "maptitle": {
+  "it": "Dall'aeroporto ai Monti Cimini",
+  "en": "From the airport to the Monti Cimini"
+ },
+ "footer": {
+  "it": "Foto di famiglia, 23–25 ottobre 2026. Percorso ricostruito dai dati delle foto; le posizioni sono mostrate a livello di paese.",
+  "en": "Family photos, 23–25 October 2026. Route rebuilt from the photo data; locations shown at village level."
+ },
+ "trip": {
+  "facts": [
+   [
+    {
+     "it": "Giorni",
+     "en": "Days"
+    },
+    "3"
+   ],
+   [
+    {
+     "it": "Paesi",
+     "en": "Villages"
+    },
+    "5"
+   ],
+   [
+    {
+     "it": "Km in auto",
+     "en": "Km by car"
+    },
+    "≈ 230"
+   ],
+   [
+    {
+     "it": "Foto scattate",
+     "en": "Photos taken"
+    },
+    "85"
+   ]
+  ],
+  "stats": [
+   [
+    "85",
+    {
+     "it": "km dall'aeroporto",
+     "en": "km from the airport"
+    }
+   ],
+   [
+    "1.053",
+    "m, Monte Cimino"
+   ],
+   [
+    "28",
+    {
+     "it": "foto scelte",
+     "en": "photos picked"
+    }
+   ],
+   [
+    "50",
+    {
+     "it": "candeline",
+     "en": "candles"
+    }
+   ]
+  ],
+  "frame": [
+   11.8,
+   42.55,
+   12.81,
+   41.7
+  ],
+  "sea": [
+   [
+    11.8,
+    42.12
+   ],
+   [
+    11.98,
+    42.02
+   ],
+   [
+    12.08,
+    41.95
+   ],
+   [
+    12.2,
+    41.86
+   ],
+   [
+    12.23,
+    41.77
+   ],
+   [
+    12.29,
+    41.72
+   ],
+   [
+    12.33,
+    41.7
+   ],
+   [
+    11.8,
+    41.7
+   ]
+  ],
+  "route": [
+   [
+    12.254,
+    41.794
+   ],
+   [
+    12.27,
+    41.86
+   ],
+   [
+    12.3,
+    41.98
+   ],
+   [
+    12.36,
+    42.1
+   ],
+   [
+    12.4,
+    42.22
+   ],
+   [
+    12.36,
+    42.32
+   ],
+   [
+    12.33,
+    42.376
+   ],
+   [
+    12.3,
+    42.38
+   ],
+   [
+    12.264,
+    42.385
+   ],
+   [
+    12.22,
+    42.375
+   ],
+   [
+    12.18,
+    42.37
+   ],
+   [
+    12.127,
+    42.368
+   ]
+  ],
+  "routeWaypoints": [
+   [
+    12.254,
+    41.794
+   ],
+   [
+    12.33,
+    42.376
+   ],
+   [
+    12.264,
+    42.385
+   ],
+   [
+    12.127,
+    42.368
+   ]
+  ],
+  "startStop": "val",
+  "stops": [
+   {
+    "id": "fco",
+    "n": 1,
+    "name": "Fiumicino",
+    "lat": 41.794,
+    "lon": 12.254,
+    "lx": 14,
+    "ly": 4,
+    "when": {
+     "it": "Ven 23 · 15:55",
+     "en": "Fri 23 · 15:55"
+    },
+    "photo": "6341",
+    "go": "g1",
+    "text": {
+     "it": "Atterraggio a Roma Fiumicino e ritiro dell'auto a noleggio. Il giro completo intorno alla macchina, foto per foto, prima di partire verso nord.",
+     "en": "Landing at Rome Fiumicino and picking up the rental car. The full walk-around of the car, photo by photo, before heading north."
+    }
+   },
+   {
+    "id": "camp",
+    "n": 2,
+    "name": "Vignanello · Corchiano",
+    "lat": 42.376,
+    "lon": 12.33,
+    "lx": 16,
+    "ly": 6,
+    "when": {
+     "it": "Ven 23 · 17:30",
+     "en": "Fri 23 · 17:30"
+    },
+    "photo": "6326",
+    "go": "g1",
+    "text": {
+     "it": "Un'ora e mezza dopo, in campagna tra Vignanello e Corchiano: noccioli, un casale coperto d'edera e un capanno verde nella luce del tramonto.",
+     "en": "An hour and a half later, in the countryside between Vignanello and Corchiano: hazel trees, an ivy-covered farmhouse and a green shed in the sunset light."
+    }
+   },
+   {
+    "id": "val",
+    "n": 3,
+    "name": "Vallerano",
+    "lat": 42.385,
+    "lon": 12.264,
+    "lx": -30,
+    "ly": 30,
+    "when": {
+     "it": "23 – 25 ottobre",
+     "en": "23 – 25 October"
+    },
+    "photo": "6375",
+    "go": "g3",
+    "text": {
+     "it": "La base del weekend. Un borgo di tufo sui Monti Cimini, con la piazza sotto il campanile e i vicoli in salita. Qui le cene, le notti e la domenica della fiera.",
+     "en": "Our base for the weekend. A tuff-stone village in the Monti Cimini, with its square below the bell tower and steep alleys. Dinners, nights and the Sunday fair were all here."
+    }
+   },
+   {
+    "id": "smc",
+    "n": 4,
+    "name": "San Martino al Cimino",
+    "lat": 42.368,
+    "lon": 12.127,
+    "lx": -118,
+    "ly": 26,
+    "when": {
+     "it": "Sab 24 · 12:30",
+     "en": "Sat 24 · 12:30"
+    },
+    "photo": "6357",
+    "go": "g2",
+    "text": {
+     "it": "Il pranzo dei 50 anni in un ristorante con il camino, poi la festa in paese: elmi e cotte di maglia da provare e i padelloni sul fuoco in piazza.",
+     "en": "The 50th birthday lunch in a restaurant with a fireplace, then the village festival: helmets and chain mail to try on and giant pans over the fire on the square."
+    }
+   }
+  ],
+  "days": [
+   {
+    "id": "g1",
+    "nav": {
+     "it": "Ven 23 · Arrivo",
+     "en": "Fri 23 · Arrival"
+    },
+    "date": {
+     "it": "Venerdì 23 ottobre",
+     "en": "Friday 23 October"
+    },
+    "title": {
+     "it": "Arrivo in campagna",
+     "en": "Arriving in the countryside"
+    },
+    "where": [
+     "Fiumicino",
+     "Vignanello",
+     "Corchiano",
+     "Vallerano"
+    ],
+    "text": [
+     {
+      "it": "Volo da Málaga, auto a noleggio a Fiumicino e un'ora e mezza di strada verso nord, lasciando Roma sulla destra.",
+      "en": "Flight from Málaga, rental car at Fiumicino and an hour and a half driving north, with Rome off to the right."
+     },
+     {
+      "it": "Prima di arrivare a casa, una sosta in campagna tra Vignanello e Corchiano. La luce è quella del tardo pomeriggio d'ottobre: bassa, calda, che entra tra i noccioli e accende l'edera sui muri del casale.",
+      "en": "Before reaching the house, a stop in the countryside between Vignanello and Corchiano. The light is late October afternoon: low and warm, slanting through the hazel trees and lighting up the ivy on the farmhouse walls."
+     },
+     {
+      "it": "Arrivo a Vallerano con il buio, e la cena più semplice possibile: un panino con la porchetta.",
+      "en": "Arriving in Vallerano after dark, and the simplest dinner there is: a porchetta sandwich."
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "nav": {
+     "it": "Sab 24 · I 50 anni",
+     "en": "Sat 24 · The 50th"
+    },
+    "date": {
+     "it": "Sabato 24 ottobre",
+     "en": "Saturday 24 October"
+    },
+    "title": {
+     "it": "I 50 anni",
+     "en": "The 50th birthday"
+    },
+    "where": [
+     "Vallerano",
+     "San Martino al Cimino"
+    ],
+    "text": [
+     {
+      "it": "Mattina a casa, con le foto di rito accanto alla nonna prima di uscire.",
+      "en": "Morning at home, with the customary photos next to grandma before heading out."
+     },
+     {
+      "it": "A mezzogiorno si sale a San Martino al Cimino, il paese costruito intorno all'abbazia. Pranzo in un ristorante di legno e pietra, con il camino acceso e la torta gialla con le candeline del 50.",
+      "en": "At noon, up to San Martino al Cimino, the village built around its abbey. Lunch in a wood-and-stone restaurant, the fire lit, and a yellow cake with 50 on the candles."
+     },
+     {
+      "it": "Nel pomeriggio, la festa in paese: elmi medievali da provare davanti ai palazzi, e i grandi padelloni sul fuoco nella piazza.",
+      "en": "In the afternoon, the village festival: medieval helmets to try on in front of the old buildings, and giant pans over the fire on the square."
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "nav": {
+     "it": "Dom 25 · La fiera",
+     "en": "Sun 25 · The fair"
+    },
+    "date": {
+     "it": "Domenica 25 ottobre",
+     "en": "Sunday 25 October"
+    },
+    "title": {
+     "it": "La fiera in piazza",
+     "en": "The fair on the square"
+    },
+    "where": [
+     "Vallerano"
+    ],
+    "text": [
+     {
+      "it": "Domenica di fiera a Vallerano. Le bancarelle riempiono i vicoli, e in piazza, davanti al monumento ai caduti, si allineano i trattori d'epoca: arancioni, verdi, e uno rosso fuoco che ruba la scena.",
+      "en": "Fair day in Vallerano. Stalls fill the alleys, and on the square, in front of the war memorial, the vintage tractors line up: orange, green, and a fire-red one that steals the show."
+     },
+     {
+      "it": "Poi la salita alla chiesa, la piccola cappella aperta con l'altare dorato, il selfie sulla scalinata.",
+      "en": "Then the climb to the church, the little chapel open with its gilded altar, the selfie on the steps."
+     },
+     {
+      "it": "In casa, l'ultima scoperta del viaggio: una vecchia cartolina del ponte di Brooklyn, spedita da New York a Vallerano chissà quanti anni fa.",
+      "en": "Back at the house, the trip's last discovery: an old postcard of the Brooklyn Bridge, sent from New York to Vallerano who knows how many years ago."
+     }
+    ]
+   }
+  ]
+ }
+}

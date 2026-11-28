@@ -1,22 +1,279 @@
-{"pagetitle":"Ronda, settembre 2026","title":"Ronda","dates":"26 settembre 2026","region":"Andalusia",
- "hero":"r02","heroalt":"La gola del Tajo a Ronda sotto un cielo limpido",
- "sub":"Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.",
- "maptitle":"Da Málaga alla città sul precipizio",
- "footer":"Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.",
- "trip":{
-  "facts":[["Giorni","1"],["Tappe","4"],["Km, andata","≈ 100"],["Foto scattate","25"]],
-  "stats":[["≈ 100","km da Málaga"],["100","m, la gola del Tajo"],["12","foto scelte"],["739","m di quota"]],
-  "frame":[-5.4,37.0,-4.2,36.4],
-  "sea":[[-5.4,36.42],[-5.2,36.48],[-4.9,36.5],[-4.6,36.55],[-4.45,36.7],[-4.2,36.72],[-4.2,36.4],[-5.4,36.4]],
-  "route":[[-4.42,36.72],[-4.75,36.74],[-5.0,36.78],[-5.166,36.7408],[-5.161,36.7544]],
-  "routeWaypoints":[[-4.42,36.72],[-5.166,36.7408],[-5.161,36.7544]],
-  "startStop":"tajo",
-  "stops":[
-   {"id":"mirador","n":1,"name":"Belvedere sul Tajo","lat":36.7408,"lon":-5.166,"lx":14,"ly":-12,"when":"12:10","photo":"r00","go":"g1","text":"Primo affaccio sulla gola, con le case bianche appese al bordo."},
-   {"id":"tajo","n":2,"name":"Sentiero nella gola","lat":36.7394,"lon":-5.1675,"lx":-150,"ly":18,"when":"12:30","photo":"r06","go":"g1","text":"Con il casco, lungo la passerella che scende dentro il Tajo, tra pareti di roccia e l'acqua verde del Guadalevín sul fondo."},
-   {"id":"serrania","n":3,"name":"Mirador","lat":36.7412,"lon":-5.168,"lx":-80,"ly":-14,"when":"13:40","photo":"r16","go":"g1","text":"La vista aperta sulla Serranía de Ronda, con la campagna dorata di fine settembre."},
-   {"id":"pranzo","n":4,"name":"Il pranzo","lat":36.7544,"lon":-5.161,"lx":14,"ly":5,"when":"14:45","photo":"r20","go":"g1","text":"Tavolata lunga, carne alla brace servita sulla pietra e un Ribera del Duero."}
+{
+ "pagetitle": {
+  "it": "Ronda, settembre 2026",
+  "en": "Ronda, September 2026"
+ },
+ "title": "Ronda",
+ "dates": {
+  "it": "26 settembre 2026",
+  "en": "26 September 2026"
+ },
+ "region": "Andalusia",
+ "hero": "r02",
+ "heroalt": {
+  "it": "La gola del Tajo a Ronda sotto un cielo limpido",
+  "en": "The Tajo gorge in Ronda under a clear sky"
+ },
+ "sub": {
+  "it": "Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.",
+  "en": "A day trip from Málaga: the Tajo seen from above and from inside, helmets on, then a long table with steak on the hot stone."
+ },
+ "maptitle": {
+  "it": "Da Málaga alla città sul precipizio",
+  "en": "From Málaga to the town on the cliff edge"
+ },
+ "footer": {
+  "it": "Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.",
+  "en": "Family photos, 26 September 2026. Route rebuilt from the photo data."
+ },
+ "trip": {
+  "facts": [
+   [
+    {
+     "it": "Giorni",
+     "en": "Days"
+    },
+    "1"
+   ],
+   [
+    {
+     "it": "Tappe",
+     "en": "Stops"
+    },
+    "4"
+   ],
+   [
+    {
+     "it": "Km, andata",
+     "en": "Km, one way"
+    },
+    "≈ 100"
+   ],
+   [
+    {
+     "it": "Foto scattate",
+     "en": "Photos taken"
+    },
+    "25"
+   ]
   ],
-  "days":[{"id":"g1","nav":"Sab 26 · Ronda","date":"Sabato 26 settembre","title":"Sul bordo del Tajo","where":["Ronda","Tajo","Serranía"],
-   "text":["Un'ora e mezza di curve da Málaga e si arriva nella città costruita sull'orlo di una gola profonda cento metri.","Prima il belvedere, poi giù: caschi bianchi in testa e passerella dentro il Tajo, con la roccia a un palmo e il fiume in fondo.","Risaliti, il mirador sulla Serranía e infine il meritato pranzo: una tavolata, la chuleta sulla pietra, il vino giusto."]}]
- }}
+  "stats": [
+   [
+    "≈ 100",
+    {
+     "it": "km da Málaga",
+     "en": "km from Málaga"
+    }
+   ],
+   [
+    "100",
+    {
+     "it": "m, la gola del Tajo",
+     "en": "m, the Tajo gorge"
+    }
+   ],
+   [
+    "12",
+    {
+     "it": "foto scelte",
+     "en": "photos picked"
+    }
+   ],
+   [
+    "739",
+    {
+     "it": "m di quota",
+     "en": "m above sea level"
+    }
+   ]
+  ],
+  "frame": [
+   -5.4,
+   37.0,
+   -4.2,
+   36.4
+  ],
+  "sea": [
+   [
+    -5.4,
+    36.42
+   ],
+   [
+    -5.2,
+    36.48
+   ],
+   [
+    -4.9,
+    36.5
+   ],
+   [
+    -4.6,
+    36.55
+   ],
+   [
+    -4.45,
+    36.7
+   ],
+   [
+    -4.2,
+    36.72
+   ],
+   [
+    -4.2,
+    36.4
+   ],
+   [
+    -5.4,
+    36.4
+   ]
+  ],
+  "route": [
+   [
+    -4.42,
+    36.72
+   ],
+   [
+    -4.75,
+    36.74
+   ],
+   [
+    -5.0,
+    36.78
+   ],
+   [
+    -5.166,
+    36.7408
+   ],
+   [
+    -5.161,
+    36.7544
+   ]
+  ],
+  "routeWaypoints": [
+   [
+    -4.42,
+    36.72
+   ],
+   [
+    -5.166,
+    36.7408
+   ],
+   [
+    -5.161,
+    36.7544
+   ]
+  ],
+  "startStop": "tajo",
+  "stops": [
+   {
+    "id": "mirador",
+    "n": 1,
+    "name": {
+     "it": "Belvedere sul Tajo",
+     "en": "Tajo viewpoint"
+    },
+    "lat": 36.7408,
+    "lon": -5.166,
+    "lx": 14,
+    "ly": -12,
+    "when": "12:10",
+    "photo": "r00",
+    "go": "g1",
+    "text": {
+     "it": "Primo affaccio sulla gola, con le case bianche appese al bordo.",
+     "en": "First look over the gorge, white houses clinging to the edge."
+    }
+   },
+   {
+    "id": "tajo",
+    "n": 2,
+    "name": {
+     "it": "Sentiero nella gola",
+     "en": "Gorge trail"
+    },
+    "lat": 36.7394,
+    "lon": -5.1675,
+    "lx": -150,
+    "ly": 18,
+    "when": "12:30",
+    "photo": "r06",
+    "go": "g1",
+    "text": {
+     "it": "Con il casco, lungo la passerella che scende dentro il Tajo, tra pareti di roccia e l'acqua verde del Guadalevín sul fondo.",
+     "en": "Helmets on, down the walkway into the Tajo, between rock walls with the green Guadalevín river at the bottom."
+    }
+   },
+   {
+    "id": "serrania",
+    "n": 3,
+    "name": "Mirador",
+    "lat": 36.7412,
+    "lon": -5.168,
+    "lx": -80,
+    "ly": -14,
+    "when": "13:40",
+    "photo": "r16",
+    "go": "g1",
+    "text": {
+     "it": "La vista aperta sulla Serranía de Ronda, con la campagna dorata di fine settembre.",
+     "en": "The wide view over the Serranía de Ronda, the countryside golden at the end of September."
+    }
+   },
+   {
+    "id": "pranzo",
+    "n": 4,
+    "name": {
+     "it": "Il pranzo",
+     "en": "Lunch"
+    },
+    "lat": 36.7544,
+    "lon": -5.161,
+    "lx": 14,
+    "ly": 5,
+    "when": "14:45",
+    "photo": "r20",
+    "go": "g1",
+    "text": {
+     "it": "Tavolata lunga, carne alla brace servita sulla pietra e un Ribera del Duero.",
+     "en": "A long table, grilled meat served on the hot stone and a Ribera del Duero."
+    }
+   }
+  ],
+  "days": [
+   {
+    "id": "g1",
+    "nav": {
+     "it": "Sab 26 · Ronda",
+     "en": "Sat 26 · Ronda"
+    },
+    "date": {
+     "it": "Sabato 26 settembre",
+     "en": "Saturday 26 September"
+    },
+    "title": {
+     "it": "Sul bordo del Tajo",
+     "en": "On the edge of the Tajo"
+    },
+    "where": [
+     "Ronda",
+     "Tajo",
+     "Serranía"
+    ],
+    "text": [
+     {
+      "it": "Un'ora e mezza di curve da Málaga e si arriva nella città costruita sull'orlo di una gola profonda cento metri.",
+      "en": "An hour and a half of bends from Málaga and you reach the town built on the rim of a gorge a hundred metres deep."
+     },
+     {
+      "it": "Prima il belvedere, poi giù: caschi bianchi in testa e passerella dentro il Tajo, con la roccia a un palmo e il fiume in fondo.",
+      "en": "First the viewpoint, then down: white helmets on and the walkway inside the Tajo, rock within arm's reach and the river below."
+     },
+     {
+      "it": "Risaliti, il mirador sulla Serranía e infine il meritato pranzo: una tavolata, la chuleta sulla pietra, il vino giusto.",
+      "en": "Back up top, the mirador over the Serranía and finally a well-earned lunch: a long table, chuleta on the stone, the right wine."
+     }
+    ]
+   }
+  ]
+ }
+}

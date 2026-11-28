@@ -1,44 +1,521 @@
-{"pagetitle":"Provenza, luglio 2026","title":"Provenza","dates":"1 – 6 luglio 2026","region":"Francia",
- "hero":"f068","heroalt":"Filari di lavanda in fiore sotto il cielo di Valensole",
- "sub":"Sei giorni in camper dal canyon del Verdon al Vecchio Porto di Marsiglia: pedalò sull'acqua smeraldo, lavanda a perdita d'occhio, le ocre di Roussillon e la Sorgue in kayak.",
- "maptitle":"Dal Verdon a Marsiglia",
- "footer":"Foto di famiglia, 1–6 luglio 2026. Percorso ricostruito dai dati delle foto.",
- "trip":{
-  "facts":[["Giorni","6"],["Tappe","8"],["Km di strada","≈ 450"],["Foto scattate","139"]],
-  "stats":[["≈ 450","km di strada"],["700","m, le pareti del Verdon"],["46","foto scelte"],["8","tappe"]],
-  "frame":[4.9,44.25,6.5,43.2],
-  "sea":[[4.9,43.42],[5.05,43.33],[5.2,43.33],[5.3,43.36],[5.37,43.29],[5.45,43.21],[5.55,43.21],[5.7,43.17],[6.0,43.10],[6.5,43.15],[6.5,43.0],[4.9,43.0]],
-  "route":[[6.26,43.7918],[6.152,43.8464],[5.6281,44.0379],[5.4002,44.114],[5.2963,43.9009],[5.0525,43.9182],[5.0946,43.9056],[5.3707,43.2963]],
-  "startStop":"verdon",
-  "stops":[
-   {"id":"verdon","n":1,"name":"Gole del Verdon","lat":43.7918,"lon":6.26,"lx":-150,"ly":-14,"when":"Mer 1 – Gio 2","photo":"f004","go":"g1",
-    "text":"Il canyon più profondo d'Europa, con l'acqua color smeraldo. Al Pont du Galetas, dove le gole si aprono sul lago di Sainte-Croix, si noleggia il pedalò e si risale tra le pareti di calcare."},
-   {"id":"valensole","n":2,"name":"Valensole","lat":43.8464,"lon":6.152,"lx":14,"ly":-12,"when":"Gio 2 · pomeriggio","photo":"f061",
-    "text":"L'altopiano della lavanda, al picco della fioritura a inizio luglio. Filari viola fino all'orizzonte, il grano già dorato ai margini."},
-   {"id":"reillanne","n":3,"name":"Reillanne","lat":44.0379,"lon":5.6281,"lx":14,"ly":6,"when":"Ven 3 · pomeriggio","photo":"f091",
-    "text":"Sosta in un borgo del Luberon, con un'installazione d'arte di fili e telai dentro una cappella bianca."},
-   {"id":"sault","n":4,"name":"Sault","lat":44.114,"lon":5.4002,"lx":14,"ly":-10,"when":"Ven 3 · sera","photo":"f095",
-    "text":"Ai piedi del Mont Ventoux, il paese della lavanda d'altura. Notte in camper sotto i pini, e il drone in volo al tramonto."},
-   {"id":"roussillon","n":5,"name":"Roussillon","lat":43.9009,"lon":5.2963,"lx":-116,"ly":-12,"when":"Sab 4","photo":"f097",
-    "text":"Il villaggio rosso costruito sulle cave di ocra. Il sentiero delle ocre passa tra pinnacoli arancioni e pini marittimi."},
-   {"id":"isle","n":6,"name":"L'Isle-sur-la-Sorgue","lat":43.9182,"lon":5.0525,"lx":-170,"ly":-12,"when":"Sab 4 – Dom 5","photo":"f119",
-    "text":"La piccola Venezia della Provenza, tra i canali della Sorgue. La domenica, il grande mercato dell'antiquariato."},
-   {"id":"sorgue","n":7,"name":"Sorgue in kayak","lat":43.9056,"lon":5.0946,"lx":14,"ly":20,"when":"Dom 5 · pomeriggio","photo":"f126",
-    "text":"Discesa in kayak sulla Sorgue, l'acqua più limpida e fredda della regione, tra Fontaine-de-Vaucluse e Lagnes."},
-   {"id":"marseille","n":8,"name":"Marsiglia","lat":43.2963,"lon":5.3707,"lx":14,"ly":5,"when":"Lun 6","photo":"f133",
-    "text":"Ultima tappa: pranzo di cozze vicino al Vecchio Porto, poi il volo verso casa."}
+{
+ "pagetitle": {
+  "it": "Provenza, luglio 2026",
+  "en": "Provence, July 2026"
+ },
+ "title": {
+  "it": "Provenza",
+  "en": "Provence"
+ },
+ "dates": {
+  "it": "1 – 6 luglio 2026",
+  "en": "1 – 6 July 2026"
+ },
+ "region": {
+  "it": "Francia",
+  "en": "France"
+ },
+ "hero": "f068",
+ "heroalt": {
+  "it": "Filari di lavanda in fiore sotto il cielo di Valensole",
+  "en": "Rows of lavender in bloom under the Valensole sky"
+ },
+ "sub": {
+  "it": "Sei giorni in camper dal canyon del Verdon al Vecchio Porto di Marsiglia: pedalò sull'acqua smeraldo, lavanda a perdita d'occhio, le ocre di Roussillon e la Sorgue in kayak.",
+  "en": "Six days by camper van from the Verdon canyon to the Old Port of Marseille: pedal boats on emerald water, lavender as far as the eye can see, the ochres of Roussillon and the Sorgue by kayak."
+ },
+ "maptitle": {
+  "it": "Dal Verdon a Marsiglia",
+  "en": "From the Verdon to Marseille"
+ },
+ "footer": {
+  "it": "Foto di famiglia, 1–6 luglio 2026. Percorso ricostruito dai dati delle foto.",
+  "en": "Family photos, 1–6 July 2026. Route rebuilt from the photo data."
+ },
+ "trip": {
+  "facts": [
+   [
+    {
+     "it": "Giorni",
+     "en": "Days"
+    },
+    "6"
+   ],
+   [
+    {
+     "it": "Tappe",
+     "en": "Stops"
+    },
+    "8"
+   ],
+   [
+    {
+     "it": "Km di strada",
+     "en": "Km driven"
+    },
+    "≈ 450"
+   ],
+   [
+    {
+     "it": "Foto scattate",
+     "en": "Photos taken"
+    },
+    "139"
+   ]
   ],
-  "days":[
-   {"id":"g1","nav":"Mer 1 · Verdon","date":"Mercoledì 1 luglio","title":"Il Verdon","where":["Aiguines","Gole del Verdon"],
-    "text":["Primo giorno in camper, e la prima vista è quella giusta: dal belvedere sopra le gole, il fiume è un nastro verde smeraldo cento metri più in basso.","Campeggio vicino al lago di Sainte-Croix, a pochi minuti dall'imbocco del canyon."]},
-   {"id":"g2","nav":"Gio 2 · Pedalò e lavanda","date":"Giovedì 2 luglio","title":"Pedalò e lavanda","where":["Pont du Galetas","Valensole"],
-    "text":["Mattina in pedalò dentro il canyon: si parte dal Pont du Galetas e si risale tra pareti di calcare alte centinaia di metri, con tuffi nell'acqua fredda e turchese.","Nel pomeriggio, l'altopiano di Valensole in piena fioritura. Ore tra i filari viola, foto di coppia, foto tra fratelli, e il profumo che resta addosso fino a sera."]},
-   {"id":"g3","nav":"Ven 3 · Verso Sault","date":"Venerdì 3 luglio","title":"Verso Sault","where":["Reillanne","Sault"],
-    "text":["Si lascia il Verdon e si attraversa il Luberon. Una sosta a Reillanne, con un'installazione di fili e telai in una cappella, e mazzi di lavanda essiccata in vendita.","Sera a Sault, ai piedi del Mont Ventoux: campi di grano maturo, il camper sotto i pini e il drone in volo sulla valle."]},
-   {"id":"g4","nav":"Sab 4 · Roussillon","date":"Sabato 4 luglio","title":"Le ocre di Roussillon","where":["Roussillon","L'Isle-sur-la-Sorgue"],
-    "text":["Il drone parte all'alba sopra il villaggio rosso. Poi il sentiero delle ocre, tra pinnacoli arancioni, pini e un cervo volante sul muretto.","In piazza a Roussillon, case color ruggine e caffè all'ombra. La sera si scende verso L'Isle-sur-la-Sorgue."]},
-   {"id":"g5","nav":"Dom 5 · La Sorgue","date":"Domenica 5 luglio","title":"La Sorgue","where":["L'Isle-sur-la-Sorgue","Lagnes"],
-    "text":["Domenica di mercato dell'antiquariato lungo i canali: rame, coltelli Laguiole, mobili di campagna.","Pomeriggio in kayak sulla Sorgue, l'acqua verde e trasparente sotto i platani. Bagni sulle rive di sassi e il gruppo al completo sui kayak gialli."]},
-   {"id":"g6","nav":"Lun 6 · Marsiglia","date":"Lunedì 6 luglio","title":"Marsiglia","where":["Marsiglia"],
-    "text":["Ultima tappa sul mare: cozze a Marsiglia, a due passi dal Vecchio Porto, prima del volo di rientro."]}
-  ]}}
+  "stats": [
+   [
+    "≈ 450",
+    {
+     "it": "km di strada",
+     "en": "km driven"
+    }
+   ],
+   [
+    "700",
+    {
+     "it": "m, le pareti del Verdon",
+     "en": "m, the Verdon cliffs"
+    }
+   ],
+   [
+    "46",
+    {
+     "it": "foto scelte",
+     "en": "photos picked"
+    }
+   ],
+   [
+    "8",
+    {
+     "it": "tappe",
+     "en": "stops"
+    }
+   ]
+  ],
+  "frame": [
+   4.9,
+   44.25,
+   6.5,
+   43.2
+  ],
+  "sea": [
+   [
+    4.9,
+    43.42
+   ],
+   [
+    5.05,
+    43.33
+   ],
+   [
+    5.2,
+    43.33
+   ],
+   [
+    5.3,
+    43.36
+   ],
+   [
+    5.37,
+    43.29
+   ],
+   [
+    5.45,
+    43.21
+   ],
+   [
+    5.55,
+    43.21
+   ],
+   [
+    5.7,
+    43.17
+   ],
+   [
+    6.0,
+    43.1
+   ],
+   [
+    6.5,
+    43.15
+   ],
+   [
+    6.5,
+    43.0
+   ],
+   [
+    4.9,
+    43.0
+   ]
+  ],
+  "route": [
+   [
+    6.26,
+    43.7918
+   ],
+   [
+    6.152,
+    43.8464
+   ],
+   [
+    5.6281,
+    44.0379
+   ],
+   [
+    5.4002,
+    44.114
+   ],
+   [
+    5.2963,
+    43.9009
+   ],
+   [
+    5.0525,
+    43.9182
+   ],
+   [
+    5.0946,
+    43.9056
+   ],
+   [
+    5.3707,
+    43.2963
+   ]
+  ],
+  "startStop": "verdon",
+  "stops": [
+   {
+    "id": "verdon",
+    "n": 1,
+    "name": {
+     "it": "Gole del Verdon",
+     "en": "Verdon Gorge"
+    },
+    "lat": 43.7918,
+    "lon": 6.26,
+    "lx": -150,
+    "ly": -14,
+    "when": {
+     "it": "Mer 1 – Gio 2",
+     "en": "Wed 1 – Thu 2"
+    },
+    "photo": "f004",
+    "go": "g1",
+    "text": {
+     "it": "Il canyon più profondo d'Europa, con l'acqua color smeraldo. Al Pont du Galetas, dove le gole si aprono sul lago di Sainte-Croix, si noleggia il pedalò e si risale tra le pareti di calcare.",
+     "en": "Europe's deepest canyon, with emerald-green water. At the Pont du Galetas, where the gorge opens onto the Lac de Sainte-Croix, you rent a pedal boat and head upstream between limestone walls."
+    }
+   },
+   {
+    "id": "valensole",
+    "n": 2,
+    "name": "Valensole",
+    "lat": 43.8464,
+    "lon": 6.152,
+    "lx": 14,
+    "ly": -12,
+    "when": {
+     "it": "Gio 2 · pomeriggio",
+     "en": "Thu 2 · afternoon"
+    },
+    "photo": "f061",
+    "text": {
+     "it": "L'altopiano della lavanda, al picco della fioritura a inizio luglio. Filari viola fino all'orizzonte, il grano già dorato ai margini.",
+     "en": "The lavender plateau, at peak bloom in early July. Purple rows to the horizon, the wheat already golden at the edges."
+    }
+   },
+   {
+    "id": "reillanne",
+    "n": 3,
+    "name": "Reillanne",
+    "lat": 44.0379,
+    "lon": 5.6281,
+    "lx": 14,
+    "ly": 6,
+    "when": {
+     "it": "Ven 3 · pomeriggio",
+     "en": "Fri 3 · afternoon"
+    },
+    "photo": "f091",
+    "text": {
+     "it": "Sosta in un borgo del Luberon, con un'installazione d'arte di fili e telai dentro una cappella bianca.",
+     "en": "A stop in a Luberon village, with an art installation of threads and frames inside a white chapel."
+    }
+   },
+   {
+    "id": "sault",
+    "n": 4,
+    "name": "Sault",
+    "lat": 44.114,
+    "lon": 5.4002,
+    "lx": 14,
+    "ly": -10,
+    "when": {
+     "it": "Ven 3 · sera",
+     "en": "Fri 3 · evening"
+    },
+    "photo": "f095",
+    "text": {
+     "it": "Ai piedi del Mont Ventoux, il paese della lavanda d'altura. Notte in camper sotto i pini, e il drone in volo al tramonto.",
+     "en": "At the foot of Mont Ventoux, the village of high-altitude lavender. A night in the camper under the pines, and the drone up at sunset."
+    }
+   },
+   {
+    "id": "roussillon",
+    "n": 5,
+    "name": "Roussillon",
+    "lat": 43.9009,
+    "lon": 5.2963,
+    "lx": -116,
+    "ly": -12,
+    "when": {
+     "it": "Sab 4",
+     "en": "Sat 4"
+    },
+    "photo": "f097",
+    "text": {
+     "it": "Il villaggio rosso costruito sulle cave di ocra. Il sentiero delle ocre passa tra pinnacoli arancioni e pini marittimi.",
+     "en": "The red village built on the ochre quarries. The ochre trail winds between orange pinnacles and maritime pines."
+    }
+   },
+   {
+    "id": "isle",
+    "n": 6,
+    "name": "L'Isle-sur-la-Sorgue",
+    "lat": 43.9182,
+    "lon": 5.0525,
+    "lx": -170,
+    "ly": -12,
+    "when": {
+     "it": "Sab 4 – Dom 5",
+     "en": "Sat 4 – Sun 5"
+    },
+    "photo": "f119",
+    "text": {
+     "it": "La piccola Venezia della Provenza, tra i canali della Sorgue. La domenica, il grande mercato dell'antiquariato.",
+     "en": "The little Venice of Provence, among the canals of the Sorgue. On Sundays, the big antiques market."
+    }
+   },
+   {
+    "id": "sorgue",
+    "n": 7,
+    "name": {
+     "it": "Sorgue in kayak",
+     "en": "Sorgue by kayak"
+    },
+    "lat": 43.9056,
+    "lon": 5.0946,
+    "lx": 14,
+    "ly": 20,
+    "when": {
+     "it": "Dom 5 · pomeriggio",
+     "en": "Sun 5 · afternoon"
+    },
+    "photo": "f126",
+    "text": {
+     "it": "Discesa in kayak sulla Sorgue, l'acqua più limpida e fredda della regione, tra Fontaine-de-Vaucluse e Lagnes.",
+     "en": "Kayaking down the Sorgue, the clearest and coldest water in the region, between Fontaine-de-Vaucluse and Lagnes."
+    }
+   },
+   {
+    "id": "marseille",
+    "n": 8,
+    "name": {
+     "it": "Marsiglia",
+     "en": "Marseille"
+    },
+    "lat": 43.2963,
+    "lon": 5.3707,
+    "lx": 14,
+    "ly": 5,
+    "when": {
+     "it": "Lun 6",
+     "en": "Mon 6"
+    },
+    "photo": "f133",
+    "text": {
+     "it": "Ultima tappa: pranzo di cozze vicino al Vecchio Porto, poi il volo verso casa.",
+     "en": "Last stop: a lunch of mussels near the Old Port, then the flight home."
+    }
+   }
+  ],
+  "days": [
+   {
+    "id": "g1",
+    "nav": {
+     "it": "Mer 1 · Verdon",
+     "en": "Wed 1 · Verdon"
+    },
+    "date": {
+     "it": "Mercoledì 1 luglio",
+     "en": "Wednesday 1 July"
+    },
+    "title": {
+     "it": "Il Verdon",
+     "en": "The Verdon"
+    },
+    "where": [
+     "Aiguines",
+     {
+      "it": "Gole del Verdon",
+      "en": "Verdon Gorge"
+     }
+    ],
+    "text": [
+     {
+      "it": "Primo giorno in camper, e la prima vista è quella giusta: dal belvedere sopra le gole, il fiume è un nastro verde smeraldo cento metri più in basso.",
+      "en": "First day in the camper, and the first view is the right one: from the viewpoint above the gorge, the river is an emerald ribbon a hundred metres below."
+     },
+     {
+      "it": "Campeggio vicino al lago di Sainte-Croix, a pochi minuti dall'imbocco del canyon.",
+      "en": "Campsite near the Lac de Sainte-Croix, a few minutes from the mouth of the canyon."
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "nav": {
+     "it": "Gio 2 · Pedalò e lavanda",
+     "en": "Thu 2 · Pedal boats and lavender"
+    },
+    "date": {
+     "it": "Giovedì 2 luglio",
+     "en": "Thursday 2 July"
+    },
+    "title": {
+     "it": "Pedalò e lavanda",
+     "en": "Pedal boats and lavender"
+    },
+    "where": [
+     "Pont du Galetas",
+     "Valensole"
+    ],
+    "text": [
+     {
+      "it": "Mattina in pedalò dentro il canyon: si parte dal Pont du Galetas e si risale tra pareti di calcare alte centinaia di metri, con tuffi nell'acqua fredda e turchese.",
+      "en": "Morning by pedal boat inside the canyon: from the Pont du Galetas upstream between limestone walls hundreds of metres high, with dives into the cold turquoise water."
+     },
+     {
+      "it": "Nel pomeriggio, l'altopiano di Valensole in piena fioritura. Ore tra i filari viola, foto di coppia, foto tra fratelli, e il profumo che resta addosso fino a sera.",
+      "en": "In the afternoon, the Valensole plateau in full bloom. Hours among the purple rows, couple photos, sibling photos, and the scent that lingers until evening."
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "nav": {
+     "it": "Ven 3 · Verso Sault",
+     "en": "Fri 3 · To Sault"
+    },
+    "date": {
+     "it": "Venerdì 3 luglio",
+     "en": "Friday 3 July"
+    },
+    "title": {
+     "it": "Verso Sault",
+     "en": "To Sault"
+    },
+    "where": [
+     "Reillanne",
+     "Sault"
+    ],
+    "text": [
+     {
+      "it": "Si lascia il Verdon e si attraversa il Luberon. Una sosta a Reillanne, con un'installazione di fili e telai in una cappella, e mazzi di lavanda essiccata in vendita.",
+      "en": "Leaving the Verdon and crossing the Luberon. A stop in Reillanne, with an installation of threads and frames in a chapel, and bunches of dried lavender for sale."
+     },
+     {
+      "it": "Sera a Sault, ai piedi del Mont Ventoux: campi di grano maturo, il camper sotto i pini e il drone in volo sulla valle.",
+      "en": "Evening in Sault, at the foot of Mont Ventoux: fields of ripe wheat, the camper under the pines and the drone flying over the valley."
+     }
+    ]
+   },
+   {
+    "id": "g4",
+    "nav": {
+     "it": "Sab 4 · Roussillon",
+     "en": "Sat 4 · Roussillon"
+    },
+    "date": {
+     "it": "Sabato 4 luglio",
+     "en": "Saturday 4 July"
+    },
+    "title": {
+     "it": "Le ocre di Roussillon",
+     "en": "The ochres of Roussillon"
+    },
+    "where": [
+     "Roussillon",
+     "L'Isle-sur-la-Sorgue"
+    ],
+    "text": [
+     {
+      "it": "Il drone parte all'alba sopra il villaggio rosso. Poi il sentiero delle ocre, tra pinnacoli arancioni, pini e un cervo volante sul muretto.",
+      "en": "The drone takes off at dawn over the red village. Then the ochre trail, between orange pinnacles, pines and a stag beetle on a low wall."
+     },
+     {
+      "it": "In piazza a Roussillon, case color ruggine e caffè all'ombra. La sera si scende verso L'Isle-sur-la-Sorgue.",
+      "en": "On the square in Roussillon, rust-coloured houses and coffee in the shade. In the evening, down to L'Isle-sur-la-Sorgue."
+     }
+    ]
+   },
+   {
+    "id": "g5",
+    "nav": {
+     "it": "Dom 5 · La Sorgue",
+     "en": "Sun 5 · The Sorgue"
+    },
+    "date": {
+     "it": "Domenica 5 luglio",
+     "en": "Sunday 5 July"
+    },
+    "title": {
+     "it": "La Sorgue",
+     "en": "The Sorgue"
+    },
+    "where": [
+     "L'Isle-sur-la-Sorgue",
+     "Lagnes"
+    ],
+    "text": [
+     {
+      "it": "Domenica di mercato dell'antiquariato lungo i canali: rame, coltelli Laguiole, mobili di campagna.",
+      "en": "Sunday antiques market along the canals: copper, Laguiole knives, country furniture."
+     },
+     {
+      "it": "Pomeriggio in kayak sulla Sorgue, l'acqua verde e trasparente sotto i platani. Bagni sulle rive di sassi e il gruppo al completo sui kayak gialli.",
+      "en": "An afternoon kayaking on the Sorgue, the water green and clear under the plane trees. Swims off the pebbly banks and the whole group in yellow kayaks."
+     }
+    ]
+   },
+   {
+    "id": "g6",
+    "nav": {
+     "it": "Lun 6 · Marsiglia",
+     "en": "Mon 6 · Marseille"
+    },
+    "date": {
+     "it": "Lunedì 6 luglio",
+     "en": "Monday 6 July"
+    },
+    "title": {
+     "it": "Marsiglia",
+     "en": "Marseille"
+    },
+    "where": [
+     {
+      "it": "Marsiglia",
+      "en": "Marseille"
+     }
+    ],
+    "text": [
+     {
+      "it": "Ultima tappa sul mare: cozze a Marsiglia, a due passi dal Vecchio Porto, prima del volo di rientro.",
+      "en": "Last stop by the sea: mussels in Marseille, a stone's throw from the Old Port, before the flight back."
+     }
+    ]
+   }
+  ]
+ }
+}

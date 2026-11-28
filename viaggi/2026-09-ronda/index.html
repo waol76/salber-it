@@ -144,41 +144,49 @@ svg.map{width:100%; height:auto; display:block}
 .pin.on{transform:scale(1.2)}
 .leaflet-tooltip.plabel{font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,.92); border:0; box-shadow:0 1px 3px rgba(0,0,0,.2); color:#182019}
 footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--muted); font-size:15px; display:grid; gap:8px}
+/* language switch (IT / EN) */
+.lang{position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
+.lang button{all:unset; cursor:pointer; padding:6px 11px; border-radius:999px; font:500 12.5px/1 var(--mono,"DM Mono",monospace); letter-spacing:.08em; color:#F4EFE4; opacity:.7; display:flex; gap:6px; align-items:center}
+.lang button[aria-pressed="true"]{background:rgba(244,239,228,.95); color:#182019; opacity:1}
+.lang button:focus-visible{outline:2px solid #E0A43C; outline-offset:2px}
+.lang .fl{font-size:15px; line-height:1}
 </style>
 </head>
 <body>
+<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span class="fl" aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span class="fl" aria-hidden="true">🇬🇧</span>EN</button></div>
+
 <header class="hero" id="top">
-  <img src="foto/r02.webp" alt="La gola del Tajo a Ronda sotto un cielo limpido">
+  <img src="foto/r02.webp" alt="La gola del Tajo a Ronda sotto un cielo limpido" id="heroimg">
   <div class="wrap inner">
-    <p class="eyebrow">Viaggi · 26 settembre 2026 · Andalusia</p>
-    <h1>Ronda</h1>
-    <p class="sub">Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.</p>
+    <p class="eyebrow" id="heroeye">Viaggi · 26 settembre 2026 · Andalusia</p>
+    <h1 id="herotitle">Ronda</h1>
+    <p class="sub" id="herosub">Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.</p>
     <div class="facts" id="facts"></div>
   </div>
 </header>
 
-<nav class="days" aria-label="Giorni"><div class="wrap"><ul id="daynav">
-  <li><a href="#percorso">Percorso</a></li>
+<nav class="days" aria-label="Giorni" data-ta="aria-label:days"><div class="wrap"><ul id="daynav">
+  <li><a href="#percorso" data-t="route">Percorso</a></li>
 </ul></div></nav>
 
 <main>
 <section class="wrap" id="percorso">
   <div class="sechead">
-    <p class="eyebrow">Il percorso</p>
-    <h2>Da Málaga alla città sul precipizio</h2>
-    <p>Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+    <p class="eyebrow" data-t="theRoute">Il percorso</p>
+    <h2 id="maptitle">Da Málaga alla città sul precipizio</h2>
+    <p data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
   </div>
   <div class="mapgrid">
     <div class="mapbox">
       <div id="lmap" hidden></div>
-      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
-      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso">
+      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
+      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
         <rect class="land" width="760" height="640"/>
         <path class="sea" id="sea"/>
         <path class="route" id="route"/>
         <g id="stops"></g>
       </svg>
-      <div class="legend" id="legend"><span>— percorso</span><span>Mappa schematica: costa approssimata</span></div>
+      <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
     </div>
     <div class="panel">
       <article class="card" id="card" aria-live="polite"></article>
@@ -194,98 +202,125 @@ footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--mu
   <div class="stage"><img id="lbimg" alt=""></div>
   <div class="bar">
     <div class="cap" id="lbcap"></div>
-    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente">←</button><button type="button" id="lbnext" aria-label="Foto successiva">→</button><button type="button" id="lbclose" aria-label="Chiudi">Chiudi</button></div>
+    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">←</button><button type="button" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">→</button><button type="button" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close" data-t="close">Chiudi</button></div>
   </div>
 </div>
 
 <footer class="wrap">
-  <p>Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.</p>
-  <p><a href="../">← Tutti i viaggi</a></p>
+  <p id="footertext">Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.</p>
+  <p><a href="../" data-t="allTrips">← Tutti i viaggi</a></p>
 </footer>
 
 <script>
-const TRIP = {"facts": [["Giorni", "1"], ["Tappe", "4"], ["Km, andata", "≈ 100"], ["Foto scattate", "25"]], "stats": [["≈ 100", "km da Málaga"], ["100", "m, la gola del Tajo"], ["12", "foto scelte"], ["739", "m di quota"]], "frame": [-5.4, 37.0, -4.2, 36.4], "sea": [[-5.4, 36.42], [-5.2, 36.48], [-4.9, 36.5], [-4.6, 36.55], [-4.45, 36.7], [-4.2, 36.72], [-4.2, 36.4], [-5.4, 36.4]], "route": [[-4.42, 36.72], [-4.75, 36.74], [-5.0, 36.78], [-5.166, 36.7408], [-5.161, 36.7544]], "routeWaypoints": [[-4.42, 36.72], [-5.166, 36.7408], [-5.161, 36.7544]], "startStop": "tajo", "stops": [{"id": "mirador", "n": 1, "name": "Belvedere sul Tajo", "lat": 36.7408, "lon": -5.166, "lx": 14, "ly": -12, "when": "12:10", "photo": "r00", "go": "g1", "text": "Primo affaccio sulla gola, con le case bianche appese al bordo."}, {"id": "tajo", "n": 2, "name": "Sentiero nella gola", "lat": 36.7394, "lon": -5.1675, "lx": -150, "ly": 18, "when": "12:30", "photo": "r06", "go": "g1", "text": "Con il casco, lungo la passerella che scende dentro il Tajo, tra pareti di roccia e l'acqua verde del Guadalevín sul fondo."}, {"id": "serrania", "n": 3, "name": "Mirador", "lat": 36.7412, "lon": -5.168, "lx": -80, "ly": -14, "when": "13:40", "photo": "r16", "go": "g1", "text": "La vista aperta sulla Serranía de Ronda, con la campagna dorata di fine settembre."}, {"id": "pranzo", "n": 4, "name": "Il pranzo", "lat": 36.7544, "lon": -5.161, "lx": 14, "ly": 5, "when": "14:45", "photo": "r20", "go": "g1", "text": "Tavolata lunga, carne alla brace servita sulla pietra e un Ribera del Duero."}], "days": [{"id": "g1", "nav": "Sab 26 · Ronda", "date": "Sabato 26 settembre", "title": "Sul bordo del Tajo", "where": ["Ronda", "Tajo", "Serranía"], "text": ["Un'ora e mezza di curve da Málaga e si arriva nella città costruita sull'orlo di una gola profonda cento metri.", "Prima il belvedere, poi giù: caschi bianchi in testa e passerella dentro il Tajo, con la roccia a un palmo e il fiume in fondo.", "Risaliti, il mirador sulla Serranía e infine il meritato pranzo: una tavolata, la chuleta sulla pietra, il vino giusto."]}]};
-const PHOTOS = [{"id": "r02", "day": 1, "cap": "Il Tajo di Ronda, cento metri di vuoto", "t": "12:17", "w": 1800, "h": 1350, "lat": 36.73906, "lon": -5.16624}, {"id": "r00", "day": 1, "cap": "Tutti al belvedere", "t": "12:11", "w": 1800, "h": 1350, "lat": 36.7408, "lon": -5.16595}, {"id": "r03", "day": 1, "cap": "Caschi in testa per il sentiero nella gola", "t": "12:31", "w": 1800, "h": 1350, "lat": 36.73941, "lon": -5.16748}, {"id": "r05", "day": 1, "cap": "", "t": "12:45", "w": 1350, "h": 1800, "lat": 36.74061, "lon": -5.16581}, {"id": "r06", "day": 1, "cap": "La passerella dentro il Tajo", "t": "12:46", "w": 1350, "h": 1800, "lat": 36.74008, "lon": -5.1655}, {"id": "r09", "day": 1, "cap": "", "t": "12:50", "w": 1800, "h": 1350, "lat": 36.74063, "lon": -5.16421}, {"id": "r10", "day": 1, "cap": "", "t": "12:54", "w": 1350, "h": 1800, "lat": 36.74054, "lon": -5.16554}, {"id": "r13", "day": 1, "cap": "Il mirador sulla Serranía", "t": "13:41", "w": 1800, "h": 1350, "lat": 36.74122, "lon": -5.168}, {"id": "r16", "day": 1, "cap": "", "t": "13:43", "w": 1800, "h": 1350, "lat": 36.74123, "lon": -5.16799}, {"id": "r18", "day": 1, "cap": "La tavolata", "t": "14:58", "w": 1800, "h": 1350, "lat": 36.75438, "lon": -5.16101}, {"id": "r20", "day": 1, "cap": "La chuleta sulla pietra", "t": "15:24", "w": 1350, "h": 1800, "lat": 36.7544, "lon": -5.1609}, {"id": "r17", "day": 1, "cap": "Un Ribera del Duero per brindare", "t": "14:44", "w": 1350, "h": 1800, "lat": 36.75438, "lon": -5.16099}];
+const CFG = {"pagetitle": {"it": "Ronda, settembre 2026", "en": "Ronda, September 2026"}, "title": "Ronda", "dates": {"it": "26 settembre 2026", "en": "26 September 2026"}, "region": "Andalusia", "hero": "r02", "heroalt": {"it": "La gola del Tajo a Ronda sotto un cielo limpido", "en": "The Tajo gorge in Ronda under a clear sky"}, "sub": {"it": "Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.", "en": "A day trip from Málaga: the Tajo seen from above and from inside, helmets on, then a long table with steak on the hot stone."}, "maptitle": {"it": "Da Málaga alla città sul precipizio", "en": "From Málaga to the town on the cliff edge"}, "footer": {"it": "Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.", "en": "Family photos, 26 September 2026. Route rebuilt from the photo data."}, "trip": {"facts": [[{"it": "Giorni", "en": "Days"}, "1"], [{"it": "Tappe", "en": "Stops"}, "4"], [{"it": "Km, andata", "en": "Km, one way"}, "≈ 100"], [{"it": "Foto scattate", "en": "Photos taken"}, "25"]], "stats": [["≈ 100", {"it": "km da Málaga", "en": "km from Málaga"}], ["100", {"it": "m, la gola del Tajo", "en": "m, the Tajo gorge"}], ["12", {"it": "foto scelte", "en": "photos picked"}], ["739", {"it": "m di quota", "en": "m above sea level"}]], "frame": [-5.4, 37.0, -4.2, 36.4], "sea": [[-5.4, 36.42], [-5.2, 36.48], [-4.9, 36.5], [-4.6, 36.55], [-4.45, 36.7], [-4.2, 36.72], [-4.2, 36.4], [-5.4, 36.4]], "route": [[-4.42, 36.72], [-4.75, 36.74], [-5.0, 36.78], [-5.166, 36.7408], [-5.161, 36.7544]], "routeWaypoints": [[-4.42, 36.72], [-5.166, 36.7408], [-5.161, 36.7544]], "startStop": "tajo", "stops": [{"id": "mirador", "n": 1, "name": {"it": "Belvedere sul Tajo", "en": "Tajo viewpoint"}, "lat": 36.7408, "lon": -5.166, "lx": 14, "ly": -12, "when": "12:10", "photo": "r00", "go": "g1", "text": {"it": "Primo affaccio sulla gola, con le case bianche appese al bordo.", "en": "First look over the gorge, white houses clinging to the edge."}}, {"id": "tajo", "n": 2, "name": {"it": "Sentiero nella gola", "en": "Gorge trail"}, "lat": 36.7394, "lon": -5.1675, "lx": -150, "ly": 18, "when": "12:30", "photo": "r06", "go": "g1", "text": {"it": "Con il casco, lungo la passerella che scende dentro il Tajo, tra pareti di roccia e l'acqua verde del Guadalevín sul fondo.", "en": "Helmets on, down the walkway into the Tajo, between rock walls with the green Guadalevín river at the bottom."}}, {"id": "serrania", "n": 3, "name": "Mirador", "lat": 36.7412, "lon": -5.168, "lx": -80, "ly": -14, "when": "13:40", "photo": "r16", "go": "g1", "text": {"it": "La vista aperta sulla Serranía de Ronda, con la campagna dorata di fine settembre.", "en": "The wide view over the Serranía de Ronda, the countryside golden at the end of September."}}, {"id": "pranzo", "n": 4, "name": {"it": "Il pranzo", "en": "Lunch"}, "lat": 36.7544, "lon": -5.161, "lx": 14, "ly": 5, "when": "14:45", "photo": "r20", "go": "g1", "text": {"it": "Tavolata lunga, carne alla brace servita sulla pietra e un Ribera del Duero.", "en": "A long table, grilled meat served on the hot stone and a Ribera del Duero."}}], "days": [{"id": "g1", "nav": {"it": "Sab 26 · Ronda", "en": "Sat 26 · Ronda"}, "date": {"it": "Sabato 26 settembre", "en": "Saturday 26 September"}, "title": {"it": "Sul bordo del Tajo", "en": "On the edge of the Tajo"}, "where": ["Ronda", "Tajo", "Serranía"], "text": [{"it": "Un'ora e mezza di curve da Málaga e si arriva nella città costruita sull'orlo di una gola profonda cento metri.", "en": "An hour and a half of bends from Málaga and you reach the town built on the rim of a gorge a hundred metres deep."}, {"it": "Prima il belvedere, poi giù: caschi bianchi in testa e passerella dentro il Tajo, con la roccia a un palmo e il fiume in fondo.", "en": "First the viewpoint, then down: white helmets on and the walkway inside the Tajo, rock within arm's reach and the river below."}, {"it": "Risaliti, il mirador sulla Serranía e infine il meritato pranzo: una tavolata, la chuleta sulla pietra, il vino giusto.", "en": "Back up top, the mirador over the Serranía and finally a well-earned lunch: a long table, chuleta on the stone, the right wine."}]}]}};
+const TRIP = CFG.trip;
+const PHOTOS = [{"id": "r02", "day": 1, "cap": {"it": "Il Tajo di Ronda, cento metri di vuoto", "en": "The Tajo of Ronda, a hundred-metre drop"}, "t": "12:17", "w": 1800, "h": 1350, "lat": 36.73906, "lon": -5.16624}, {"id": "r00", "day": 1, "cap": {"it": "Tutti al belvedere", "en": "Everyone at the viewpoint"}, "t": "12:11", "w": 1800, "h": 1350, "lat": 36.7408, "lon": -5.16595}, {"id": "r03", "day": 1, "cap": {"it": "Caschi in testa per il sentiero nella gola", "en": "Helmets on for the gorge trail"}, "t": "12:31", "w": 1800, "h": 1350, "lat": 36.73941, "lon": -5.16748}, {"id": "r05", "day": 1, "cap": "", "t": "12:45", "w": 1350, "h": 1800, "lat": 36.74061, "lon": -5.16581}, {"id": "r06", "day": 1, "cap": {"it": "La passerella dentro il Tajo", "en": "The walkway inside the Tajo"}, "t": "12:46", "w": 1350, "h": 1800, "lat": 36.74008, "lon": -5.1655}, {"id": "r09", "day": 1, "cap": "", "t": "12:50", "w": 1800, "h": 1350, "lat": 36.74063, "lon": -5.16421}, {"id": "r10", "day": 1, "cap": "", "t": "12:54", "w": 1350, "h": 1800, "lat": 36.74054, "lon": -5.16554}, {"id": "r13", "day": 1, "cap": {"it": "Il mirador sulla Serranía", "en": "The mirador over the Serranía"}, "t": "13:41", "w": 1800, "h": 1350, "lat": 36.74122, "lon": -5.168}, {"id": "r16", "day": 1, "cap": "", "t": "13:43", "w": 1800, "h": 1350, "lat": 36.74123, "lon": -5.16799}, {"id": "r18", "day": 1, "cap": {"it": "La tavolata", "en": "The long table"}, "t": "14:58", "w": 1800, "h": 1350, "lat": 36.75438, "lon": -5.16101}, {"id": "r20", "day": 1, "cap": {"it": "La chuleta sulla pietra", "en": "Chuleta on the hot stone"}, "t": "15:24", "w": 1350, "h": 1800, "lat": 36.7544, "lon": -5.1609}, {"id": "r17", "day": 1, "cap": {"it": "Un Ribera del Duero per brindare", "en": "A Ribera del Duero for the toast"}, "t": "14:44", "w": 1350, "h": 1800, "lat": 36.75438, "lon": -5.16099}];
 const STOPS = TRIP.stops, DAYS = TRIP.days;
+const UI={
+ it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto"},
+ en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo"}};
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
+const t=v=>(v&&typeof v==="object"&&!Array.isArray(v))?(v[LANG]??v.it):v;
+const u=k=>UI[LANG][k];
 const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs,parent,ns){const e=ns?document.createElementNS(NS,tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const $=id=>document.getElementById(id);
 const byId=Object.fromEntries(PHOTOS.map(p=>[p.id,p]));
+const cap=p=>t(p.cap)||"";
+let curStop=TRIP.startStop,kmVal=null,mapHooks=null;
 
-/* facts, stats, day nav */
-(function(){
-  const f=document.getElementById("facts");TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=k;el("b",{},d).textContent=v;});
-  const s=document.getElementById("stats");TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=v;if(i===0)b.id="km";el("span",{},d).textContent=k;});
-  const n=document.getElementById("daynav");DAYS.forEach(d=>{const li=el("li",{},n);el("a",{href:"#"+d.id},li).textContent=d.nav;});
-})();
+/* page texts: hero, labels, facts, stats, day nav */
+function renderTexts(){
+  document.documentElement.lang=LANG;
+  document.title=t(CFG.pagetitle);
+  $("heroimg").alt=t(CFG.heroalt);
+  $("heroeye").textContent=u("trips")+" · "+t(CFG.dates)+" · "+t(CFG.region);
+  $("herotitle").textContent=t(CFG.title);$("herosub").textContent=t(CFG.sub);
+  $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
+  document.querySelectorAll("[data-ta]").forEach(e=>{const [a,k]=e.dataset.ta.split(":");e.setAttribute(a,u(k));});
+  const f=$("facts");f.innerHTML="";TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=t(k);el("b",{},d).textContent=t(v);});
+  const s=$("stats");s.innerHTML="";TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=(i===0&&kmVal!=null)?kmVal:t(v);if(i===0)b.id="km";el("span",{},d).textContent=t(k);});
+  const n=$("daynav");n.querySelectorAll("li.d").forEach(x=>x.remove());DAYS.forEach(d=>{const li=el("li",{class:"d"},n);el("a",{href:"#"+d.id},li).textContent=t(d.nav);});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false"));
+}
 
 /* drawn fallback map */
 const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
 const P=(lon,lat)=>[((lon-F[0])/(F[2]-F[0])*760).toFixed(1),((F[1]-lat)/(F[1]-F[3])*640).toFixed(1)];
 (function(){
-  if(TRIP.sea)document.getElementById("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
+  if(TRIP.sea)$("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
   const pts=TRIP.route.map(([a,b])=>P(a,b).map(Number));
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}d+=` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
-  document.getElementById("route").setAttribute("d",d);
-  const sg=document.getElementById("stops");
-  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop",tabindex:"0",role:"button","aria-label":s.name,"data-id":s.id},sg,true);
-    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
-    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=s.name;
-    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+  $("route").setAttribute("d",d);
 })();
+function renderSvgStops(){
+  const sg=$("stops");sg.innerHTML="";
+  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop"+(s.id===curStop?" on":""),tabindex:"0",role:"button","aria-label":t(s.name),"data-id":s.id},sg,true);
+    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
+    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=t(s.name);
+    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+}
 function select(id){
-  const s=STOPS.find(x=>x.id===id),card=document.getElementById("card");
+  curStop=id;const s=STOPS.find(x=>x.id===id),card=$("card");
   document.querySelectorAll(".map .stop").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
   document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.id===id));
   card.innerHTML="";
-  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:byId[s.photo]?.cap||s.name,loading:"lazy"},card);
+  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:(byId[s.photo]&&cap(byId[s.photo]))||t(s.name),loading:"lazy"},card);
   img.addEventListener("click",()=>openLB(PHOTOS.indexOf(byId[s.photo])));
   const b=el("div",{class:"body"},card);
-  el("span",{class:"when"},b).textContent=s.when;el("h3",{},b).textContent=s.name;el("p",{},b).textContent=s.text;
-  el("a",{class:"go",href:"#"+s.go},b).textContent="Vai al giorno →";
+  el("span",{class:"when"},b).textContent=t(s.when);el("h3",{},b).textContent=t(s.name);el("p",{},b).textContent=t(s.text);
+  if(s.go)el("a",{class:"go",href:"#"+s.go},b).textContent=u("goDay");
 }
-select(TRIP.startStop);
 
 /* days */
-(function(){
-  const root=document.getElementById("giorni");
+function renderDays(){
+  const root=$("giorni");root.innerHTML="";
   DAYS.forEach((d,di)=>{
     const sec=el("section",{class:"day",id:d.id},root);
     const st=el("div",{class:"story"},sec);
     el("div",{class:"num"},st).textContent=di+1;
-    el("span",{class:"date"},st).textContent=d.date;
-    el("h3",{},st).textContent=d.title;
-    d.text.forEach(t=>{el("p",{},st).textContent=t;});
-    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=w;});
+    el("span",{class:"date"},st).textContent=t(d.date);
+    el("h3",{},st).textContent=t(d.title);
+    t(d.text).forEach(x=>{el("p",{},st).textContent=t(x);});
+    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=t(w);});
     const wall=el("div",{class:"wall"},sec);
     PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
-      const big=k===0||(p.cap&&k%5===0);
+      const big=k===0||(cap(p)&&k%5===0);
       const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0"},wall);
-      el("img",{src:"foto/"+p.id+"-t.webp",alt:p.cap||d.title,loading:"lazy",width:p.w,height:p.h},f);
-      if(p.cap)el("figcaption",{},f).textContent=p.cap;
+      el("img",{src:"foto/"+p.id+"-t.webp",alt:cap(p)||t(d.title),loading:"lazy",width:p.w,height:p.h},f);
+      if(cap(p))el("figcaption",{},f).textContent=cap(p);
       const open=()=>openLB(PHOTOS.indexOf(p));
       f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
     });
   });
-})();
+}
 
 /* lightbox */
-const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
 let cur=0,lastFocus=null;
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbimg.src="foto/"+p.id+".webp";lbimg.alt=p.cap||"Foto";lbcap.innerHTML="";lbcap.append(document.createTextNode(p.cap||" "));const s=document.createElement("small");s.textContent=DAYS[p.day-1].date+(p.t?" · "+p.t:"")+" · "+(cur+1)+" di "+PHOTOS.length;lbcap.append(s);}
-function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;document.getElementById("lbclose").focus();document.body.style.overflow="hidden";}
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbimg.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
+function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;$("lbclose").focus();document.body.style.overflow="hidden";}
 function closeLB(){lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
-document.getElementById("lbprev").onclick=()=>show(cur-1);
-document.getElementById("lbnext").onclick=()=>show(cur+1);
-document.getElementById("lbclose").onclick=closeLB;
+$("lbprev").onclick=()=>show(cur-1);
+$("lbnext").onclick=()=>show(cur+1);
+$("lbclose").onclick=closeLB;
 lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))closeLB();});
 document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
 let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
 
+function renderAll(){renderTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
+renderAll();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem("salber-lang",LANG);}catch(e){}
+  const y=scrollY;renderAll();scrollTo(0,y);
+}));
+
 /* real map (on salber.it); stays on the drawn map if tiles can't load */
 (function(){
   if(!window.L)return;
-  const box=document.getElementById("lmap"),svg=document.getElementById("svgmap"),legend=document.getElementById("legend"),mode=document.getElementById("mapmode");
+  const box=$("lmap"),svg=$("svgmap"),legend=$("legend"),mode=$("mapmode");
   box.hidden=false;
   const map=L.map(box,{scrollWheelZoom:false});
   const layers={map:L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
@@ -293,29 +328,36 @@ lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches
   let fails=0,loaded=0;
   layers.map.on("tileload",()=>{loaded++;});layers.map.on("tileerror",()=>{fails++;if(fails>3&&loaded===0)fallback();});
   layers.map.addTo(map);setTimeout(()=>{if(loaded===0)fallback();},6000);
-  function fallback(){try{map.remove();}catch(e){}box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
+  function fallback(){try{map.remove();}catch(e){}mapHooks=null;box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
   svg.style.display="none";legend.style.display="none";mode.hidden=false;
   mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
   const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
   const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
   fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
-    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));const k=document.getElementById("km");if(k)k.textContent=Math.round(j.routes[0].distance/1000);}}).catch(()=>{});
+    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));kmVal=Math.round(j.routes[0].distance/1000);const k=$("km");if(k)k.textContent=kmVal;}}).catch(()=>{});
+  const tip=p=>'<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px" alt="">'+(cap(p)?'<div style="max-width:140px;white-space:normal;margin-top:4px"></div>':'');
+  const pm=[],sm=[];
   PHOTOS.forEach((p,i)=>{if(p.lat==null)return;const j=(i%5-2)*0.00012;
-    L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
-     .bindTooltip('<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px">'+(p.cap?'<div style="max-width:140px;white-space:normal;margin-top:4px">'+p.cap+'</div>':''),{direction:"top",offset:[0,-6]})
-     .on("click",()=>openLB(i)).addTo(map);});
+    pm.push([p,L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
+     .bindTooltip("",{direction:"top",offset:[0,-6]}).on("click",()=>openLB(i)).addTo(map)]);});
   STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
-    m.bindTooltip(s.name,{permanent:true,direction:"right",offset:[16,0],className:"plabel"});m.on("click",()=>select(s.id));});
+    m.bindTooltip("",{permanent:true,direction:"right",offset:[16,0],className:"plabel"});m.on("click",()=>select(s.id));sm.push([s,m]);});
+  mapHooks=()=>{
+    pm.forEach(([p,m])=>{const w=document.createElement("div");w.innerHTML=tip(p);const c=w.querySelector("div");if(c)c.textContent=cap(p);m.setTooltipContent(w);});
+    sm.forEach(([s,m])=>m.setTooltipContent(document.createTextNode(t(s.name))));
+  };
+  mapHooks();
   map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])).pad(0.12));
   map.on("click",()=>map.scrollWheelZoom.enable());
-  select(TRIP.startStop);
+  select(curStop);
 })();
 
 /* nav highlight */
 (function(){
-  const links=[...document.querySelectorAll("nav.days a")];if(!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
-  links.forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});
+  if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav.days a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
+  const watch=()=>{io.disconnect();document.querySelectorAll("nav.days a").forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});};
+  watch();document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",watch));
 })();
 </script>
 

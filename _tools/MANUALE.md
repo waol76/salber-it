@@ -18,7 +18,7 @@ estate-2027/               piani per l'estate 2027 (hub + pagine opzione)
   index.html, safari/, peru/, cina-giappone/
 viaggi/                    album dei viaggi passati
   index.html               elenco degli album (card)
-  2026-10-tuscia/          index.html, photos.json, foto/
+  2026-10-tuscia/          index.html, config.json, photos.json, foto/
   2026-07-provenza/        index.html, config.json, photos.json, foto/
   2026-09-ronda/           index.html, config.json, photos.json, foto/
 _tools/                    modello e script per costruire gli album
@@ -42,7 +42,7 @@ Gli album sono pubblici ma nascosti: `noindex, nofollow` in ogni pagina e `robot
    - niente video per ora;
    - le posizioni esatte sulla mappa vanno bene.
 5. **Convertire** in WebP senza EXIF: `<id>.webp` a 1800 px (qualità 74) e `<id>-t.webp` a 720 px (qualità 70), in `foto/`.
-6. **Scrivere** `photos.json` (id, giorno, didascalia, ora, larghezza, altezza, lat, lon) e `config.json` (titoli, fatti, tappe con coordinate, giorni con testo). Usare come esempio `viaggi/2026-09-ronda/config.json`.
+6. **Scrivere** `photos.json` (id, giorno, didascalia, ora, larghezza, altezza, lat, lon) e `config.json` (titoli, fatti, tappe con coordinate, giorni con testo). Usare come esempio `viaggi/2026-09-ronda/config.json`. Ogni testo (titoli, fatti, tappe, giorni, didascalie) si scrive in due lingue: `{"it": "...", "en": "..."}`; i nomi di luogo uguali nelle due lingue restano stringhe semplici.
 7. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
 8. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
 
@@ -50,7 +50,7 @@ La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite E
 
 ## Lingua e tono
 
-Pagine in italiano. Didascalie brevi e concrete. In famiglia non si parla di soldi: nelle pagine che leggono i ragazzi niente cifre.
+Gli album sono in italiano e in inglese, con il selettore IT / EN in alto a destra (anche nell'elenco dei viaggi). Lingua iniziale: quella scelta l'ultima volta; altrimenti inglese se il browser è in inglese, italiano negli altri casi; `?lang=en` nel link la forza. Lo stile comune degli album è in `_tools/album_style.css`. Didascalie brevi e concrete. In famiglia non si parla di soldi: nelle pagine che leggono i ragazzi niente cifre.
 
 ## In sospeso
 
