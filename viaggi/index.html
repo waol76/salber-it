@@ -6,6 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <title>Viaggi</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Album di viaggio della famiglia Salber: Tuscia, Ronda, Ibiza e Formentera, Provenza.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Newsreader:opsz,wght@6..72,400&family=DM+Mono:wght@400&display=swap">
 <style>
 :root{--bg:#EEF0EA;--ink:#182019;--muted:#5B675F;--line:#CDD5CB;--accent:#B97A14;--surface:#F7F8F4}
@@ -14,7 +15,8 @@ body{background:var(--bg);color:var(--ink);font-family:"Newsreader",Georgia,seri
 .wrap{max-width:1100px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:56px 80px;display:grid;gap:28px}
 h1{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;font-size:clamp(64px,12vw,140px);letter-spacing:-.04em;line-height:.85;margin:0}
 .eyebrow{font-family:"DM Mono",monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 a.trip{display:grid;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 a.trip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 a.trip div{padding:16px 18px 18px;display:grid;gap:4px}

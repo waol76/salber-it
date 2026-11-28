@@ -223,7 +223,8 @@
     "text": {
      "it": "L'altopiano della lavanda, al picco della fioritura a inizio luglio. Filari viola fino all'orizzonte, il grano già dorato ai margini.",
      "en": "The lavender plateau, at peak bloom in early July. Purple rows to the horizon, the wheat already golden at the edges."
-    }
+    },
+    "go": "g2"
    },
    {
     "id": "reillanne",
@@ -241,7 +242,8 @@
     "text": {
      "it": "Sosta in un borgo del Luberon, con un'installazione d'arte di fili e telai dentro una cappella bianca.",
      "en": "A stop in a Luberon village, with an art installation of threads and frames inside a white chapel."
-    }
+    },
+    "go": "g3"
    },
    {
     "id": "sault",
@@ -259,7 +261,8 @@
     "text": {
      "it": "Ai piedi del Mont Ventoux, il paese della lavanda d'altura. Notte in camper sotto i pini, e il drone in volo al tramonto.",
      "en": "At the foot of Mont Ventoux, the village of high-altitude lavender. A night in the camper under the pines, and the drone up at sunset."
-    }
+    },
+    "go": "g3"
    },
    {
     "id": "roussillon",
@@ -277,7 +280,8 @@
     "text": {
      "it": "Il villaggio rosso costruito sulle cave di ocra. Il sentiero delle ocre passa tra pinnacoli arancioni e pini marittimi.",
      "en": "The red village built on the ochre quarries. The ochre trail winds between orange pinnacles and maritime pines."
-    }
+    },
+    "go": "g4"
    },
    {
     "id": "isle",
@@ -295,7 +299,8 @@
     "text": {
      "it": "La piccola Venezia della Provenza, tra i canali della Sorgue. La domenica, il grande mercato dell'antiquariato.",
      "en": "The little Venice of Provence, among the canals of the Sorgue. On Sundays, the big antiques market."
-    }
+    },
+    "go": "g5"
    },
    {
     "id": "sorgue",
@@ -316,7 +321,8 @@
     "text": {
      "it": "Discesa in kayak sulla Sorgue, l'acqua più limpida e fredda della regione, tra Fontaine-de-Vaucluse e Lagnes.",
      "en": "Kayaking down the Sorgue, the clearest and coldest water in the region, between Fontaine-de-Vaucluse and Lagnes."
-    }
+    },
+    "go": "g5"
    },
    {
     "id": "marseille",
@@ -337,7 +343,8 @@
     "text": {
      "it": "Ultima tappa: pranzo di cozze vicino al Vecchio Porto, poi il volo verso casa.",
      "en": "Last stop: a lunch of mussels near the Old Port, then the flight home."
-    }
+    },
+    "go": "g6"
    }
   ],
   "days": [

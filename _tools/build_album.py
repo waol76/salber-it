@@ -15,7 +15,7 @@ La pagina ha il selettore IT / EN e mostra la lingua scelta (default: italiano,
 inglese se il browser e' in inglese; ?lang=en forza la lingua).
 Lo stile e' in _tools/album_style.css, uguale per tutti gli album.
 """
-import json, os, sys
+import html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 album = os.path.join(ROOT, sys.argv[1].strip('/'))
@@ -30,6 +30,7 @@ skel = ('<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} '
         'body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>\n')
 head = ('<title>' + it(cfg['pagetitle']) + '</title>\n<meta name="robots" content="noindex, nofollow">\n'
+        '<meta name="description" content="' + html.escape(it(cfg['sub'])) + '">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800'

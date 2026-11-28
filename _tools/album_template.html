@@ -3,7 +3,7 @@
 <header class="hero" id="top">
   <img src="foto/__HERO__.webp" alt="__HEROALT__" id="heroimg">
   <div class="wrap inner">
-    <p class="eyebrow" id="heroeye">Viaggi · __DATES__ · __REGION__</p>
+    <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · __DATES__ · __REGION__</p>
     <h1 id="herotitle">__TITLE__</h1>
     <p class="sub" id="herosub">__SUB__</p>
     <div class="facts" id="facts"></div>
@@ -43,7 +43,7 @@
 <div class="wrap" id="giorni"></div>
 </main>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto" data-ta="aria-label:photo">
   <div class="stage"><img id="lbimg" alt=""></div>
   <div class="bar">
     <div class="cap" id="lbcap"></div>
@@ -79,7 +79,7 @@ function renderTexts(){
   document.documentElement.lang=LANG;
   document.title=t(CFG.pagetitle);
   $("heroimg").alt=t(CFG.heroalt);
-  $("heroeye").textContent=u("trips")+" · "+t(CFG.dates)+" · "+t(CFG.region);
+  const ey=$("heroeye");ey.textContent="";el("a",{href:"../"},ey).textContent=u("trips");ey.append(" · "+t(CFG.dates)+" · "+t(CFG.region));
   $("herotitle").textContent=t(CFG.title);$("herotitle").classList.toggle("long",Math.max(...t(CFG.title).split(" ").map(w=>w.length))>8||t(CFG.title).length>14);$("herosub").textContent=t(CFG.sub);
   $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
@@ -87,8 +87,12 @@ function renderTexts(){
   const f=$("facts");f.innerHTML="";TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=t(k);el("b",{},d).textContent=t(v);});
   const s=$("stats");s.innerHTML="";TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=(i===0&&kmVal!=null)?kmVal:t(v);if(i===0)b.id="km";el("span",{},d).textContent=t(k);});
   const n=$("daynav");n.querySelectorAll("li.d").forEach(x=>x.remove());DAYS.forEach(d=>{const li=el("li",{class:"d"},n);el("a",{href:"#"+d.id},li).textContent=t(d.nav);});
+  navCue();
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false"));
 }
+
+function navCue(){const n=$("daynav");n.classList.toggle("more",n.scrollLeft+n.clientWidth<n.scrollWidth-4);}
+$("daynav").addEventListener("scroll",navCue,{passive:true});addEventListener("resize",navCue);
 
 /* drawn fallback map */
 const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
@@ -116,6 +120,7 @@ function select(id){
   const b=el("div",{class:"body"},card);
   el("span",{class:"when"},b).textContent=t(s.when);el("h3",{},b).textContent=t(s.name);el("p",{},b).textContent=t(s.text);
   if(s.go)el("a",{class:"go",href:"#"+s.go},b).textContent=u("goDay");
+  if(window.stopLabels)stopLabels();
 }
 
 /* days */
@@ -132,7 +137,7 @@ function renderDays(){
     const wall=el("div",{class:"wall"},sec);
     PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
       const big=k===0||(cap(p)&&k%5===0);
-      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0"},wall);
+      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0",role:"button","aria-label":cap(p)||t(d.title)},wall);
       el("img",{src:"foto/"+p.id+"-t.webp",alt:cap(p)||t(d.title),loading:"lazy",width:p.w,height:p.h},f);
       if(cap(p))el("figcaption",{},f).textContent=cap(p);
       const open=()=>openLB(PHOTOS.indexOf(p));
@@ -144,7 +149,7 @@ function renderDays(){
 /* lightbox */
 const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
 let cur=0,lastFocus=null;
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbimg.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur],k=cur;lbimg.src="foto/"+p.id+"-t.webp";const full=new Image();full.onload=()=>{if(cur===k)lbimg.src=full.src;};full.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
 function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;$("lbclose").focus();document.body.style.overflow="hidden";}
 function closeLB(){lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
 $("lbprev").onclick=()=>show(cur-1);
@@ -186,13 +191,15 @@ document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",
     pm.push([p,L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
      .bindTooltip("",{direction:"top",offset:[0,-6]}).on("click",()=>openLB(i)).addTo(map)]);});
   STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
-    m.bindTooltip("",{permanent:true,direction:"right",offset:[16,0],className:"plabel"});m.on("click",()=>select(s.id));sm.push([s,m]);});
+    m.on("click",()=>select(s.id));sm.push([s,m]);});
+  /* permanent label only on the selected stop; the others show theirs on hover or tap */
+  window.stopLabels=()=>sm.forEach(([s,m])=>{const on=s.id===curStop;m.unbindTooltip();m.bindTooltip(t(s.name),{permanent:on,direction:"right",offset:[16,0],className:"plabel"});m.setZIndexOffset(on?1000:0);});
   mapHooks=()=>{
     pm.forEach(([p,m])=>{const w=document.createElement("div");w.innerHTML=tip(p);const c=w.querySelector("div");if(c)c.textContent=cap(p);m.setTooltipContent(w);});
-    sm.forEach(([s,m])=>m.setTooltipContent(document.createTextNode(t(s.name))));
+    stopLabels();
   };
   mapHooks();
-  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])).pad(0.12));
+  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])),{paddingTopLeft:[40,50],paddingBottomRight:[130,40]});
   map.on("click",()=>map.scrollWheelZoom.enable());
   select(curStop);
 })();
