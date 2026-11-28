@@ -17,12 +17,16 @@ export async function onRequestGet({ request, env }) {
     env.DB.prepare('SELECT id, option_id, category, title, note, url, author_email, author_name, upvotes_json, created_at FROM planner_ideas WHERE trip_id = ? ORDER BY created_at DESC').bind(tripId).all(),
     env.DB.prepare('SELECT id, option_id, author_email, author_name, body, created_at FROM planner_comments WHERE trip_id = ? ORDER BY created_at DESC').bind(tripId).all(),
     env.DB.prepare('SELECT id, label_it, label_en, done, updated_by FROM planner_checklist WHERE trip_id = ? ORDER BY id ASC').bind(tripId).all(),
-    env.DB.prepare('SELECT status, winner_option_id FROM planner_meta WHERE trip_id = ?').bind(tripId).first(),
+    env.DB.prepare('SELECT status, winner_option_id, stops_json FROM planner_meta WHERE trip_id = ?').bind(tripId).first(),
   ]);
+
+  let stops = null;
+  try { stops = meta?.stops_json ? JSON.parse(meta.stops_json) : null; } catch {}
 
   return json({
     tripId,
-    meta: meta || { status: 'voting', winner_option_id: null },
+    meta: meta ? { status: meta.status, winner_option_id: meta.winner_option_id } : { status: 'voting', winner_option_id: null },
+    stops,
     votes: votes.results || [],
     ideas: (ideas.results || []).map(row => ({ ...row, upvotes: JSON.parse(row.upvotes_json || '[]') })),
     comments: comments.results || [],
@@ -109,9 +113,25 @@ export async function onRequestPost({ request, env, data }) {
 
   if (action === 'setDecision') {
     if (user.role !== 'admin') return json({ error: 'Admin only' }, 403);
+    const existing = await env.DB.prepare('SELECT stops_json FROM planner_meta WHERE trip_id = ?').bind(tripId).first();
     await env.DB.prepare(
-      "INSERT OR REPLACE INTO planner_meta (trip_id, status, winner_option_id, updated_by, updated_at) VALUES (?, ?, ?, ?, datetime('now'))"
-    ).bind(tripId, body.winnerOptionId ? 'confirmed' : 'voting', body.winnerOptionId || null, user.name).run();
+      "INSERT OR REPLACE INTO planner_meta (trip_id, status, winner_option_id, stops_json, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))"
+    ).bind(tripId, body.winnerOptionId ? 'confirmed' : 'voting', body.winnerOptionId || null, existing?.stops_json || null, user.name).run();
+    return json({ ok: true });
+  }
+
+  if (action === 'saveStops') {
+    if (!Array.isArray(body.stops)) return json({ error: 'stops array required' }, 400);
+    const existing = await env.DB.prepare('SELECT status, winner_option_id FROM planner_meta WHERE trip_id = ?').bind(tripId).first();
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO planner_meta (trip_id, status, winner_option_id, stops_json, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))"
+    ).bind(
+      tripId,
+      existing?.status || 'confirmed',
+      existing?.winner_option_id || tripId,
+      JSON.stringify(body.stops),
+      user.name
+    ).run();
     return json({ ok: true });
   }
 

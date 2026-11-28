@@ -286,6 +286,8 @@
       if (row) row.done = payload.done ? 1 : 0;
     } else if (payload.action === 'setDecision') {
       state.meta = { status: payload.winnerOptionId ? 'confirmed' : 'voting', winner_option_id: payload.winnerOptionId || null };
+    } else if (payload.action === 'saveStops') {
+      state.stops = Array.isArray(payload.stops) ? payload.stops : null;
     }
     writeLocalStore(store);
     return { ok: true, preview: true };

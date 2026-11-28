@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS planner_meta (
   trip_id TEXT PRIMARY KEY,
   status TEXT NOT NULL DEFAULT 'voting', -- 'voting' | 'confirmed'
   winner_option_id TEXT,
+  stops_json TEXT,
   updated_by TEXT,
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

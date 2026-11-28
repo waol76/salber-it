@@ -127,19 +127,58 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .stop-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted)}
 .stop-chip.on{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
 
-/* Stop-by-Stop Itinerary Cards */
+/* Stop-by-Stop Interactive Draggable Location Cards */
+.route-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.route-bar__left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nights-badge{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(47,107,78,.14);color:var(--sage);font-weight:500}
+.nights-badge.warn{background:rgba(184,130,74,.2);color:#7C4E1D}
+.route-hint{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted)}
+.route-bar__actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-add-stop{padding:8px 15px;border-radius:999px;background:var(--ink);color:#FAF7F2;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.btn-add-stop:hover{background:var(--brass)}
+.btn-reset{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-family:var(--font-mono);font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.btn-reset:hover{border-color:var(--ink);color:var(--ink)}
+
+.add-stop-drawer{margin-bottom:22px;padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--brass);display:grid;gap:14px;box-shadow:0 10px 30px rgba(15,14,12,.06)}
+.add-stop-drawer h3{font-family:var(--font-serif);font-size:1.65rem;font-weight:500;margin:0}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px}
+.preset-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-family:var(--font-mono);font-size:.64rem;color:var(--ink)}
+.preset-chip:hover{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+.add-stop-grid{display:grid;grid-template-columns:1.5fr .6fr 1.6fr auto;gap:10px;align-items:end}
+@media(max-width:860px){.add-stop-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.add-stop-grid{grid-template-columns:1fr}}
+.add-stop-grid label{display:grid;gap:5px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-muted)}
+.add-stop-grid input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(23,22,20,.16);background:var(--bg);font:inherit;font-size:.9rem;color:var(--ink)}
+.geo-status{font-family:var(--font-mono);font-size:.66rem;color:var(--slate)}
+
 .legs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:1024px){.legs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.legs-grid{grid-template-columns:1fr}}
-.leg-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
-.leg-card__top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.leg-card__num{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.leg-card__nights{font-family:var(--font-mono);font-size:.66rem;padding:3px 9px;border-radius:999px;background:var(--bg-soft);color:var(--ink-muted)}
-.leg-card h3{font-family:var(--font-serif);font-size:1.75rem;font-weight:500;line-height:1.06;margin:0}
-.leg-card__climate{font-family:var(--font-mono);font-size:.66rem;color:var(--slate)}
-.leg-card p{font-size:.89rem;line-height:1.6;color:var(--ink-muted);margin:0;flex:1}
+.leg-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:11px;cursor:grab;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s,opacity .2s;position:relative}
+.leg-card:hover{border-color:rgba(184,130,74,.55);box-shadow:0 10px 26px rgba(15,14,12,.07)}
+.leg-card.dragging{opacity:.42;cursor:grabbing;transform:scale(.98)}
+.leg-card.drop-target{border:2px dashed var(--brass);background:#F8F2E7;transform:translateY(-3px)}
+.leg-card.is-active{border-color:var(--brass);box-shadow:0 0 0 1px rgba(184,130,74,.45)}
+.leg-card__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.leg-card__handle{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);user-select:none}
+.drag-dots{font-size:.95rem;letter-spacing:-1px;color:var(--ink-muted);opacity:.65}
+.leg-card__ctrls{display:inline-flex;align-items:center;gap:4px}
+.ic-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-muted)}
+.ic-btn:hover:not(:disabled){background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+.ic-btn:disabled{opacity:.3;cursor:default}
+.ic-btn--del:hover{background:#A13D2D;border-color:#A13D2D;color:#fff}
+.leg-card h3{font-family:var(--font-serif);font-size:1.72rem;font-weight:500;line-height:1.06;margin:0;cursor:pointer}
+.leg-card__dates{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:var(--bg);font-family:var(--font-mono);font-size:.65rem;color:var(--slate)}
+.nights-stepper{display:inline-flex;align-items:center;gap:6px}
+.nights-stepper button{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:.8rem;line-height:1}
+.nights-stepper button:hover{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+.leg-card p{font-size:.88rem;line-height:1.58;color:var(--ink-muted);margin:0;flex:1}
 .leg-tags{display:flex;flex-wrap:wrap;gap:6px}
-.leg-tags span{font-family:var(--font-mono);font-size:.62rem;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink-muted)}
+.leg-tags span{font-family:var(--font-mono);font-size:.61rem;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink-muted)}
+.leg-edit-form{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.leg-edit-form input,.leg-edit-form textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(23,22,20,.16);background:var(--bg);font:inherit;font-size:.86rem;color:var(--ink)}
+.leg-edit-form textarea{min-height:66px;resize:vertical}
+.leg-edit-actions{display:flex;gap:8px;justify-content:flex-end}
 
 /* Japan Decisions & Module Polls */
 .polls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -362,6 +401,44 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
       </div>
     </div>
 
+    <div class="route-bar">
+      <div class="route-bar__left">
+        <span class="nights-badge" id="nights-badge">27 / 27 notti</span>
+        <span class="route-hint" data-t="dragHint">Trascina le schede (⋮⋮) o usa ← → per riordinare le tappe</span>
+      </div>
+      <div class="route-bar__actions">
+        <button type="button" class="btn-add-stop" id="toggle-add-stop" data-t="btnAddStop">+ Aggiungi Tappa</button>
+        <button type="button" class="btn-reset" id="reset-stops-btn" data-t="btnResetStops">Ripristina base</button>
+      </div>
+    </div>
+
+    <form class="add-stop-drawer" id="add-stop-drawer" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h3 data-t="addStopHead">Aggiungi una nuova località al viaggio</h3>
+        <button type="button" class="btn-reset" id="close-add-stop" data-t="cancelLbl">Chiudi</button>
+      </div>
+      <div>
+        <div class="route-hint" style="margin-bottom:8px" data-t="presetHint">Aggiunta rapida (1 clic con posizione su mappa):</div>
+        <div class="preset-row" id="preset-row"></div>
+      </div>
+      <div class="add-stop-grid">
+        <label>
+          <span data-t="fldCity">Località in Giappone</span>
+          <input type="text" id="new-stop-name" required maxlength="70" placeholder="Es. Hakone, Naoshima, Okinawa...">
+        </label>
+        <label>
+          <span data-t="fldNights">Notti</span>
+          <input type="number" id="new-stop-nights" min="1" max="15" value="2" required>
+        </label>
+        <label>
+          <span data-t="fldWhyStop">Cosa fare / note</span>
+          <input type="text" id="new-stop-summary" maxlength="240" placeholder="Es. Onsen, isole d’arte, mare o templi...">
+        </label>
+        <button type="submit" class="btn-dark" id="submit-new-stop" data-t="addStopSubmit">Aggiungi →</button>
+      </div>
+      <div class="geo-status" id="geo-status" hidden></div>
+    </form>
+
     <div class="legs-grid" id="legs-grid"></div>
   </section>
 
@@ -498,11 +575,13 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 <script>
 const TRIP_ID = 'japan-2027';
 
-const STOPS = [
+const TOTAL_TRIP_NIGHTS = 27;
+const TRIP_START = new Date(2027, 6, 24); // Sat 24 Jul 2027 (arrival NRT 12:45)
+
+const DEFAULT_STOPS = [
   {
-    id: 'tokyo', n: '01', coords: [35.68, 139.76],
+    id: 'tokyo', nightsCount: 6, coords: [35.68, 139.76],
     name: { it: 'Tokyo & Nikko / Kamakura', en: 'Tokyo & Nikko / Kamakura' },
-    nights: { it: '24 – 30 Lug · 6 notti', en: '24 – 30 Jul · 6 nights' },
     climate: { it: '25–33 °C · Estivo & vibrante', en: '25–33 °C · Warm & electric' },
     summary: {
       it: 'Arrivo a Narita alle 12:45 e sei notti per godersi Tokyo senza fretta in otto: Shibuya, Harajuku, Akihabara, Asakusa all’alba, teamLab, più una gita in giornata a Nikko o Kamakura.',
@@ -519,9 +598,8 @@ const STOPS = [
     tags: ['Narita', 'Shibuya', 'teamLab', 'Nikko', 'Akihabara']
   },
   {
-    id: 'fuji', n: '02', coords: [35.36, 138.73],
+    id: 'fuji', nightsCount: 3, coords: [35.36, 138.73],
     name: { it: 'Monte Fuji & Kawaguchiko', en: 'Mount Fuji & Kawaguchiko' },
-    nights: { it: '30 Lug – 2 Ago · 3 notti', en: '30 Jul – 2 Aug · 3 nights' },
     climate: { it: '3–5 °C in vetta · 24 °C al lago', en: '3–5 °C summit · 24 °C lakeside' },
     summary: {
       it: 'Fine luglio è piena stagione del Fuji. Chi vuole salire dorme nel rifugio all’8ª stazione per l’alba a 3.776 m; gli altri si godono i laghi, i battelli e gli onsen con vista sul vulcano.',
@@ -538,9 +616,8 @@ const STOPS = [
     tags: ['3.776 m', 'Alba', 'Onsen', 'Kawaguchiko']
   },
   {
-    id: 'alps', n: '03', coords: [36.14, 137.25],
+    id: 'alps', nightsCount: 4, coords: [36.14, 137.25],
     name: { it: 'Alpi Giapponesi · Takayama', en: 'Japanese Alps · Takayama' },
-    nights: { it: '2 – 6 Ago · 4 notti', en: '2 – 6 Aug · 4 nights' },
     climate: { it: '12–23 °C · Fresco di montagna', en: '12–23 °C · Cool alpine air' },
     summary: {
       it: 'Quattro notti al fresco nel cuore montano del Giappone: le strade Edo di Takayama, la valle glaciale di Kamikochi (1.500 m), Shirakawa-go e le risaie di Hida in e-bike.',
@@ -557,9 +634,8 @@ const STOPS = [
     tags: ['Takayama', 'Kamikochi', 'Shirakawa-go', 'E-bike']
   },
   {
-    id: 'kanazawa', n: '04', coords: [36.56, 136.65],
+    id: 'kanazawa', nightsCount: 3, coords: [36.56, 136.65],
     name: { it: 'Kanazawa', en: 'Kanazawa' },
-    nights: { it: '6 – 9 Ago · 3 notti', en: '6 – 9 Aug · 3 nights' },
     climate: { it: '24–31 °C · Costa sul Mar del Giappone', en: '24–31 °C · Sea of Japan coast' },
     summary: {
       it: 'Eleganza autentica e ritmi umani: il giardino Kenroku-en, le case da tè di Higashi Chaya, i vicoli dei samurai di Nagamachi e il mercato del pesce Omicho.',
@@ -576,9 +652,8 @@ const STOPS = [
     tags: ['Kenroku-en', 'Higashi Chaya', 'Omicho', 'Samurai']
   },
   {
-    id: 'kyoto', n: '05', coords: [35.01, 135.77],
+    id: 'kyoto', nightsCount: 7, coords: [35.01, 135.77],
     name: { it: 'Kyoto & Nara (Obon!)', en: 'Kyoto & Nara (Obon!)' },
-    nights: { it: '9 – 16 Ago · 7 notti', en: '9 – 16 Aug · 7 nights' },
     climate: { it: '26–35 °C · Alba, sera & fuochi del 16 Ago', en: '26–35 °C · Dawn, dusk & Aug 16 bonfires' },
     summary: {
       it: 'Una settimana intera nella capitale dei mille templi, proprio durante la settimana di Obon: Fushimi Inari alle 6, Arashiyama, Nara, cene sul fiume a Pontocho e i grandi falò di Gozan no Okuribi il 16 agosto!',
@@ -595,9 +670,8 @@ const STOPS = [
     tags: ['Fushimi Inari', 'Gozan 16 Ago', 'Machiya', 'Nara']
   },
   {
-    id: 'osaka', n: '06', coords: [34.69, 135.50],
+    id: 'osaka', nightsCount: 4, coords: [34.69, 135.50],
     name: { it: 'Hiroshima, Miyajima & Osaka', en: 'Hiroshima, Miyajima & Osaka' },
-    nights: { it: '16 – 20 Ago · 4 notti', en: '16 – 20 Aug · 4 nights' },
     climate: { it: '26–34 °C · Volo KIX 18:40', en: '26–34 °C · KIX flight 18:40' },
     summary: {
       it: 'Gran finale tra l’isola di Miyajima (il torii sull’acqua), Hiroshima e gli ultimi giorni a Osaka tra i neon e lo street food di Dotonbori, prima del rientro da Kansai il 20 agosto alle 18:40.',
@@ -614,6 +688,21 @@ const STOPS = [
     tags: ['Miyajima', 'Hiroshima', 'Dotonbori', 'KIX']
   }
 ];
+
+const JAPAN_PRESETS = [
+  { id: 'hakone', name: 'Hakone', nightsCount: 2, coords: [35.23, 139.10], summary: { it: 'Sorgenti termali onsen, lago Ashi, funivia sul vulcano e musei all’aperto.', en: 'Hot-spring onsen, Lake Ashi pirate cruise, volcano ropeway & Open-Air Museum.' }, tags: ['Onsen', 'Lago Ashi', 'Ryokan'] },
+  { id: 'nikko', name: 'Nikko', nightsCount: 2, coords: [36.75, 139.60], summary: { it: 'Santuari dorati immersi nella foresta di cedri giganti e cascate fresche di montagna.', en: 'Ornate gold shrines inside giant cedar forests and cool mountain waterfalls.' }, tags: ['Toshogu', 'Foresta', 'Cascate'] },
+  { id: 'naoshima', name: 'Naoshima', nightsCount: 2, coords: [34.46, 133.99], summary: { it: 'L’isola dell’arte contemporanea nel Mare Interno di Seto: bici, architettura e mare.', en: 'Contemporary art island in the Seto Inland Sea: cycling, museums & beaches.' }, tags: ['Arte', 'Mare Interno', 'Bici'] },
+  { id: 'koyasan', name: 'Koyasan', nightsCount: 1, coords: [34.21, 135.58], summary: { it: 'Notte indimenticabile in un monastero buddista (shukubo) tra cedri secolari.', en: 'Unforgettable overnight stay in a Buddhist temple lodging (shukubo) among ancient cedars.' }, tags: ['Shukubo', 'Templi', 'Foresta'] },
+  { id: 'hiroshima', name: 'Hiroshima & Miyajima', nightsCount: 2, coords: [34.39, 132.45], summary: { it: 'Parco della Pace di Hiroshima e tramonto sul grande torii galleggiante di Miyajima.', en: 'Hiroshima Peace Park and sunset over Miyajima’s iconic floating torii gate.' }, tags: ['Miyajima', 'Torii', 'Shinkansen'] },
+  { id: 'okinawa', name: 'Okinawa', nightsCount: 4, coords: [26.21, 127.68], summary: { it: 'Acque tropicali, barriera corallina e spiagge di sabbia bianca nel sud del Giappone.', en: 'Turquoise tropical seas, coral reefs & white-sand beaches in southern Japan.' }, tags: ['Mare', 'Snorkeling', 'Volo interno'] },
+  { id: 'matsumoto', name: 'Matsumoto', nightsCount: 2, coords: [36.24, 137.97], summary: { it: 'Uno dei castelli originali più belli del Giappone e porta d’accesso alle Alpi.', en: 'One of Japan’s finest original black castles and gateway to the Japanese Alps.' }, tags: ['Castello', 'Alpi', 'Soba'] },
+  { id: 'sapporo', name: 'Hokkaido · Sapporo', nightsCount: 4, coords: [43.06, 141.35], summary: { it: 'Clima fresco estivo, campi di lavanda a Furano, parchi nazionali e ramen leggendario.', en: 'Cool summer weather, Furano lavender fields, national parks & legendary ramen.' }, tags: ['Fresco', 'Natura', 'Volo interno'] }
+];
+
+let STOPS = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+let editingStopId = null;
+let dragFromIdx = null;
 
 const DECISIONS = [
   {
@@ -726,8 +815,12 @@ const UI = {
     stDates: 'In Giappone', stCountdown: 'Mancano', stCrew: 'Equipaggio', stCrewVal: '8 adulti · 27 notti', stProgress: 'Checklist',
     subRoute: 'Mappa & Tappe', subDecisions: 'Scelte Aperte', subIdeas: 'Idee & Desideri', subDiscussion: 'Discussione', subPrep: 'Pratico & Checklist',
     actingAs: 'Profilo:', daysWord: 'giorni', mapLbl: 'Mappa',
-    routeEye: '01 · Itinerario di Bozza · 6 Tappe', routeTitle: 'Da Tokyo al <em>Kansai</em>',
-    routeSub: 'Un percorso equilibrato per l’estate: città all’alba e di sera, e quattro giorni al fresco tra il Fuji e le Alpi Giapponesi. Clicca una tappa sulla mappa per esplorarla.',
+    routeEye: '01 · Itinerario Interattivo · Trascina & Modifica', routeTitle: 'Da Tokyo al <em>Kansai</em>',
+    routeSub: 'Sposta le schede per cambiare ordine, regola le notti (+ / −) o aggiungi nuove località: date e pin sulla mappa si aggiornano in tempo reale.',
+    dragHint: 'Trascina le schede (⋮⋮) o usa ← → per riordinare le tappe', btnAddStop: '+ Aggiungi Tappa', btnResetStops: 'Ripristina base',
+    addStopHead: 'Aggiungi una nuova località al viaggio', cancelLbl: 'Chiudi', presetHint: 'Aggiunta rapida (1 clic con posizione su mappa):',
+    fldCity: 'Località in Giappone', fldNights: 'Notti', fldWhyStop: 'Cosa fare / note', addStopSubmit: 'Aggiungi →',
+    nightsWord: 'notti', nightWord: 'notte', saveLbl: 'Salva', editLbl: 'Modifica', searchingLoc: 'Cerco coordinate su mappa...',
     decEye: '02 · Scelte da Decidere Insieme', decTitle: 'Cosa mettiamo <em>nel piano?</em>',
     decSub: 'Quattro decisioni chiave sul nostro viaggio in Giappone: vota cosa ti entusiasma di più così costruiamo l’itinerario su misura per tutti e sei.',
     ideasEye: '03 · Bacheca Giappone', ideasTitle: 'Idee, Ristoranti & <em>Esperienze</em>',
@@ -757,8 +850,12 @@ const UI = {
     stDates: 'In Japan', stCountdown: 'Countdown', stCrew: 'Crew', stCrewVal: '8 adults · 27 nights', stProgress: 'Checklist',
     subRoute: 'Map & Stops', subDecisions: 'Open Choices', subIdeas: 'Ideas & Wishlist', subDiscussion: 'Discussion', subPrep: 'Practical & Checklist',
     actingAs: 'Acting as:', daysWord: 'days', mapLbl: 'Atlas',
-    routeEye: '01 · Draft Route · 6 Stops', routeTitle: 'From Tokyo to <em>Kansai</em>',
-    routeSub: 'Designed for Japanese summer: cities at dawn and dusk, with cool alpine days around Mount Fuji and Takayama right in the middle. Click any numbered pin to explore.',
+    routeEye: '01 · Interactive Route · Drag & Customize', routeTitle: 'From Tokyo to <em>Kansai</em>',
+    routeSub: 'Drag cards to reorder stops, adjust nights (+ / −), or add any new location in Japan — dates and map pins update automatically.',
+    dragHint: 'Drag cards (⋮⋮) or tap ← → to reorder stops', btnAddStop: '+ Add Location', btnResetStops: 'Reset default',
+    addStopHead: 'Add a new location to the trip', cancelLbl: 'Close', presetHint: 'Quick add (1 click with map coordinates):',
+    fldCity: 'Location in Japan', fldNights: 'Nights', fldWhyStop: 'What to do / notes', addStopSubmit: 'Add →',
+    nightsWord: 'nights', nightWord: 'night', saveLbl: 'Save', editLbl: 'Edit', searchingLoc: 'Finding map coordinates...',
     decEye: '02 · Key Japan Choices', decTitle: 'What makes <em>the cut?</em>',
     decSub: 'Four big decisions for our Japan itinerary — vote on what excites you most so we shape the three weeks around everyone.',
     ideasEye: '03 · Japan Board', ideasTitle: 'Ideas, Food & <em>Experiences</em>',
@@ -848,26 +945,80 @@ function drawFujiSky() {
 addEventListener('resize', drawFujiSky);
 drawFujiSky();
 
+function fmtDateShort(d) {
+  const mIt = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+  const mEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d.getDate()} ${(LANG === 'it' ? mIt : mEn)[d.getMonth()]}`;
+}
+
+function computeSchedule() {
+  let cursor = new Date(TRIP_START.getTime());
+  return STOPS.map((s, idx) => {
+    const start = new Date(cursor.getTime());
+    const n = Math.max(1, Number(s.nightsCount) || 1);
+    const end = new Date(cursor.getTime() + n * 864e5);
+    cursor = end;
+    const nw = n === 1 ? u('nightWord') : u('nightsWord');
+    return {
+      num: String(idx + 1).padStart(2, '0'),
+      n,
+      range: `${fmtDateShort(start)} – ${fmtDateShort(end)}`,
+      label: `${fmtDateShort(start)} – ${fmtDateShort(end)} · ${n} ${nw}`
+    };
+  });
+}
+
+async function persistStops() {
+  await window.SalberApp.mutatePlanner({ action: 'saveStops', tripId: TRIP_ID, stops: STOPS });
+  rebuildMapMarkers();
+  renderAll();
+}
+
 function selectStop(i, fly = false) {
-  activeStop = i;
-  const s = STOPS[i];
-  document.querySelectorAll('#stop-rail .stop-chip').forEach((c, k) => c.classList.toggle('on', k === i));
+  if (!STOPS.length) return;
+  activeStop = Math.max(0, Math.min(i, STOPS.length - 1));
+  const sched = computeSchedule();
+  const s = STOPS[activeStop];
+  const sc = sched[activeStop];
+  document.querySelectorAll('#stop-rail .stop-chip').forEach((c, k) => c.classList.toggle('on', k === activeStop));
+  document.querySelectorAll('#legs-grid .leg-card').forEach((c, k) => c.classList.toggle('is-active', k === activeStop));
+  const hl = t(s.highlights);
+  const hlHtml = Array.isArray(hl) && hl.length ? `<ul>${hl.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '';
+  const tipTxt = t(s.tip);
   document.getElementById('stop-card').innerHTML = `
-    <div class="stop-card__meta">${s.n} · ${t(s.nights)} · ${t(s.climate)}</div>
-    <h3>${t(s.name)}</h3>
-    <p class="stop-card__lead">${t(s.summary)}</p>
-    <ul>${t(s.highlights).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-    <div class="stop-card__tip">✦ ${t(s.tip)}</div>`;
+    <div class="stop-card__meta">${sc.num} · ${esc(sc.label)}${s.climate ? ' · ' + esc(t(s.climate)) : ''}</div>
+    <h3>${esc(t(s.name))}</h3>
+    <p class="stop-card__lead">${esc(t(s.summary))}</p>
+    ${hlHtml}
+    ${tipTxt ? `<div class="stop-card__tip">✦ ${esc(tipTxt)}</div>` : ''}`;
   jpMarkers.forEach((m, k) => {
-    const on = k === i;
+    const on = k === activeStop;
     m.setZIndexOffset(on ? 500 : 100);
     const p = m.getElement() && m.getElement().querySelector('.pin');
     if (p) p.classList.toggle('on', on);
     m.unbindTooltip();
-    m.bindTooltip(t(STOPS[k].name), { permanent: on, direction: 'right', offset: [16, 0], className: 'plabel' });
+    m.bindTooltip(`${String(k + 1).padStart(2, '0')} · ${t(STOPS[k].name)}`, { permanent: on, direction: 'right', offset: [16, 0], className: 'plabel' });
     if (on) m.openTooltip();
   });
-  if (fly && jpMap) jpMap.flyTo(s.coords, 8, { duration: .8 });
+  if (fly && jpMap && s.coords) jpMap.flyTo(s.coords, 8, { duration: .8 });
+}
+
+function rebuildMapMarkers() {
+  if (!jpMap || !window.L) return;
+  jpMarkers.forEach(m => jpMap.removeLayer(m));
+  jpMarkers = STOPS.map((s, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const coords = Array.isArray(s.coords) && s.coords.length === 2 ? s.coords : [35.68, 139.76];
+    const m = L.marker(coords, {
+      icon: L.divIcon({ className: '', html: `<div class="pin ${i === activeStop ? 'on' : ''}">${num}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(jpMap);
+    m.on('click', () => selectStop(i, true));
+    return m;
+  });
+  if (STOPS.length) {
+    jpMap.fitBounds(L.latLngBounds(STOPS.map(s => s.coords)), { paddingTopLeft: [45, 45], paddingBottomRight: [120, 45], maxZoom: 7 });
+  }
+  selectStop(activeStop, false);
 }
 
 function initJapanMap() {
@@ -886,16 +1037,7 @@ function initJapanMap() {
     el.classList.toggle('lmap--editorial', b.dataset.ms === 'map');
     document.querySelectorAll('.map-switch button').forEach(x => x.classList.toggle('on', x === b));
   });
-  // Clean pin-only interactive Japan route atlas (no straight lines across land)
-  jpMarkers = STOPS.map((s, i) => {
-    const m = L.marker(s.coords, {
-      icon: L.divIcon({ className: '', html: `<div class="pin ${i === 0 ? 'on' : ''}">${s.n}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] })
-    }).addTo(jpMap);
-    m.on('click', () => selectStop(i, true));
-    return m;
-  });
-  jpMap.fitBounds(L.latLngBounds(STOPS.map(s => s.coords)), { paddingTopLeft: [45, 45], paddingBottomRight: [120, 45], maxZoom: 7 });
-  selectStop(0, false);
+  rebuildMapMarkers();
 }
 
 function populateStopSelects() {
@@ -946,23 +1088,165 @@ function renderAll() {
   document.getElementById('disc-title').innerHTML = u('discTitle');
   document.getElementById('prep-title').innerHTML = u('prepTitle');
 
-  // Stop rail & stop cards
+  // Stop rail, total nights tracker, presets & draggable location cards
+  const sched = computeSchedule();
+  const totalNights = sched.reduce((acc, x) => acc + x.n, 0);
+  const nb = document.getElementById('nights-badge');
+  nb.textContent = `${totalNights} / ${TOTAL_TRIP_NIGHTS} ${u('nightsWord')}`;
+  nb.classList.toggle('warn', totalNights !== TOTAL_TRIP_NIGHTS);
+
+  document.getElementById('new-stop-name').placeholder = LANG === 'it' ? 'Es. Hakone, Naoshima, Okinawa...' : 'e.g. Hakone, Naoshima, Okinawa...';
+  document.getElementById('new-stop-summary').placeholder = LANG === 'it' ? 'Es. Onsen, isole d’arte, mare o templi...' : 'e.g. Onsen, art island, beaches or temples...';
+
+  document.getElementById('preset-row').innerHTML = JAPAN_PRESETS.map(p => `
+    <button type="button" class="preset-chip" data-preset="${p.id}">+ ${esc(p.name)} (${p.nightsCount}n)</button>`).join('');
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.onclick = async () => {
+      const p = JAPAN_PRESETS.find(x => x.id === btn.dataset.preset);
+      if (!p) return;
+      STOPS.push({
+        id: p.id + '_' + Math.random().toString(36).slice(2, 5),
+        nightsCount: p.nightsCount,
+        coords: p.coords,
+        name: { it: p.name, en: p.name },
+        summary: p.summary,
+        tags: p.tags || []
+      });
+      activeStop = STOPS.length - 1;
+      document.getElementById('add-stop-drawer').hidden = true;
+      await persistStops();
+    };
+  });
+
   document.getElementById('stop-rail').innerHTML = STOPS.map((s, i) => `
-    <button type="button" class="stop-chip ${i === activeStop ? 'on' : ''}" data-st="${i}">${s.n} · ${esc(t(s.name))}</button>`).join('');
+    <button type="button" class="stop-chip ${i === activeStop ? 'on' : ''}" data-st="${i}">${sched[i].num} · ${esc(t(s.name))}</button>`).join('');
   document.querySelectorAll('#stop-rail .stop-chip').forEach(b => b.onclick = () => selectStop(Number(b.dataset.st), true));
   selectStop(activeStop, false);
 
-  document.getElementById('legs-grid').innerHTML = STOPS.map((s, i) => `
-    <article class="leg-card">
+  document.getElementById('legs-grid').innerHTML = STOPS.map((s, i) => {
+    const sc = sched[i];
+    const isEditing = editingStopId === s.id;
+    return `
+    <article class="leg-card ${i === activeStop ? 'is-active' : ''}" draggable="${isEditing ? 'false' : 'true'}" data-idx="${i}">
       <div class="leg-card__top">
-        <span class="leg-card__num">${s.n}</span>
-        <span class="leg-card__nights">${t(s.nights)}</span>
+        <span class="leg-card__handle"><span class="drag-dots" aria-hidden="true">⋮⋮</span> ${sc.num}</span>
+        <div class="leg-card__ctrls">
+          <button type="button" class="ic-btn" data-mv-l="${i}" ${i === 0 ? 'disabled' : ''} title="Move earlier">←</button>
+          <button type="button" class="ic-btn" data-mv-r="${i}" ${i === STOPS.length - 1 ? 'disabled' : ''} title="Move later">→</button>
+          <button type="button" class="ic-btn" data-ed-stop="${esc(s.id)}" title="${u('editLbl')}">✎</button>
+          ${STOPS.length > 1 ? `<button type="button" class="ic-btn ic-btn--del" data-rm-stop="${i}" title="${u('deleteLbl')}">✕</button>` : ''}
+        </div>
       </div>
-      <h3>${t(s.name)}</h3>
-      <div class="leg-card__climate">${t(s.climate)}</div>
-      <p>${t(s.summary)}</p>
-      <div class="leg-tags">${s.tags.map(tg => `<span>${esc(tg)}</span>`).join('')}</div>
-    </article>`).join('');
+      ${isEditing ? `
+        <form class="leg-edit-form" data-save-stop="${i}">
+          <input type="text" name="name" value="${esc(t(s.name))}" required maxlength="70">
+          <textarea name="summary" maxlength="320">${esc(t(s.summary))}</textarea>
+          <div class="leg-edit-actions">
+            <button type="button" class="btn-reset" data-cancel-ed="1">${u('cancelLbl')}</button>
+            <button type="submit" class="btn-add-stop">${u('saveLbl')}</button>
+          </div>
+        </form>
+      ` : `
+        <h3 data-focus-stop="${i}">${esc(t(s.name))}</h3>
+        <div class="leg-card__dates">
+          <span>${esc(sc.range)}</span>
+          <span class="nights-stepper">
+            <button type="button" data-dn="${i}" aria-label="Fewer nights">−</button>
+            <b>${sc.n} ${sc.n === 1 ? u('nightWord') : u('nightsWord')}</b>
+            <button type="button" data-un="${i}" aria-label="More nights">+</button>
+          </span>
+        </div>
+        <p>${esc(t(s.summary))}</p>
+        ${(s.tags && s.tags.length) ? `<div class="leg-tags">${s.tags.map(tg => `<span>${esc(tg)}</span>`).join('')}</div>` : ''}
+      `}
+    </article>`;
+  }).join('');
+
+  // Wire drag-and-drop & card buttons
+  document.querySelectorAll('#legs-grid .leg-card').forEach(card => {
+    const idx = Number(card.dataset.idx);
+    card.addEventListener('dragstart', e => {
+      dragFromIdx = idx;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(idx));
+    });
+    card.addEventListener('dragend', () => {
+      card.classList.remove('dragging');
+      document.querySelectorAll('#legs-grid .leg-card').forEach(x => x.classList.remove('drop-target'));
+      dragFromIdx = null;
+    });
+    card.addEventListener('dragover', e => {
+      if (dragFromIdx === null || dragFromIdx === idx) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      card.classList.add('drop-target');
+    });
+    card.addEventListener('dragleave', () => card.classList.remove('drop-target'));
+    card.addEventListener('drop', async e => {
+      e.preventDefault();
+      card.classList.remove('drop-target');
+      if (dragFromIdx === null || dragFromIdx === idx) return;
+      const [moved] = STOPS.splice(dragFromIdx, 1);
+      STOPS.splice(idx, 0, moved);
+      activeStop = idx;
+      dragFromIdx = null;
+      await persistStops();
+    });
+  });
+
+  document.querySelectorAll('[data-focus-stop]').forEach(el => el.onclick = () => selectStop(Number(el.dataset.focusStop), true));
+  document.querySelectorAll('[data-mv-l]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.mvL);
+    if (i <= 0) return;
+    [STOPS[i - 1], STOPS[i]] = [STOPS[i], STOPS[i - 1]];
+    activeStop = i - 1;
+    await persistStops();
+  });
+  document.querySelectorAll('[data-mv-r]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.mvR);
+    if (i >= STOPS.length - 1) return;
+    [STOPS[i], STOPS[i + 1]] = [STOPS[i + 1], STOPS[i]];
+    activeStop = i + 1;
+    await persistStops();
+  });
+  document.querySelectorAll('[data-dn]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.dn);
+    STOPS[i].nightsCount = Math.max(1, (Number(STOPS[i].nightsCount) || 1) - 1);
+    await persistStops();
+  });
+  document.querySelectorAll('[data-un]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.un);
+    STOPS[i].nightsCount = Math.min(20, (Number(STOPS[i].nightsCount) || 1) + 1);
+    await persistStops();
+  });
+  document.querySelectorAll('[data-rm-stop]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.rmStop);
+    if (STOPS.length <= 1) return;
+    STOPS.splice(i, 1);
+    activeStop = Math.min(activeStop, STOPS.length - 1);
+    await persistStops();
+  });
+  document.querySelectorAll('[data-ed-stop]').forEach(b => b.onclick = () => {
+    editingStopId = editingStopId === b.dataset.edStop ? null : b.dataset.edStop;
+    renderAll();
+  });
+  document.querySelectorAll('[data-cancel-ed]').forEach(b => b.onclick = () => {
+    editingStopId = null;
+    renderAll();
+  });
+  document.querySelectorAll('[data-save-stop]').forEach(form => {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const i = Number(form.dataset.saveStop);
+      const nm = form.querySelector('[name="name"]').value.trim();
+      const sm = form.querySelector('[name="summary"]').value.trim();
+      if (nm) STOPS[i].name = { it: nm, en: nm };
+      STOPS[i].summary = { it: sm, en: sm };
+      editingStopId = null;
+      await persistStops();
+    });
+  });
 
   // Open Japan Decisions (Polls)
   const votes = state?.votes || [];
@@ -1186,6 +1470,66 @@ document.getElementById('profile-select').addEventListener('change', e => {
   renderAll();
 });
 
+document.getElementById('toggle-add-stop').addEventListener('click', () => {
+  const dr = document.getElementById('add-stop-drawer');
+  dr.hidden = !dr.hidden;
+  if (!dr.hidden) document.getElementById('new-stop-name').focus();
+});
+
+document.getElementById('close-add-stop').addEventListener('click', () => {
+  document.getElementById('add-stop-drawer').hidden = true;
+});
+
+document.getElementById('reset-stops-btn').addEventListener('click', async () => {
+  STOPS = JSON.parse(JSON.stringify(DEFAULT_STOPS));
+  activeStop = 0;
+  editingStopId = null;
+  await persistStops();
+});
+
+document.getElementById('add-stop-drawer').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('new-stop-name').value.trim();
+  const nightsCount = Math.max(1, Number(document.getElementById('new-stop-nights').value) || 2);
+  const summary = document.getElementById('new-stop-summary').value.trim();
+  if (!name) return;
+
+  const stEl = document.getElementById('geo-status');
+  const btn = document.getElementById('submit-new-stop');
+  stEl.hidden = false;
+  stEl.textContent = u('searchingLoc');
+  btn.disabled = true;
+
+  // Match preset first, else geocode cleanly in Japan via Nominatim
+  let coords = [35.68, 139.76];
+  const preset = JAPAN_PRESETS.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (preset) {
+    coords = preset.coords;
+  } else {
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(name + ', Japan')}`);
+      const arr = await r.json();
+      if (arr && arr[0]) coords = [parseFloat(arr[0].lat), parseFloat(arr[0].lon)];
+    } catch {}
+  }
+
+  STOPS.push({
+    id: 'stop_' + Math.random().toString(36).slice(2, 8),
+    nightsCount,
+    coords,
+    name: { it: name, en: name },
+    summary: { it: summary || 'Nuova tappa aggiunta al percorso.', en: summary || 'Custom stop added to the route.' },
+    tags: [name]
+  });
+  activeStop = STOPS.length - 1;
+  btn.disabled = false;
+  stEl.hidden = true;
+  e.target.reset();
+  document.getElementById('new-stop-nights').value = '2';
+  document.getElementById('add-stop-drawer').hidden = true;
+  await persistStops();
+});
+
 (async function boot() {
   window.SalberApp.mountInviteModal();
   const [sess, pState] = await Promise.all([
@@ -1194,6 +1538,9 @@ document.getElementById('profile-select').addEventListener('change', e => {
   ]);
   session = sess;
   state = pState;
+  if (Array.isArray(pState.stops) && pState.stops.length) {
+    STOPS = pState.stops;
+  }
   refreshUserChrome();
 
   if (!sess.live) {
