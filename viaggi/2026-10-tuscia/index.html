@@ -145,11 +145,13 @@ svg.map{width:100%; height:auto; display:block}
 .leaflet-tooltip.plabel{font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,.92); border:0; box-shadow:0 1px 3px rgba(0,0,0,.2); color:#182019}
 footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--muted); font-size:15px; display:grid; gap:8px}
 /* language switch (IT / EN) */
-.lang{position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
+.lang{position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
 .lang button{all:unset; cursor:pointer; padding:6px 11px; border-radius:999px; font:500 12.5px/1 var(--mono,"DM Mono",monospace); letter-spacing:.08em; color:#F4EFE4; opacity:.7; display:flex; gap:6px; align-items:center}
 .lang button[aria-pressed="true"]{background:rgba(244,239,228,.95); color:#182019; opacity:1}
 .lang button:focus-visible{outline:2px solid #E0A43C; outline-offset:2px}
 .lang .fl{font-size:15px; line-height:1}
+/* long trip names (e.g. "Ibiza e Formentera") get a smaller title so they fit on phones */
+.hero h1.long{font-size:clamp(50px,12vw,190px)}
 </style>
 </head>
 <body>
@@ -235,7 +237,7 @@ function renderTexts(){
   document.title=t(CFG.pagetitle);
   $("heroimg").alt=t(CFG.heroalt);
   $("heroeye").textContent=u("trips")+" · "+t(CFG.dates)+" · "+t(CFG.region);
-  $("herotitle").textContent=t(CFG.title);$("herosub").textContent=t(CFG.sub);
+  $("herotitle").textContent=t(CFG.title);$("herotitle").classList.toggle("long",Math.max(...t(CFG.title).split(" ").map(w=>w.length))>8||t(CFG.title).length>14);$("herosub").textContent=t(CFG.sub);
   $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
   document.querySelectorAll("[data-ta]").forEach(e=>{const [a,k]=e.dataset.ta.split(":");e.setAttribute(a,u(k));});
@@ -333,7 +335,7 @@ document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",
   mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
   const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
   const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
-  fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
+  if(TRIP.routing!==false)fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
     .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));kmVal=Math.round(j.routes[0].distance/1000);const k=$("km");if(k)k.textContent=kmVal;}}).catch(()=>{});
   const tip=p=>'<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px" alt="">'+(cap(p)?'<div style="max-width:140px;white-space:normal;margin-top:4px"></div>':'');
   const pm=[],sm=[];

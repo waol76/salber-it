@@ -9,7 +9,9 @@ La cartella dell'album deve contenere:
     foto/         <id>.webp (1800 px) e <id>-t.webp (720 px), senza EXIF
 
 Ogni testo puo' essere una stringa (solo italiano) oppure {"it": ..., "en": ...}:
-la pagina ha il selettore IT / EN e mostra la lingua scelta (default: italiano,
+Per i viaggi in barca, "routing": false in trip lascia il percorso come linea
+tra i punti di "route" invece di seguire le strade.
+La pagina ha il selettore IT / EN e mostra la lingua scelta (default: italiano,
 inglese se il browser e' in inglese; ?lang=en forza la lingua).
 Lo stile e' in _tools/album_style.css, uguale per tutti gli album.
 """

@@ -20,6 +20,7 @@ viaggi/                    album dei viaggi passati
   index.html               elenco degli album (card)
   2026-10-tuscia/          index.html, config.json, photos.json, foto/
   2026-07-provenza/        index.html, config.json, photos.json, foto/
+  2026-08-ibiza-formentera/ index.html, config.json, photos.json, foto/
   2026-09-ronda/           index.html, config.json, photos.json, foto/
 _tools/                    modello e script per costruire gli album
 robots.txt                 Disallow: /viaggi/
@@ -35,6 +36,8 @@ Gli album sono pubblici ma nascosti: `noindex, nofollow` in ogni pagina e `robot
    - per ogni giorno, la casella "Seleziona tutte le foto del giorno"; togliere i video;
    - Maiusc+D per scaricare, e restare sulla pagina finché sparisce "Preparing to download", altrimenti il download si annulla;
    - gli zip arrivano in `~/Downloads` del Mac di Salvo come `Photos-1-001 (N).zip`; si leggono con gli strumenti del computer collegato.
+   - **Alternativa più rapida (usata per Ibiza):** Salvo mette le foto della macchina fotografica in cartelle in `~/Downloads` e le collega alla chat; le foto del telefono si trovano nella libreria Foto del Mac (`~/Pictures/Photos Library.photoslibrary`, da collegare come cartella). Dal database `database/Photos.sqlite` (tabella `ZASSET`, data = `ZDATECREATED` + 978307200, `ZLATITUDE`/`ZLONGITUDE`) si leggono data e GPS anche se gli originali sono solo su iCloud; le anteprime a 1024 px sono in `resources/derivatives/<ZDIRECTORY>/<uuid>_1_*.jpeg`. Mai scrivere dentro la libreria Foto.
+   - Le foto della macchina fotografica e del drone non hanno GPS: le posizioni si ricavano dalle foto del telefono vicine nel tempo. Nel viaggio di Ibiza l'orologio della macchina e del drone era indietro di un'ora.
 3. **Leggere data e GPS** da ogni foto (pillow-heif, EXIF 36867 e GPS) e fare un foglio di anteprime per scegliere.
 4. **Scegliere le foto.** Regole di Salvo:
    - niente foto di gruppo con troppe persone a occhi chiusi;
@@ -43,8 +46,9 @@ Gli album sono pubblici ma nascosti: `noindex, nofollow` in ogni pagina e `robot
    - le posizioni esatte sulla mappa vanno bene.
 5. **Convertire** in WebP senza EXIF: `<id>.webp` a 1800 px (qualità 74) e `<id>-t.webp` a 720 px (qualità 70), in `foto/`.
 6. **Scrivere** `photos.json` (id, giorno, didascalia, ora, larghezza, altezza, lat, lon) e `config.json` (titoli, fatti, tappe con coordinate, giorni con testo). Usare come esempio `viaggi/2026-09-ronda/config.json`. Ogni testo (titoli, fatti, tappe, giorni, didascalie) si scrive in due lingue: `{"it": "...", "en": "..."}`; i nomi di luogo uguali nelle due lingue restano stringhe semplici.
-7. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
-8. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
+7. Per i viaggi in barca mettere `"routing": false` in `trip`, così il percorso resta una linea in mare invece di seguire le strade.
+8. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
+9. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
 
 La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite Esri, percorso, punto per ogni foto, tappe numerate), capitoli per giorno, griglia di foto e visualizzatore a schermo intero. Stile: font Bricolage Grotesque, Newsreader e DM Mono, tema chiaro e scuro.
 
@@ -53,6 +57,8 @@ La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite E
 Gli album sono in italiano e in inglese, con il selettore IT / EN in alto a destra (anche nell'elenco dei viaggi). Lingua iniziale: quella scelta l'ultima volta; altrimenti inglese se il browser è in inglese, italiano negli altri casi; `?lang=en` nel link la forza. Lo stile comune degli album è in `_tools/album_style.css`. Didascalie brevi e concrete. In famiglia non si parla di soldi: nelle pagine che leggono i ragazzi niente cifre.
 
 ## In sospeso
+
+- Ibiza e Formentera: "Er Bucia" è un nome provvisorio della barca, Salvo darà quello vero. Video dell'Insta360 da aggiungere più avanti. Le foto del telefono sono anteprime a 1024 px: se servono più grandi, scaricare gli originali da iCloud. Da confermare se il 14 si è tornati in barca a Dénia e poi in auto ad Altea.
 
 - Nomi della sorella e del cognato di Salvo per le didascalie della Provenza.
 - Di chi era il cinquantesimo compleanno nella Tuscia, e il nome della festa di San Martino.

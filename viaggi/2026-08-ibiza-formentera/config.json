@@ -1,0 +1,642 @@
+{
+ "pagetitle": {
+  "it": "Ibiza e Formentera, agosto 2026",
+  "en": "Ibiza & Formentera, August 2026"
+ },
+ "title": {
+  "it": "Ibiza e Formentera",
+  "en": "Ibiza & Formentera"
+ },
+ "dates": {
+  "it": "8 – 15 agosto 2026",
+  "en": "8 – 15 August 2026"
+ },
+ "region": {
+  "it": "Isole Baleari",
+  "en": "Balearic Islands"
+ },
+ "hero": "c5902",
+ "heroalt": {
+  "it": "Il sole eclissato, a falce, sopra il mare al tramonto, con uno yacht che passa",
+  "en": "The eclipsed sun, a crescent over the sea at sunset, with a yacht passing"
+ },
+ "sub": {
+  "it": "Una settimana in barca a vela da Dénia: le cale di Formentera, Es Vedrà, l'eclissi di sole al tramonto, gli archi di roccia della costa nord di Ibiza, e l'ultima sera ad Altea.",
+  "en": "A week under sail from Dénia: the coves of Formentera, Es Vedrà, the solar eclipse at sunset, the rock arches of Ibiza's north coast, and a last evening in Altea."
+ },
+ "maptitle": {
+  "it": "Da Dénia alle Pitiuse e ritorno",
+  "en": "From Dénia to the Pityuses and back"
+ },
+ "footer": {
+  "it": "Foto di famiglia, 8–15 agosto 2026. Percorso ricostruito dalle posizioni delle foto del telefono; i tratti in mare sono indicativi.",
+  "en": "Family photos, 8–15 August 2026. Route rebuilt from the phone photos' locations; the sea legs are approximate."
+ },
+ "trip": {
+  "facts": [
+   [
+    {
+     "it": "Giorni",
+     "en": "Days"
+    },
+    "8"
+   ],
+   [
+    {
+     "it": "Barca",
+     "en": "Boat"
+    },
+    "Er Bucia"
+   ],
+   [
+    {
+     "it": "Isole",
+     "en": "Islands"
+    },
+    "2"
+   ],
+   [
+    {
+     "it": "Foto scattate",
+     "en": "Photos taken"
+    },
+    "473"
+   ]
+  ],
+  "stats": [
+   [
+    "≈ 190",
+    {
+     "it": "miglia nautiche",
+     "en": "nautical miles"
+    }
+   ],
+   [
+    "12/8",
+    {
+     "it": "l'eclissi al tramonto",
+     "en": "the eclipse at sunset"
+    }
+   ],
+   [
+    "51",
+    {
+     "it": "foto scelte",
+     "en": "photos picked"
+    }
+   ],
+   [
+    "5",
+    {
+     "it": "ancoraggi",
+     "en": "anchorages"
+    }
+   ]
+  ],
+  "routing": false,
+  "frame": [
+   -0.3,
+   39.35,
+   1.75,
+   38.45
+  ],
+  "route": [
+   [
+    0.113,
+    38.843
+   ],
+   [
+    0.35,
+    38.82
+   ],
+   [
+    0.9,
+    38.75
+   ],
+   [
+    1.36,
+    38.7
+   ],
+   [
+    1.3846,
+    38.6956
+   ],
+   [
+    1.37,
+    38.72
+   ],
+   [
+    1.45,
+    38.735
+   ],
+   [
+    1.5,
+    38.71
+   ],
+   [
+    1.53,
+    38.69
+   ],
+   [
+    1.565,
+    38.692
+   ],
+   [
+    1.5,
+    38.72
+   ],
+   [
+    1.46,
+    38.76
+   ],
+   [
+    1.455,
+    38.8
+   ],
+   [
+    1.42,
+    38.79
+   ],
+   [
+    1.429,
+    38.7507
+   ],
+   [
+    1.4195,
+    38.7337
+   ],
+   [
+    1.4,
+    38.76
+   ],
+   [
+    1.3,
+    38.83
+   ],
+   [
+    1.22,
+    38.86
+   ],
+   [
+    1.212,
+    38.873
+   ],
+   [
+    1.2,
+    38.89
+   ],
+   [
+    1.215,
+    38.905
+   ],
+   [
+    1.2302,
+    38.9375
+   ],
+   [
+    1.21,
+    38.96
+   ],
+   [
+    1.18,
+    38.99
+   ],
+   [
+    1.22,
+    39.03
+   ],
+   [
+    1.29,
+    39.04
+   ],
+   [
+    1.3165,
+    39.05
+   ],
+   [
+    1.345,
+    39.06
+   ],
+   [
+    1.372,
+    39.064
+   ],
+   [
+    1.3,
+    39.05
+   ],
+   [
+    1.2,
+    39.02
+   ],
+   [
+    1.18,
+    38.99
+   ],
+   [
+    1.2396,
+    38.967
+   ],
+   [
+    1.2,
+    38.99
+   ],
+   [
+    0.8,
+    38.9
+   ],
+   [
+    0.25,
+    38.87
+   ],
+   [
+    0.113,
+    38.843
+   ]
+  ],
+  "startStop": "tarida",
+  "stops": [
+   {
+    "id": "denia",
+    "n": 1,
+    "name": "Dénia",
+    "lat": 38.843,
+    "lon": 0.113,
+    "lx": -60,
+    "ly": 5,
+    "when": {
+     "it": "Sab 8",
+     "en": "Sat 8"
+    },
+    "photo": "p5728",
+    "go": "g1",
+    "text": {
+     "it": "L'imbarco su Er Bucia e la traversata verso le isole, con il mare aperto davanti e i ragazzi al timone.",
+     "en": "Boarding Er Bucia and the crossing to the islands, open sea ahead and the boys at the helm."
+    }
+   },
+   {
+    "id": "saona",
+    "n": 2,
+    "name": "Cala Saona",
+    "lat": 38.6956,
+    "lon": 1.3846,
+    "lx": -110,
+    "ly": 18,
+    "when": {
+     "it": "Dom 9 – Lun 10",
+     "en": "Sun 9 – Mon 10"
+    },
+    "photo": "c5698",
+    "go": "g2",
+    "text": {
+     "it": "Il primo ancoraggio, sulla costa ovest di Formentera: arrivo di notte, risveglio con l'acqua ferma e le falesie rosse.",
+     "en": "The first anchorage, on Formentera's west coast: arriving at night, waking to still water and red cliffs."
+    }
+   },
+   {
+    "id": "mola",
+    "n": 3,
+    "name": {
+     "it": "Verso La Mola",
+     "en": "Towards La Mola"
+    },
+    "lat": 38.692,
+    "lon": 1.565,
+    "lx": 14,
+    "ly": 5,
+    "when": {
+     "it": "Lun 10 · tramonto",
+     "en": "Mon 10 · sunset"
+    },
+    "photo": "p5768",
+    "go": "g2",
+    "text": {
+     "it": "Il tramonto in navigazione lungo Formentera, tutto l'equipaggio in pozzetto e il tender a rimorchio.",
+     "en": "Sunset under way along Formentera, the whole crew in the cockpit and the tender in tow."
+    }
+   },
+   {
+    "id": "illetes",
+    "n": 4,
+    "name": "Ses Illetes",
+    "lat": 38.7507,
+    "lon": 1.429,
+    "lx": 14,
+    "ly": -8,
+    "when": {
+     "it": "Mar 11",
+     "en": "Tue 11"
+    },
+    "photo": "p5785",
+    "go": "g3",
+    "text": {
+     "it": "All'ancora davanti alla lingua di sabbia più famosa di Formentera, con l'acqua bassa e trasparente.",
+     "en": "At anchor off Formentera's most famous sandbar, the water shallow and clear."
+    }
+   },
+   {
+    "id": "vedra",
+    "n": 5,
+    "name": "Es Vedrà",
+    "lat": 38.873,
+    "lon": 1.212,
+    "lx": -90,
+    "ly": 5,
+    "when": {
+     "it": "Mer 12 · mezzogiorno",
+     "en": "Wed 12 · midday"
+    },
+    "photo": "c5783",
+    "go": "g4",
+    "text": {
+     "it": "Lo scoglio più famoso di Ibiza, quasi quattrocento metri di roccia a picco sul mare, visto da prua e dal drone.",
+     "en": "Ibiza's most famous rock, almost four hundred metres of cliff straight out of the sea, seen from the bow and from the drone."
+    }
+   },
+   {
+    "id": "tarida",
+    "n": 6,
+    "name": "Cala Tarida",
+    "lat": 38.9375,
+    "lon": 1.2302,
+    "lx": 14,
+    "ly": 5,
+    "when": {
+     "it": "Mer 12 · 20:50",
+     "en": "Wed 12 · 20:50"
+    },
+    "photo": "c5902",
+    "go": "g4",
+    "text": {
+     "it": "L'eclissi di sole al tramonto: il sole è sceso in mare a falce, mangiato dalla luna, mentre gli yacht passavano davanti.",
+     "en": "The solar eclipse at sunset: the sun went down into the sea as a crescent, bitten by the moon, while the yachts passed in front."
+    }
+   },
+   {
+    "id": "margalides",
+    "n": 7,
+    "name": "Ses Margalides",
+    "lat": 39.05,
+    "lon": 1.3165,
+    "lx": -130,
+    "ly": -10,
+    "when": {
+     "it": "Gio 13 · mattina",
+     "en": "Thu 13 · morning"
+    },
+    "photo": "c5943",
+    "go": "g5",
+    "text": {
+     "it": "Gli isolotti con l'arco di roccia sulla costa nord-ovest: ci si passa accanto quasi a toccarli.",
+     "en": "The islets with the rock arch on the north-west coast: you sail by close enough to touch."
+    }
+   },
+   {
+    "id": "albarca",
+    "n": 8,
+    "name": "Cala d'Albarca",
+    "lat": 39.064,
+    "lon": 1.372,
+    "lx": 14,
+    "ly": -8,
+    "when": {
+     "it": "Gio 13 · pranzo",
+     "en": "Thu 13 · lunch"
+    },
+    "photo": "c6041",
+    "go": "g5",
+    "text": {
+     "it": "Una cala sotto le scogliere più alte di Ibiza. Pranzo all'ancora, e la costa dipinta ad acquerello in pozzetto.",
+     "en": "A cove under Ibiza's highest cliffs. Lunch at anchor, and the coast painted in watercolour in the cockpit."
+    }
+   },
+   {
+    "id": "bassa",
+    "n": 9,
+    "name": "Cala Bassa",
+    "lat": 38.967,
+    "lon": 1.2396,
+    "lx": 14,
+    "ly": 14,
+    "when": {
+     "it": "Gio 13 – Ven 14",
+     "en": "Thu 13 – Fri 14"
+    },
+    "photo": "p5905",
+    "go": "g6",
+    "text": {
+     "it": "L'ultima notte alle isole: la sera in spiaggia tra i pini, l'alba sulla baia di Sant Antoni con le mongolfiere.",
+     "en": "The last night in the islands: an evening on the beach among the pines, sunrise over the bay of Sant Antoni with hot-air balloons."
+    }
+   },
+   {
+    "id": "altea",
+    "n": 10,
+    "name": "Altea",
+    "lat": 38.5985,
+    "lon": -0.0505,
+    "lx": -56,
+    "ly": 5,
+    "when": {
+     "it": "Ven 14 · sera",
+     "en": "Fri 14 · evening"
+    },
+    "photo": "c6102",
+    "go": "g6",
+    "text": {
+     "it": "Di nuovo sulla costa: il paese bianco sulla collina, la baia vista dal belvedere e l'ultima foto di gruppo.",
+     "en": "Back on the coast: the white town on the hill, the bay from the viewpoint and the last group photo."
+    }
+   }
+  ],
+  "days": [
+   {
+    "id": "g1",
+    "nav": {
+     "it": "Sab 8 · Traversata",
+     "en": "Sat 8 · Crossing"
+    },
+    "date": {
+     "it": "Sabato 8 – domenica 9 agosto",
+     "en": "Saturday 8 – Sunday 9 August"
+    },
+    "title": {
+     "it": "Da Dénia, verso sud-est",
+     "en": "From Dénia, heading south-east"
+    },
+    "where": [
+     "Dénia",
+     {
+      "it": "Mare aperto",
+      "en": "Open sea"
+     },
+     "Cala Saona"
+    ],
+    "text": [
+     {
+      "it": "Si sale a bordo di Er Bucia a Dénia e si molla l'ormeggio. Dopo il Cabo de San Antonio la costa resta alle spalle e davanti c'è solo mare.",
+      "en": "We board Er Bucia in Dénia and cast off. Past Cabo de San Antonio the coast falls behind and there is only sea ahead."
+     },
+     {
+      "it": "Il timone passa di mano in mano. L'arrivo a Formentera è di notte, in Cala Saona.",
+      "en": "The helm passes from hand to hand. We reach Formentera at night, in Cala Saona."
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "nav": {
+     "it": "Lun 10 · Formentera",
+     "en": "Mon 10 · Formentera"
+    },
+    "date": {
+     "it": "Lunedì 10 agosto",
+     "en": "Monday 10 August"
+    },
+    "title": {
+     "it": "Il primo giorno alle isole",
+     "en": "First day in the islands"
+    },
+    "where": [
+     "Cala Saona",
+     "La Mola"
+    ],
+    "text": [
+     {
+      "it": "Risveglio in Cala Saona con l'acqua immobile, qualche barca intorno e un superyacht che si specchia nel mare.",
+      "en": "Waking in Cala Saona to still water, a few boats around and a superyacht mirrored in the sea."
+     },
+     {
+      "it": "La sera si naviga lungo l'isola verso La Mola. Il sole scende dietro la scogliera, e c'è tempo per la foto di tutto l'equipaggio in pozzetto.",
+      "en": "In the evening we sail along the island towards La Mola. The sun drops behind the cliff, and there's time for a photo of the whole crew in the cockpit."
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "nav": {
+     "it": "Mar 11 · Ses Illetes",
+     "en": "Tue 11 · Ses Illetes"
+    },
+    "date": {
+     "it": "Martedì 11 agosto",
+     "en": "Tuesday 11 August"
+    },
+    "title": "Ses Illetes",
+    "where": [
+     "Ses Illetes",
+     "Espalmador"
+    ],
+    "text": [
+     {
+      "it": "Giornata all'ancora davanti a Ses Illetes, la lingua di sabbia bianca nel nord di Formentera.",
+      "en": "A day at anchor off Ses Illetes, the white sandbar at the north of Formentera."
+     },
+     {
+      "it": "La sera un aperitivo in pozzetto e il sole che scende rosso, quasi piatto, nella foschia.",
+      "en": "In the evening, drinks in the cockpit and the sun going down red, almost flat, into the haze."
+     }
+    ]
+   },
+   {
+    "id": "g4",
+    "nav": {
+     "it": "Mer 12 · L'eclissi",
+     "en": "Wed 12 · The eclipse"
+    },
+    "date": {
+     "it": "Mercoledì 12 agosto",
+     "en": "Wednesday 12 August"
+    },
+    "title": {
+     "it": "Es Vedrà e l'eclissi",
+     "en": "Es Vedrà and the eclipse"
+    },
+    "where": [
+     "La Savina",
+     "Es Vedrà",
+     "Cala Tarida"
+    ],
+    "text": [
+     {
+      "it": "Mattina a La Savina, poi la traversata verso Ibiza. A mezzogiorno Es Vedrà: si gira intorno allo scoglio, il drone si alza in volo.",
+      "en": "Morning in La Savina, then across to Ibiza. At midday, Es Vedrà: we circle the rock and the drone goes up."
+     },
+     {
+      "it": "Si risale la costa ovest fino a Cala Tarida, in tempo per la sera più attesa: l'eclissi di sole proprio all'ora del tramonto.",
+      "en": "Up the west coast to Cala Tarida, in time for the evening we were waiting for: a solar eclipse right at sunset."
+     },
+     {
+      "it": "Prima col filtro, poi a occhio nudo quando il sole si abbassa: una falce arancione che scende in mare, con gli yacht che le passano davanti. L'ultimo pezzo di sole sparisce alle 20:53.",
+      "en": "First through a filter, then with the naked eye as the sun gets low: an orange crescent sinking into the sea, with yachts passing in front. The last piece of sun disappears at 20:53."
+     }
+    ]
+   },
+   {
+    "id": "g5",
+    "nav": {
+     "it": "Gio 13 · Costa nord",
+     "en": "Thu 13 · North coast"
+    },
+    "date": {
+     "it": "Giovedì 13 agosto",
+     "en": "Thursday 13 August"
+    },
+    "title": {
+     "it": "Gli archi della costa nord",
+     "en": "The arches of the north coast"
+    },
+    "where": [
+     "Ses Margalides",
+     "Cala d'Albarca",
+     "Cala Bassa"
+    ],
+    "text": [
+     {
+      "it": "Al mattino un brigantino all'ancora, poi su verso nord. A Ses Margalides la barca passa sotto gli scogli con l'arco, ed è il momento della foto di gruppo a prua.",
+      "en": "In the morning, a brigantine at anchor, then north. At Ses Margalides the boat passes right under the arched rocks: time for the group photo on the bow."
+     },
+     {
+      "it": "Lungo la costa, grotte e scogliere a strati fino a Cala d'Albarca. Pranzo all'ancora, la costa dipinta ad acquerello e una piccola medusa viola vista da vicino.",
+      "en": "Along the coast, caves and layered cliffs as far as Cala d'Albarca. Lunch at anchor, the coast painted in watercolour and a small purple jellyfish up close."
+     },
+     {
+      "it": "La sera si torna a sud, a Cala Bassa: spiaggia, pini, paddle nell'acqua bassa.",
+      "en": "In the evening, back south to Cala Bassa: beach, pines, paddleboarding in the shallows."
+     }
+    ]
+   },
+   {
+    "id": "g6",
+    "nav": {
+     "it": "Ven 14 · Altea",
+     "en": "Fri 14 · Altea"
+    },
+    "date": {
+     "it": "Venerdì 14 agosto",
+     "en": "Friday 14 August"
+    },
+    "title": {
+     "it": "L'alba e il ritorno",
+     "en": "Sunrise and the way back"
+    },
+    "where": [
+     "Cala Bassa",
+     "Sant Antoni",
+     "Altea"
+    ],
+    "text": [
+     {
+      "it": "Sveglia alle sette per l'alba sulla baia di Sant Antoni, con le mongolfiere sopra le colline. Poi gli isolotti davanti al porto e Es Vedrà, piccolo, all'orizzonte.",
+      "en": "Up at seven for sunrise over the bay of Sant Antoni, hot-air balloons above the hills. Then the islets off the harbour and Es Vedrà, small on the horizon."
+     },
+     {
+      "it": "Di nuovo sulla costa, la sera ad Altea: i vicoli bianchi del centro storico, la baia dal belvedere e l'ultima foto tutti insieme.",
+      "en": "Back on the coast, the evening in Altea: the white lanes of the old town, the bay from the viewpoint and one last photo all together."
+     }
+    ]
+   }
+  ]
+ }
+}

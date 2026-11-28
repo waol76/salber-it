@@ -131,8 +131,10 @@ svg.map{width:100%; height:auto; display:block}
 .leaflet-tooltip.plabel{font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,.92); border:0; box-shadow:0 1px 3px rgba(0,0,0,.2); color:#182019}
 footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--muted); font-size:15px; display:grid; gap:8px}
 /* language switch (IT / EN) */
-.lang{position:fixed; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
+.lang{position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
 .lang button{all:unset; cursor:pointer; padding:6px 11px; border-radius:999px; font:500 12.5px/1 var(--mono,"DM Mono",monospace); letter-spacing:.08em; color:#F4EFE4; opacity:.7; display:flex; gap:6px; align-items:center}
 .lang button[aria-pressed="true"]{background:rgba(244,239,228,.95); color:#182019; opacity:1}
 .lang button:focus-visible{outline:2px solid #E0A43C; outline-offset:2px}
 .lang .fl{font-size:15px; line-height:1}
+/* long trip names (e.g. "Ibiza e Formentera") get a smaller title so they fit on phones */
+.hero h1.long{font-size:clamp(50px,12vw,190px)}

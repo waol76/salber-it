@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<title>Ibiza e Formentera, agosto 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+/* Layout: travel album. Full-bleed photo hero, sticky day nav, map of the route with clickable stops, then one chapter per day: short story on the left, photo wall on the right, lightbox on click. Shares the salber.it field-journal palette. */
+:root{
+  --bg:#EEF0EA; --surface:#F7F8F4; --surface2:#E3E7DF; --ink:#182019; --muted:#5B675F; --line:#CDD5CB;
+  --accent:#B97A14; --river:#2B7F96; --grass:#4F7F3B;
+  --land:#DEE4D8; --land2:#D2DACB; --water:#C2D8E0; --hill:#C6D3BA;
+  --display:"Bricolage Grotesque","Arial Narrow",Impact,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1411; --surface:#161E19; --surface2:#1E2823; --ink:#EEE7D8; --muted:#A3AC9F; --line:#2A3630;
+  --accent:#E0A43C; --river:#5EB0C2; --grass:#6F9B5A;
+  --land:#1B2520; --land2:#222E27; --water:#132A34; --hill:#27402D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1411; --surface:#161E19; --surface2:#1E2823; --ink:#EEE7D8; --muted:#A3AC9F; --line:#2A3630;
+  --accent:#E0A43C; --river:#5EB0C2; --grass:#6F9B5A;
+  --land:#1B2520; --land2:#222E27; --water:#132A34; --hill:#27402D; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.55}
+h1,h2,h3{font-family:var(--display); font-weight:800; margin:0; line-height:.95; text-wrap:balance}
+h2{font-size:clamp(36px,5.5vw,60px); letter-spacing:-.02em}
+p{margin:0; max-width:62ch}
+a{color:var(--river)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+button{font:inherit; color:inherit}
+.eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,4vw,40px)}
+
+/* hero: a real photo */
+.hero{position:relative; min-height:min(86vh,780px); display:grid; align-items:end; color:#F4EFE4; overflow:hidden; isolation:isolate; background:#1a1a1a}
+.hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(10,14,12,.15) 0%,rgba(10,14,12,.05) 35%,rgba(10,14,12,.75) 82%,var(--bg) 100%)}
+.hero .inner{display:grid; gap:18px; padding-block:48px 34px}
+.hero .eyebrow{color:#F4EFE4; opacity:.85}
+.hero h1{font-size:clamp(84px,17vw,230px); letter-spacing:-.045em; line-height:.84}
+.hero .sub{font-size:clamp(19px,2.3vw,25px); max-width:34ch; line-height:1.3; font-weight:500}
+.facts{display:flex; flex-wrap:wrap; gap:14px 36px; border-top:1px solid rgba(244,239,228,.35); padding-top:16px}
+.facts div{display:grid; gap:2px}
+.facts span{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.8}
+.facts b{font-family:var(--display); font-weight:800; font-size:22px}
+
+nav.days{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:color-mix(in oklab,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+nav.days ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+nav.days a{display:block; padding:14px 12px; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); text-decoration:none; white-space:nowrap; border-bottom:2px solid transparent; margin-bottom:-1px}
+nav.days a:hover,nav.days a.on{color:var(--ink); border-color:var(--accent)}
+
+section{padding-block:clamp(56px,8vw,104px)}
+.sechead{display:grid; gap:12px; margin-bottom:32px}
+.sechead p{color:var(--muted); font-size:20px}
+
+/* map */
+.mapgrid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:28px; align-items:start}
+@media (max-width:860px){.mapgrid{grid-template-columns:1fr}}
+.mapbox{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px; min-width:0}
+svg.map{width:100%; height:auto; display:block}
+.map .sea{fill:var(--water)} .map .land{fill:var(--land)} .map .lake{fill:var(--water)} .map .hill{fill:var(--hill); opacity:.9}
+.map .river{fill:none; stroke:var(--water); stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
+.map .town circle{fill:var(--muted)} .map .town text{font-family:var(--mono); font-size:12px; fill:var(--muted)}
+.map .lbl{font-family:var(--mono); font-size:11.5px; fill:var(--muted); letter-spacing:.14em}
+.map .route{fill:none; stroke:var(--accent); stroke-width:3.2; stroke-linecap:round; stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 2.4s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.map .stop{cursor:pointer}
+.map .stop .halo{fill:var(--accent); opacity:0; transition:opacity .2s}
+.map .stop .dot{fill:var(--surface); stroke:var(--ink); stroke-width:2.5}
+.map .stop .n{font-family:var(--display); font-weight:800; font-size:13px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.map .stop .nm{font-family:var(--mono); font-size:13px; font-weight:500; fill:var(--ink); paint-order:stroke; stroke:var(--surface); stroke-width:4px; pointer-events:none}
+.map .stop.on .dot{fill:var(--accent); stroke:var(--accent)} .map .stop.on .n{fill:var(--bg)} .map .stop.on .halo{opacity:.25}
+.map .stop:focus{outline:none} .map .stop:focus-visible .dot{stroke:var(--accent); stroke-width:4}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; padding:8px; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.panel{display:grid; gap:14px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 64px)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:grid}
+.card img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; cursor:zoom-in}
+.card .body{padding:18px 20px 20px; display:grid; gap:8px}
+.card .when{font-family:var(--mono); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.card h3{font-size:28px}
+.card .go{justify-self:start; font-family:var(--mono); font-size:13px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--accent)}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.stats div{display:grid; gap:2px; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px}
+.stats b{font-family:var(--display); font-weight:800; font-size:26px; font-variant-numeric:tabular-nums}
+.stats span{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+@media (max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+
+/* days */
+.day{display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr); gap:clamp(24px,4vw,56px); padding-block:clamp(40px,6vw,72px); border-top:1px solid var(--line); align-items:start}
+@media (max-width:900px){.day{grid-template-columns:1fr}}
+.day .story{display:grid; gap:16px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (max-width:900px){.day .story{position:static}}
+.day .num{font-family:var(--display); font-weight:800; font-size:clamp(64px,9vw,120px); line-height:.8; color:var(--accent); letter-spacing:-.04em}
+.day .date{font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.day h3{font-size:clamp(30px,3.6vw,44px); letter-spacing:-.015em}
+.day .story p{font-size:18px}
+.day .where{display:flex; flex-wrap:wrap; gap:6px}
+.day .where span{font-family:var(--mono); font-size:12.5px; padding:5px 10px; border:1px solid var(--line); border-radius:4px; color:var(--muted)}
+.wall{display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:120px; grid-auto-flow:dense; gap:8px; min-width:0}
+.wall figure{margin:0; position:relative; overflow:hidden; border-radius:4px; background:var(--surface2); cursor:zoom-in}
+.wall figure.p{grid-column:span 2; grid-row:span 3}
+.wall figure.l{grid-column:span 3; grid-row:span 2}
+.wall figure.big.l{grid-column:span 4; grid-row:span 3}
+.wall figure.big.p{grid-column:span 3; grid-row:span 4}
+.wall img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
+.wall figure:hover img{transform:scale(1.04)}
+.wall figcaption{position:absolute; left:0; right:0; bottom:0; padding:22px 10px 8px; font-size:14px; color:#F4EFE4; background:linear-gradient(180deg,transparent,rgba(0,0,0,.65)); opacity:0; transition:opacity .2s}
+.wall figure:hover figcaption,.wall figure:focus-visible figcaption{opacity:1}
+@media (max-width:600px){.wall{grid-template-columns:repeat(4,1fr); grid-auto-rows:90px} .wall figure.l,.wall figure.big.l{grid-column:span 4; grid-row:span 2} .wall figure.p,.wall figure.big.p{grid-column:span 2; grid-row:span 3}}
+@media (hover:none){.wall figcaption{opacity:1}}
+
+/* lightbox */
+.lb{position:fixed; inset:0; z-index:5000; background:rgba(8,10,9,.94); display:grid; grid-template-rows:1fr auto; padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.lb[hidden]{display:none}
+.lb .stage{display:grid; place-items:center; min-height:0}
+.lb .stage{position:relative; overflow:hidden}
+.lb img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+.lb .bar{display:flex; align-items:center; justify-content:space-between; gap:16px; color:#EEE7D8; padding-top:12px}
+.lb .cap{font-size:17px} .lb .cap small{display:block; font-family:var(--mono); font-size:12px; opacity:.7}
+.lb .ctl{display:flex; gap:8px}
+.lb button{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:#EEE7D8; border-radius:6px; padding:8px 14px; font-family:var(--mono); font-size:14px; cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.16)}
+
+
+#lmap{height:min(72vh,620px); width:100%; border-radius:6px; background:var(--surface2)}
+.mapbox{position:relative; isolation:isolate; z-index:0}
+.mapmode{position:absolute; top:16px; right:16px; z-index:500; display:flex; border-radius:6px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mapmode button{border:0; background:#fff; color:#182019; font-family:var(--mono); font-size:12.5px; padding:7px 11px; cursor:pointer}
+.mapmode button[aria-pressed="true"]{background:#182019; color:#fff}
+.leaflet-container{font-family:var(--mono)}
+.pin{width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; border:3px solid #fff; display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.on{transform:scale(1.2)}
+.leaflet-tooltip.plabel{font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,.92); border:0; box-shadow:0 1px 3px rgba(0,0,0,.2); color:#182019}
+footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--muted); font-size:15px; display:grid; gap:8px}
+/* language switch (IT / EN) */
+.lang{position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
+.lang button{all:unset; cursor:pointer; padding:6px 11px; border-radius:999px; font:500 12.5px/1 var(--mono,"DM Mono",monospace); letter-spacing:.08em; color:#F4EFE4; opacity:.7; display:flex; gap:6px; align-items:center}
+.lang button[aria-pressed="true"]{background:rgba(244,239,228,.95); color:#182019; opacity:1}
+.lang button:focus-visible{outline:2px solid #E0A43C; outline-offset:2px}
+.lang .fl{font-size:15px; line-height:1}
+/* long trip names (e.g. "Ibiza e Formentera") get a smaller title so they fit on phones */
+.hero h1.long{font-size:clamp(50px,12vw,190px)}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span class="fl" aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span class="fl" aria-hidden="true">🇬🇧</span>EN</button></div>
+
+<header class="hero" id="top">
+  <img src="foto/c5902.webp" alt="Il sole eclissato, a falce, sopra il mare al tramonto, con uno yacht che passa" id="heroimg">
+  <div class="wrap inner">
+    <p class="eyebrow" id="heroeye">Viaggi · 8 – 15 agosto 2026 · Isole Baleari</p>
+    <h1 id="herotitle">Ibiza e Formentera</h1>
+    <p class="sub" id="herosub">Una settimana in barca a vela da Dénia: le cale di Formentera, Es Vedrà, l'eclissi di sole al tramonto, gli archi di roccia della costa nord di Ibiza, e l'ultima sera ad Altea.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<nav class="days" aria-label="Giorni" data-ta="aria-label:days"><div class="wrap"><ul id="daynav">
+  <li><a href="#percorso" data-t="route">Percorso</a></li>
+</ul></div></nav>
+
+<main>
+<section class="wrap" id="percorso">
+  <div class="sechead">
+    <p class="eyebrow" data-t="theRoute">Il percorso</p>
+    <h2 id="maptitle">Da Dénia alle Pitiuse e ritorno</h2>
+    <p data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+  </div>
+  <div class="mapgrid">
+    <div class="mapbox">
+      <div id="lmap" hidden></div>
+      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
+      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
+        <rect class="land" width="760" height="640"/>
+        <path class="sea" id="sea"/>
+        <path class="route" id="route"/>
+        <g id="stops"></g>
+      </svg>
+      <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
+    </div>
+    <div class="panel">
+      <article class="card" id="card" aria-live="polite"></article>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="giorni"></div>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="stage"><img id="lbimg" alt=""></div>
+  <div class="bar">
+    <div class="cap" id="lbcap"></div>
+    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">←</button><button type="button" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">→</button><button type="button" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close" data-t="close">Chiudi</button></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p id="footertext">Foto di famiglia, 8–15 agosto 2026. Percorso ricostruito dalle posizioni delle foto del telefono; i tratti in mare sono indicativi.</p>
+  <p><a href="../" data-t="allTrips">← Tutti i viaggi</a></p>
+</footer>
+
+<script>
+const CFG = {"pagetitle": {"it": "Ibiza e Formentera, agosto 2026", "en": "Ibiza & Formentera, August 2026"}, "title": {"it": "Ibiza e Formentera", "en": "Ibiza & Formentera"}, "dates": {"it": "8 – 15 agosto 2026", "en": "8 – 15 August 2026"}, "region": {"it": "Isole Baleari", "en": "Balearic Islands"}, "hero": "c5902", "heroalt": {"it": "Il sole eclissato, a falce, sopra il mare al tramonto, con uno yacht che passa", "en": "The eclipsed sun, a crescent over the sea at sunset, with a yacht passing"}, "sub": {"it": "Una settimana in barca a vela da Dénia: le cale di Formentera, Es Vedrà, l'eclissi di sole al tramonto, gli archi di roccia della costa nord di Ibiza, e l'ultima sera ad Altea.", "en": "A week under sail from Dénia: the coves of Formentera, Es Vedrà, the solar eclipse at sunset, the rock arches of Ibiza's north coast, and a last evening in Altea."}, "maptitle": {"it": "Da Dénia alle Pitiuse e ritorno", "en": "From Dénia to the Pityuses and back"}, "footer": {"it": "Foto di famiglia, 8–15 agosto 2026. Percorso ricostruito dalle posizioni delle foto del telefono; i tratti in mare sono indicativi.", "en": "Family photos, 8–15 August 2026. Route rebuilt from the phone photos' locations; the sea legs are approximate."}, "trip": {"facts": [[{"it": "Giorni", "en": "Days"}, "8"], [{"it": "Barca", "en": "Boat"}, "Er Bucia"], [{"it": "Isole", "en": "Islands"}, "2"], [{"it": "Foto scattate", "en": "Photos taken"}, "473"]], "stats": [["≈ 190", {"it": "miglia nautiche", "en": "nautical miles"}], ["12/8", {"it": "l'eclissi al tramonto", "en": "the eclipse at sunset"}], ["51", {"it": "foto scelte", "en": "photos picked"}], ["5", {"it": "ancoraggi", "en": "anchorages"}]], "routing": false, "frame": [-0.3, 39.35, 1.75, 38.45], "route": [[0.113, 38.843], [0.35, 38.82], [0.9, 38.75], [1.36, 38.7], [1.3846, 38.6956], [1.37, 38.72], [1.45, 38.735], [1.5, 38.71], [1.53, 38.69], [1.565, 38.692], [1.5, 38.72], [1.46, 38.76], [1.455, 38.8], [1.42, 38.79], [1.429, 38.7507], [1.4195, 38.7337], [1.4, 38.76], [1.3, 38.83], [1.22, 38.86], [1.212, 38.873], [1.2, 38.89], [1.215, 38.905], [1.2302, 38.9375], [1.21, 38.96], [1.18, 38.99], [1.22, 39.03], [1.29, 39.04], [1.3165, 39.05], [1.345, 39.06], [1.372, 39.064], [1.3, 39.05], [1.2, 39.02], [1.18, 38.99], [1.2396, 38.967], [1.2, 38.99], [0.8, 38.9], [0.25, 38.87], [0.113, 38.843]], "startStop": "tarida", "stops": [{"id": "denia", "n": 1, "name": "Dénia", "lat": 38.843, "lon": 0.113, "lx": -60, "ly": 5, "when": {"it": "Sab 8", "en": "Sat 8"}, "photo": "p5728", "go": "g1", "text": {"it": "L'imbarco su Er Bucia e la traversata verso le isole, con il mare aperto davanti e i ragazzi al timone.", "en": "Boarding Er Bucia and the crossing to the islands, open sea ahead and the boys at the helm."}}, {"id": "saona", "n": 2, "name": "Cala Saona", "lat": 38.6956, "lon": 1.3846, "lx": -110, "ly": 18, "when": {"it": "Dom 9 – Lun 10", "en": "Sun 9 – Mon 10"}, "photo": "c5698", "go": "g2", "text": {"it": "Il primo ancoraggio, sulla costa ovest di Formentera: arrivo di notte, risveglio con l'acqua ferma e le falesie rosse.", "en": "The first anchorage, on Formentera's west coast: arriving at night, waking to still water and red cliffs."}}, {"id": "mola", "n": 3, "name": {"it": "Verso La Mola", "en": "Towards La Mola"}, "lat": 38.692, "lon": 1.565, "lx": 14, "ly": 5, "when": {"it": "Lun 10 · tramonto", "en": "Mon 10 · sunset"}, "photo": "p5768", "go": "g2", "text": {"it": "Il tramonto in navigazione lungo Formentera, tutto l'equipaggio in pozzetto e il tender a rimorchio.", "en": "Sunset under way along Formentera, the whole crew in the cockpit and the tender in tow."}}, {"id": "illetes", "n": 4, "name": "Ses Illetes", "lat": 38.7507, "lon": 1.429, "lx": 14, "ly": -8, "when": {"it": "Mar 11", "en": "Tue 11"}, "photo": "p5785", "go": "g3", "text": {"it": "All'ancora davanti alla lingua di sabbia più famosa di Formentera, con l'acqua bassa e trasparente.", "en": "At anchor off Formentera's most famous sandbar, the water shallow and clear."}}, {"id": "vedra", "n": 5, "name": "Es Vedrà", "lat": 38.873, "lon": 1.212, "lx": -90, "ly": 5, "when": {"it": "Mer 12 · mezzogiorno", "en": "Wed 12 · midday"}, "photo": "c5783", "go": "g4", "text": {"it": "Lo scoglio più famoso di Ibiza, quasi quattrocento metri di roccia a picco sul mare, visto da prua e dal drone.", "en": "Ibiza's most famous rock, almost four hundred metres of cliff straight out of the sea, seen from the bow and from the drone."}}, {"id": "tarida", "n": 6, "name": "Cala Tarida", "lat": 38.9375, "lon": 1.2302, "lx": 14, "ly": 5, "when": {"it": "Mer 12 · 20:50", "en": "Wed 12 · 20:50"}, "photo": "c5902", "go": "g4", "text": {"it": "L'eclissi di sole al tramonto: il sole è sceso in mare a falce, mangiato dalla luna, mentre gli yacht passavano davanti.", "en": "The solar eclipse at sunset: the sun went down into the sea as a crescent, bitten by the moon, while the yachts passed in front."}}, {"id": "margalides", "n": 7, "name": "Ses Margalides", "lat": 39.05, "lon": 1.3165, "lx": -130, "ly": -10, "when": {"it": "Gio 13 · mattina", "en": "Thu 13 · morning"}, "photo": "c5943", "go": "g5", "text": {"it": "Gli isolotti con l'arco di roccia sulla costa nord-ovest: ci si passa accanto quasi a toccarli.", "en": "The islets with the rock arch on the north-west coast: you sail by close enough to touch."}}, {"id": "albarca", "n": 8, "name": "Cala d'Albarca", "lat": 39.064, "lon": 1.372, "lx": 14, "ly": -8, "when": {"it": "Gio 13 · pranzo", "en": "Thu 13 · lunch"}, "photo": "c6041", "go": "g5", "text": {"it": "Una cala sotto le scogliere più alte di Ibiza. Pranzo all'ancora, e la costa dipinta ad acquerello in pozzetto.", "en": "A cove under Ibiza's highest cliffs. Lunch at anchor, and the coast painted in watercolour in the cockpit."}}, {"id": "bassa", "n": 9, "name": "Cala Bassa", "lat": 38.967, "lon": 1.2396, "lx": 14, "ly": 14, "when": {"it": "Gio 13 – Ven 14", "en": "Thu 13 – Fri 14"}, "photo": "p5905", "go": "g6", "text": {"it": "L'ultima notte alle isole: la sera in spiaggia tra i pini, l'alba sulla baia di Sant Antoni con le mongolfiere.", "en": "The last night in the islands: an evening on the beach among the pines, sunrise over the bay of Sant Antoni with hot-air balloons."}}, {"id": "altea", "n": 10, "name": "Altea", "lat": 38.5985, "lon": -0.0505, "lx": -56, "ly": 5, "when": {"it": "Ven 14 · sera", "en": "Fri 14 · evening"}, "photo": "c6102", "go": "g6", "text": {"it": "Di nuovo sulla costa: il paese bianco sulla collina, la baia vista dal belvedere e l'ultima foto di gruppo.", "en": "Back on the coast: the white town on the hill, the bay from the viewpoint and the last group photo."}}], "days": [{"id": "g1", "nav": {"it": "Sab 8 · Traversata", "en": "Sat 8 · Crossing"}, "date": {"it": "Sabato 8 – domenica 9 agosto", "en": "Saturday 8 – Sunday 9 August"}, "title": {"it": "Da Dénia, verso sud-est", "en": "From Dénia, heading south-east"}, "where": ["Dénia", {"it": "Mare aperto", "en": "Open sea"}, "Cala Saona"], "text": [{"it": "Si sale a bordo di Er Bucia a Dénia e si molla l'ormeggio. Dopo il Cabo de San Antonio la costa resta alle spalle e davanti c'è solo mare.", "en": "We board Er Bucia in Dénia and cast off. Past Cabo de San Antonio the coast falls behind and there is only sea ahead."}, {"it": "Il timone passa di mano in mano. L'arrivo a Formentera è di notte, in Cala Saona.", "en": "The helm passes from hand to hand. We reach Formentera at night, in Cala Saona."}]}, {"id": "g2", "nav": {"it": "Lun 10 · Formentera", "en": "Mon 10 · Formentera"}, "date": {"it": "Lunedì 10 agosto", "en": "Monday 10 August"}, "title": {"it": "Il primo giorno alle isole", "en": "First day in the islands"}, "where": ["Cala Saona", "La Mola"], "text": [{"it": "Risveglio in Cala Saona con l'acqua immobile, qualche barca intorno e un superyacht che si specchia nel mare.", "en": "Waking in Cala Saona to still water, a few boats around and a superyacht mirrored in the sea."}, {"it": "La sera si naviga lungo l'isola verso La Mola. Il sole scende dietro la scogliera, e c'è tempo per la foto di tutto l'equipaggio in pozzetto.", "en": "In the evening we sail along the island towards La Mola. The sun drops behind the cliff, and there's time for a photo of the whole crew in the cockpit."}]}, {"id": "g3", "nav": {"it": "Mar 11 · Ses Illetes", "en": "Tue 11 · Ses Illetes"}, "date": {"it": "Martedì 11 agosto", "en": "Tuesday 11 August"}, "title": "Ses Illetes", "where": ["Ses Illetes", "Espalmador"], "text": [{"it": "Giornata all'ancora davanti a Ses Illetes, la lingua di sabbia bianca nel nord di Formentera.", "en": "A day at anchor off Ses Illetes, the white sandbar at the north of Formentera."}, {"it": "La sera un aperitivo in pozzetto e il sole che scende rosso, quasi piatto, nella foschia.", "en": "In the evening, drinks in the cockpit and the sun going down red, almost flat, into the haze."}]}, {"id": "g4", "nav": {"it": "Mer 12 · L'eclissi", "en": "Wed 12 · The eclipse"}, "date": {"it": "Mercoledì 12 agosto", "en": "Wednesday 12 August"}, "title": {"it": "Es Vedrà e l'eclissi", "en": "Es Vedrà and the eclipse"}, "where": ["La Savina", "Es Vedrà", "Cala Tarida"], "text": [{"it": "Mattina a La Savina, poi la traversata verso Ibiza. A mezzogiorno Es Vedrà: si gira intorno allo scoglio, il drone si alza in volo.", "en": "Morning in La Savina, then across to Ibiza. At midday, Es Vedrà: we circle the rock and the drone goes up."}, {"it": "Si risale la costa ovest fino a Cala Tarida, in tempo per la sera più attesa: l'eclissi di sole proprio all'ora del tramonto.", "en": "Up the west coast to Cala Tarida, in time for the evening we were waiting for: a solar eclipse right at sunset."}, {"it": "Prima col filtro, poi a occhio nudo quando il sole si abbassa: una falce arancione che scende in mare, con gli yacht che le passano davanti. L'ultimo pezzo di sole sparisce alle 20:53.", "en": "First through a filter, then with the naked eye as the sun gets low: an orange crescent sinking into the sea, with yachts passing in front. The last piece of sun disappears at 20:53."}]}, {"id": "g5", "nav": {"it": "Gio 13 · Costa nord", "en": "Thu 13 · North coast"}, "date": {"it": "Giovedì 13 agosto", "en": "Thursday 13 August"}, "title": {"it": "Gli archi della costa nord", "en": "The arches of the north coast"}, "where": ["Ses Margalides", "Cala d'Albarca", "Cala Bassa"], "text": [{"it": "Al mattino un brigantino all'ancora, poi su verso nord. A Ses Margalides la barca passa sotto gli scogli con l'arco, ed è il momento della foto di gruppo a prua.", "en": "In the morning, a brigantine at anchor, then north. At Ses Margalides the boat passes right under the arched rocks: time for the group photo on the bow."}, {"it": "Lungo la costa, grotte e scogliere a strati fino a Cala d'Albarca. Pranzo all'ancora, la costa dipinta ad acquerello e una piccola medusa viola vista da vicino.", "en": "Along the coast, caves and layered cliffs as far as Cala d'Albarca. Lunch at anchor, the coast painted in watercolour and a small purple jellyfish up close."}, {"it": "La sera si torna a sud, a Cala Bassa: spiaggia, pini, paddle nell'acqua bassa.", "en": "In the evening, back south to Cala Bassa: beach, pines, paddleboarding in the shallows."}]}, {"id": "g6", "nav": {"it": "Ven 14 · Altea", "en": "Fri 14 · Altea"}, "date": {"it": "Venerdì 14 agosto", "en": "Friday 14 August"}, "title": {"it": "L'alba e il ritorno", "en": "Sunrise and the way back"}, "where": ["Cala Bassa", "Sant Antoni", "Altea"], "text": [{"it": "Sveglia alle sette per l'alba sulla baia di Sant Antoni, con le mongolfiere sopra le colline. Poi gli isolotti davanti al porto e Es Vedrà, piccolo, all'orizzonte.", "en": "Up at seven for sunrise over the bay of Sant Antoni, hot-air balloons above the hills. Then the islets off the harbour and Es Vedrà, small on the horizon."}, {"it": "Di nuovo sulla costa, la sera ad Altea: i vicoli bianchi del centro storico, la baia dal belvedere e l'ultima foto tutti insieme.", "en": "Back on the coast, the evening in Altea: the white lanes of the old town, the bay from the viewpoint and one last photo all together."}]}]}};
+const TRIP = CFG.trip;
+const PHOTOS = [{"id": "p5728", "day": 1, "cap": {"it": "In traversata da Dénia, al timone", "en": "Crossing from Dénia, at the helm"}, "t": "13:40", "w": 768, "h": 1024, "lat": 38.82188, "lon": 0.31917}, {"id": "c5698", "day": 2, "cap": {"it": "L'alba in Cala Saona", "en": "Dawn in Cala Saona"}, "t": "07:51", "w": 1800, "h": 1010, "lat": 38.6956, "lon": 1.3846}, {"id": "p5743", "day": 2, "cap": {"it": "Vicini di ancoraggio", "en": "Neighbours at anchor"}, "t": "06:38", "w": 664, "h": 1182, "lat": 38.69559, "lon": 1.38475}, {"id": "d0415", "day": 2, "cap": {"it": "Selfie in pozzetto", "en": "Cockpit selfie"}, "t": "20:06", "w": 1800, "h": 1013, "lat": 38.684, "lon": 1.47}, {"id": "p5748", "day": 2, "cap": {"it": "La bandiera e il sole che scende", "en": "The flag and the setting sun"}, "t": "20:39", "w": 1024, "h": 768, "lat": 38.69293, "lon": 1.55579}, {"id": "p5760", "day": 2, "cap": {"it": "Tre al tramonto", "en": "Three at sunset"}, "t": "20:46", "w": 1024, "h": 768, "lat": 38.6926, "lon": 1.57135}, {"id": "p5768", "day": 2, "cap": {"it": "Tutto l'equipaggio", "en": "The whole crew"}, "t": "20:48", "w": 1024, "h": 768, "lat": 38.69055, "lon": 1.57733}, {"id": "c5733", "day": 2, "cap": {"it": "A prua a guardare il sole", "en": "On the bow, watching the sun"}, "t": "20:56", "w": 1800, "h": 1010, "lat": 38.692, "lon": 1.565}, {"id": "p5778", "day": 2, "cap": {"it": "Il sole dietro la scogliera", "en": "The sun behind the cliff"}, "t": "20:51", "w": 1182, "h": 664, "lat": 38.68863, "lon": 1.58052}, {"id": "c5747", "day": 3, "cap": {"it": "Aperitivo in pozzetto", "en": "Drinks in the cockpit"}, "t": "20:56", "w": 1800, "h": 1010, "lat": 38.7507, "lon": 1.429}, {"id": "c5759", "day": 3, "cap": {"it": "La lingua di sabbia di Ses Illetes", "en": "The sandbar at Ses Illetes"}, "t": "21:01", "w": 1800, "h": 1010, "lat": 38.7507, "lon": 1.429}, {"id": "p5785", "day": 3, "cap": {"it": "Il sole rosso nella foschia", "en": "A red sun in the haze"}, "t": "20:51", "w": 768, "h": 1024, "lat": 38.75079, "lon": 1.42901}, {"id": "p5786", "day": 3, "cap": {"it": "Ultimo spicchio", "en": "The last sliver"}, "t": "20:52", "w": 1024, "h": 768, "lat": 38.75079, "lon": 1.42902}, {"id": "p5787", "day": 4, "cap": {"it": "Mattina a La Savina", "en": "Morning in La Savina"}, "t": "11:36", "w": 768, "h": 1024, "lat": 38.73368, "lon": 1.41954}, {"id": "d0451", "day": 4, "cap": {"it": "Es Vedrà, dal drone", "en": "Es Vedrà, from the drone"}, "t": "13:42", "w": 1800, "h": 1013, "lat": 38.873, "lon": 1.212}, {"id": "c5783", "day": 4, "cap": {"it": "Es Vedrà", "en": "Es Vedrà"}, "t": "13:51", "w": 1800, "h": 1010, "lat": 38.873, "lon": 1.212}, {"id": "c5779", "day": 4, "cap": {"it": "A prua sotto Es Vedrà", "en": "On the bow below Es Vedrà"}, "t": "13:48", "w": 1800, "h": 1010, "lat": 38.873, "lon": 1.212}, {"id": "c5805", "day": 4, "cap": {"it": "Moto d'acqua", "en": "Jet ski"}, "t": "14:09", "w": 1800, "h": 1010, "lat": 38.905, "lon": 1.222}, {"id": "c5815", "day": 4, "cap": {"it": "La costa ovest di Ibiza", "en": "Ibiza's west coast"}, "t": "14:24", "w": 1800, "h": 1010, "lat": 38.905, "lon": 1.222}, {"id": "c5840", "day": 4, "cap": {"it": "L'eclissi col filtro, poco prima del tramonto", "en": "The eclipse through a filter, just before sunset"}, "t": "20:08", "w": 1800, "h": 1010, "lat": 38.9375, "lon": 1.2302}, {"id": "p5814", "day": 4, "cap": {"it": "Il sole comincia a sparire", "en": "The sun starts to disappear"}, "t": "20:40", "w": 1024, "h": 768, "lat": 38.9375, "lon": 1.23018}, {"id": "c5877", "day": 4, "cap": {"it": "Una falce sopra il mare", "en": "A crescent over the sea"}, "t": "20:50", "w": 1800, "h": 1010, "lat": 38.9375, "lon": 1.2302}, {"id": "p5832", "day": 4, "cap": {"it": "Il sole a falce", "en": "The crescent sun"}, "t": "20:49", "w": 1182, "h": 664, "lat": 38.9375, "lon": 1.23023}, {"id": "c5902", "day": 4, "cap": {"it": "Uno yacht passa davanti all'eclissi", "en": "A yacht passes in front of the eclipse"}, "t": "20:54", "w": 1800, "h": 1010, "lat": 38.9375, "lon": 1.2302}, {"id": "p5841", "day": 4, "cap": {"it": "L'ultimo pezzo di sole", "en": "The last piece of sun"}, "t": "20:52", "w": 768, "h": 1024, "lat": 38.93752, "lon": 1.23019}, {"id": "c5908", "day": 4, "cap": {"it": "Dopo il tramonto", "en": "After sunset"}, "t": "20:57", "w": 1800, "h": 1010, "lat": 38.9375, "lon": 1.2302}, {"id": "p5860", "day": 5, "cap": {"it": "Un brigantino all'ancora", "en": "A brigantine at anchor"}, "t": "10:15", "w": 1024, "h": 768, "lat": 38.93966, "lon": 1.23551}, {"id": "p5869", "day": 5, "cap": {"it": "In navigazione verso nord", "en": "Sailing north"}, "t": "11:25", "w": 1024, "h": 768, "lat": 39.03545, "lon": 1.30076}, {"id": "c5941", "day": 5, "cap": {"it": "Tutti a prua sotto la roccia", "en": "Everyone on the bow under the rock"}, "t": "11:49", "w": 1800, "h": 1010, "lat": 39.05, "lon": 1.3165}, {"id": "c5943", "day": 5, "cap": {"it": "L'arco di Ses Margalides", "en": "The arch of Ses Margalides"}, "t": "11:52", "w": 1800, "h": 1010, "lat": 39.05, "lon": 1.3165}, {"id": "p5877", "day": 5, "cap": {"it": "Attraverso l'arco", "en": "Through the arch"}, "t": "11:41", "w": 1024, "h": 768, "lat": 39.05013, "lon": 1.31661}, {"id": "c5945", "day": 5, "cap": {"it": "Primo piano sotto le rocce", "en": "Close-up under the rocks"}, "t": "11:52", "w": 1800, "h": 1010, "lat": 39.05, "lon": 1.3165}, {"id": "c5975", "day": 5, "cap": {"it": "Le scogliere della costa nord", "en": "The cliffs of the north coast"}, "t": "12:06", "w": 1800, "h": 1010, "lat": 39.057, "lon": 1.345}, {"id": "c6004", "day": 5, "cap": {"it": "Una grotta sul mare", "en": "A sea cave"}, "t": "12:59", "w": 1800, "h": 1010, "lat": 39.057, "lon": 1.345}, {"id": "c6008", "day": 5, "cap": {"it": "A prua, lungo la costa", "en": "On the bow, along the coast"}, "t": "12:59", "w": 1800, "h": 1010, "lat": 39.057, "lon": 1.345}, {"id": "c6036", "day": 5, "cap": {"it": "Selfie in due", "en": "Selfie for two"}, "t": "14:37", "w": 1800, "h": 1010, "lat": 39.064, "lon": 1.372}, {"id": "c6030", "day": 5, "cap": {"it": "La costa dipinta ad acquerello", "en": "The coast painted in watercolour"}, "t": "14:34", "w": 1800, "h": 1010, "lat": 39.064, "lon": 1.372}, {"id": "c6041", "day": 5, "cap": {"it": "L'acquerello finito", "en": "The finished watercolour"}, "t": "14:46", "w": 1800, "h": 1010, "lat": 39.064, "lon": 1.372}, {"id": "c6045", "day": 5, "cap": {"it": "Una piccola medusa viola", "en": "A small purple jellyfish"}, "t": "15:18", "w": 1800, "h": 1010, "lat": 39.064, "lon": 1.372}, {"id": "p5887", "day": 5, "cap": {"it": "Sera a Cala Bassa", "en": "Evening at Cala Bassa"}, "t": "19:38", "w": 1182, "h": 664, "lat": 38.96744, "lon": 1.24001}, {"id": "p5890", "day": 5, "cap": {"it": "Selfie sulla spiaggia", "en": "Selfie on the beach"}, "t": "19:53", "w": 1024, "h": 768, "lat": 38.96759, "lon": 1.24012}, {"id": "p5893", "day": 5, "cap": {"it": "Paddle in acqua bassa", "en": "Paddleboard in the shallows"}, "t": "19:54", "w": 1024, "h": 768, "lat": 38.96758, "lon": 1.24012}, {"id": "p5898", "day": 6, "cap": {"it": "Buongiorno, alle sette", "en": "Good morning, at seven"}, "t": "07:14", "w": 1024, "h": 768, "lat": 38.96811, "lon": 1.24397}, {"id": "p5905", "day": 6, "cap": {"it": "L'alba su Sant Antoni", "en": "Sunrise over Sant Antoni"}, "t": "07:15", "w": 1182, "h": 664, "lat": 38.96813, "lon": 1.24395}, {"id": "p5907", "day": 6, "cap": {"it": "Mongolfiere sulla baia", "en": "Hot-air balloons over the bay"}, "t": "07:16", "w": 664, "h": 1182, "lat": 38.96815, "lon": 1.24393}, {"id": "c6083", "day": 6, "cap": {"it": "Gli isolotti davanti a Sant Antoni", "en": "The islets off Sant Antoni"}, "t": "10:07", "w": 1800, "h": 1010, "lat": 38.99, "lon": 1.212}, {"id": "c6094", "day": 6, "cap": {"it": "Es Vedrà, da lontano", "en": "Es Vedrà, from afar"}, "t": "10:23", "w": 1800, "h": 1010, "lat": 38.99, "lon": 1.212}, {"id": "c6102", "day": 6, "cap": {"it": "La baia di Altea", "en": "The bay of Altea"}, "t": "19:23", "w": 1800, "h": 1010, "lat": 38.5985, "lon": -0.0505}, {"id": "c6107", "day": 6, "cap": {"it": "I vicoli del centro storico", "en": "The lanes of the old town"}, "t": "19:31", "w": 1010, "h": 1800, "lat": 38.5985, "lon": -0.0505}, {"id": "c6118", "day": 6, "cap": {"it": "Foto di gruppo sul belvedere", "en": "Group photo at the viewpoint"}, "t": "20:02", "w": 1800, "h": 1010, "lat": 38.5985, "lon": -0.0505}, {"id": "c6121", "day": 6, "cap": {"it": "\"El punto para el marido\"", "en": "\"El punto para el marido\""}, "t": "20:05", "w": 1800, "h": 1010, "lat": 38.5985, "lon": -0.0505}];
+const STOPS = TRIP.stops, DAYS = TRIP.days;
+const UI={
+ it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto"},
+ en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo"}};
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
+const t=v=>(v&&typeof v==="object"&&!Array.isArray(v))?(v[LANG]??v.it):v;
+const u=k=>UI[LANG][k];
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,ns){const e=ns?document.createElementNS(NS,tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(PHOTOS.map(p=>[p.id,p]));
+const cap=p=>t(p.cap)||"";
+let curStop=TRIP.startStop,kmVal=null,mapHooks=null;
+
+/* page texts: hero, labels, facts, stats, day nav */
+function renderTexts(){
+  document.documentElement.lang=LANG;
+  document.title=t(CFG.pagetitle);
+  $("heroimg").alt=t(CFG.heroalt);
+  $("heroeye").textContent=u("trips")+" · "+t(CFG.dates)+" · "+t(CFG.region);
+  $("herotitle").textContent=t(CFG.title);$("herotitle").classList.toggle("long",Math.max(...t(CFG.title).split(" ").map(w=>w.length))>8||t(CFG.title).length>14);$("herosub").textContent=t(CFG.sub);
+  $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
+  document.querySelectorAll("[data-ta]").forEach(e=>{const [a,k]=e.dataset.ta.split(":");e.setAttribute(a,u(k));});
+  const f=$("facts");f.innerHTML="";TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=t(k);el("b",{},d).textContent=t(v);});
+  const s=$("stats");s.innerHTML="";TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=(i===0&&kmVal!=null)?kmVal:t(v);if(i===0)b.id="km";el("span",{},d).textContent=t(k);});
+  const n=$("daynav");n.querySelectorAll("li.d").forEach(x=>x.remove());DAYS.forEach(d=>{const li=el("li",{class:"d"},n);el("a",{href:"#"+d.id},li).textContent=t(d.nav);});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false"));
+}
+
+/* drawn fallback map */
+const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
+const P=(lon,lat)=>[((lon-F[0])/(F[2]-F[0])*760).toFixed(1),((F[1]-lat)/(F[1]-F[3])*640).toFixed(1)];
+(function(){
+  if(TRIP.sea)$("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
+  const pts=TRIP.route.map(([a,b])=>P(a,b).map(Number));
+  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}d+=` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  $("route").setAttribute("d",d);
+})();
+function renderSvgStops(){
+  const sg=$("stops");sg.innerHTML="";
+  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop"+(s.id===curStop?" on":""),tabindex:"0",role:"button","aria-label":t(s.name),"data-id":s.id},sg,true);
+    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
+    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=t(s.name);
+    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+}
+function select(id){
+  curStop=id;const s=STOPS.find(x=>x.id===id),card=$("card");
+  document.querySelectorAll(".map .stop").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
+  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.id===id));
+  card.innerHTML="";
+  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:(byId[s.photo]&&cap(byId[s.photo]))||t(s.name),loading:"lazy"},card);
+  img.addEventListener("click",()=>openLB(PHOTOS.indexOf(byId[s.photo])));
+  const b=el("div",{class:"body"},card);
+  el("span",{class:"when"},b).textContent=t(s.when);el("h3",{},b).textContent=t(s.name);el("p",{},b).textContent=t(s.text);
+  if(s.go)el("a",{class:"go",href:"#"+s.go},b).textContent=u("goDay");
+}
+
+/* days */
+function renderDays(){
+  const root=$("giorni");root.innerHTML="";
+  DAYS.forEach((d,di)=>{
+    const sec=el("section",{class:"day",id:d.id},root);
+    const st=el("div",{class:"story"},sec);
+    el("div",{class:"num"},st).textContent=di+1;
+    el("span",{class:"date"},st).textContent=t(d.date);
+    el("h3",{},st).textContent=t(d.title);
+    t(d.text).forEach(x=>{el("p",{},st).textContent=t(x);});
+    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=t(w);});
+    const wall=el("div",{class:"wall"},sec);
+    PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
+      const big=k===0||(cap(p)&&k%5===0);
+      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0"},wall);
+      el("img",{src:"foto/"+p.id+"-t.webp",alt:cap(p)||t(d.title),loading:"lazy",width:p.w,height:p.h},f);
+      if(cap(p))el("figcaption",{},f).textContent=cap(p);
+      const open=()=>openLB(PHOTOS.indexOf(p));
+      f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    });
+  });
+}
+
+/* lightbox */
+const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
+let cur=0,lastFocus=null;
+function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];lbimg.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
+function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;$("lbclose").focus();document.body.style.overflow="hidden";}
+function closeLB(){lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
+$("lbprev").onclick=()=>show(cur-1);
+$("lbnext").onclick=()=>show(cur+1);
+$("lbclose").onclick=closeLB;
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))closeLB();});
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
+
+function renderAll(){renderTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
+renderAll();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem("salber-lang",LANG);}catch(e){}
+  const y=scrollY;renderAll();scrollTo(0,y);
+}));
+
+/* real map (on salber.it); stays on the drawn map if tiles can't load */
+(function(){
+  if(!window.L)return;
+  const box=$("lmap"),svg=$("svgmap"),legend=$("legend"),mode=$("mapmode");
+  box.hidden=false;
+  const map=L.map(box,{scrollWheelZoom:false});
+  const layers={map:L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+                sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar"})};
+  let fails=0,loaded=0;
+  layers.map.on("tileload",()=>{loaded++;});layers.map.on("tileerror",()=>{fails++;if(fails>3&&loaded===0)fallback();});
+  layers.map.addTo(map);setTimeout(()=>{if(loaded===0)fallback();},6000);
+  function fallback(){try{map.remove();}catch(e){}mapHooks=null;box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
+  svg.style.display="none";legend.style.display="none";mode.hidden=false;
+  mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
+  const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
+  const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
+  if(TRIP.routing!==false)fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
+    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));kmVal=Math.round(j.routes[0].distance/1000);const k=$("km");if(k)k.textContent=kmVal;}}).catch(()=>{});
+  const tip=p=>'<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px" alt="">'+(cap(p)?'<div style="max-width:140px;white-space:normal;margin-top:4px"></div>':'');
+  const pm=[],sm=[];
+  PHOTOS.forEach((p,i)=>{if(p.lat==null)return;const j=(i%5-2)*0.00012;
+    pm.push([p,L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
+     .bindTooltip("",{direction:"top",offset:[0,-6]}).on("click",()=>openLB(i)).addTo(map)]);});
+  STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
+    m.bindTooltip("",{permanent:true,direction:"right",offset:[16,0],className:"plabel"});m.on("click",()=>select(s.id));sm.push([s,m]);});
+  mapHooks=()=>{
+    pm.forEach(([p,m])=>{const w=document.createElement("div");w.innerHTML=tip(p);const c=w.querySelector("div");if(c)c.textContent=cap(p);m.setTooltipContent(w);});
+    sm.forEach(([s,m])=>m.setTooltipContent(document.createTextNode(t(s.name))));
+  };
+  mapHooks();
+  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])).pad(0.12));
+  map.on("click",()=>map.scrollWheelZoom.enable());
+  select(curStop);
+})();
+
+/* nav highlight */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav.days a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
+  const watch=()=>{io.disconnect();document.querySelectorAll("nav.days a").forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});};
+  watch();document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",watch));
+})();
+</script>
+
+</body>
+</html>
