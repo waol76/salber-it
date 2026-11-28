@@ -13,8 +13,9 @@ Sito di famiglia di Salvo. Questo file spiega com'è fatto e come si lavora, cos
 ## Struttura
 
 ```
-index.html                 Home della Salber Family Travel House (prossimo viaggio, voti live, ultimi diari, atlante unificato)
-planner/index.html         Sala Decisioni & Planner di Famiglia (opzioni Estate 2027 senza prezzi, voti, bacheca idee, discussione, checklist)
+index.html                 Home della Salber Family Travel House (Giappone 2027 attivo, link a Prossime Mete, ultimi diari, atlante unificato)
+planner/index.html         Planner Attivo Giappone 2027 (23 lug – 20 ago, 8 adulti, voli AGP→NRT / KIX→AGP, mappa 6 tappe, scelte aperte, idee, discussione, checklist; zero prezzi)
+next/index.html            Bacheca separata Prossime Mete & Voti (proposta nuove destinazioni, spunti 1-clic, voti aperti, brainstorming; zero prezzi)
 login/index.html           Pagina di accesso con Google Identity Services + banner inviti personali (?invite=<token>)
 assets/family-app.js       Client condiviso auth/inviti/planner (usa /api/* su Cloudflare Pages + D1, fallback localStorage in anteprima statica)
 functions/                 Cloudflare Pages Functions: _middleware.js, api/auth.js, api/invites.js, api/planner.js

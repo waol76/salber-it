@@ -6,57 +6,83 @@
   const LS_USER = 'salber-preview-user';
   const LS_INVITES = 'salber-preview-invites';
   const LS_MEMBERS = 'salber-preview-members';
-  const LS_PLANNER = 'salber-preview-planner-v1';
+  const LS_PLANNER = 'salber-preview-planner-v3';
 
   const DEFAULT_MEMBERS = [
     { email: 'waol76@gmail.com', name: 'Salvo', role: 'admin', joined_at: '2026-11-28' },
   ];
 
   const DEFAULT_PLANNER = {
-    'summer-2027': {
-      meta: { status: 'voting', winner_option_id: null },
+    'japan-2027': {
+      meta: { status: 'confirmed', winner_option_id: 'japan-2027' },
       votes: [
-        { option_id: 'japan-china', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'top' },
-        { option_id: 'peru', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'like' },
+        { option_id: 'mod-fuji', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'top' },
+        { option_id: 'mod-machiya', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'like' },
+        { option_id: 'mod-hiroshima', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'like' }
       ],
       ideas: [
         {
-          id: 'idea_seed1', option_id: 'safari', category: 'experience',
-          title: 'Hot-air balloon over Masai Mara at sunrise',
-          note: 'Early wake-up before the crossing, unforgettable for the whole crew.',
+          id: 'jp_seed1', option_id: 'tokyo', category: 'food',
+          title: 'Ramen alley & izakaya evening in Shinjuku Omoide Yokocho',
+          note: 'Great first evening after landing at Narita — casual, lively, and easy to split tables for 8.',
           url: '', author_email: 'waol76@gmail.com', author_name: 'Salvo',
           upvotes: ['waol76@gmail.com'], created_at: '2026-11-28'
         },
         {
-          id: 'idea_seed2', option_id: 'japan-china', category: 'food',
-          title: 'Ramen alley & izakaya night in Shinjuku + Kyoto Kaiseki',
-          note: 'Mix of casual street food for the kids and one special family dinner.',
+          id: 'jp_seed2', option_id: 'fuji', category: 'experience',
+          title: 'Overnight 8th-station mountain hut & sunrise at Mount Fuji summit',
+          note: 'Peak climbing window is late July / early August. Non-climbers can unwind at Lake Kawaguchiko onsen.',
+          url: 'https://www.fujisan-climb.jp/en/', author_email: 'waol76@gmail.com', author_name: 'Salvo',
+          upvotes: ['waol76@gmail.com'], created_at: '2026-11-28'
+        },
+        {
+          id: 'jp_seed3', option_id: 'kyoto', category: 'stay',
+          title: 'Rent a traditional wooden Machiya (or two adjacent) for all 8 in Kyoto',
+          note: 'Book early for mid-August Obon week — awesome to have shared living space for the whole extended crew.',
           url: '', author_email: 'waol76@gmail.com', author_name: 'Salvo',
           upvotes: ['waol76@gmail.com'], created_at: '2026-11-28'
         },
         {
-          id: 'idea_seed3', option_id: 'peru', category: 'experience',
-          title: 'Salkantay trail arrival at Machu Picchu at 6:00 AM',
-          note: 'Beat the day-tripper crowds by arriving right at sunrise.',
+          id: 'jp_seed4', option_id: 'alps', category: 'experience',
+          title: 'Cool alpine days in Kamikochi valley + e-bikes through Hida rice fields',
+          note: '12–23 °C at 1,500m — the best mid-trip escape from August city humidity.',
           url: '', author_email: 'waol76@gmail.com', author_name: 'Salvo',
           upvotes: ['waol76@gmail.com'], created_at: '2026-11-28'
         }
       ],
       comments: [
         {
-          id: 'cmt_seed1', option_id: 'general',
+          id: 'jp_cmt1', option_id: 'general',
           author_email: 'waol76@gmail.com', author_name: 'Salvo',
-          body: 'Drop your Top Pick vote above and add any must-see spots or activities you want to do in Summer 2027!',
+          body: 'Refundable flights for all 8 of us are locked in: 23 Jul AGP → NRT, returning 20 Aug KIX → AGP (27 nights in Japan!). Vote on the open choices below and drop everyone’s wish-list spots.',
           created_at: '2026-11-28'
         }
       ],
       checklist: [
-        { id: 'chk_1', label_it: 'Scegliere la destinazione definitiva in famiglia', label_en: 'Lock final family destination', done: 0 },
-        { id: 'chk_2', label_it: 'Controllare la scadenza di tutti i 6 passaporti', label_en: 'Check expiry dates on all 6 passports', done: 0 },
-        { id: 'chk_3', label_it: 'Bloccare i voli intercontinentali di luglio/agosto', label_en: 'Book long-haul flights for July/August', done: 0 },
-        { id: 'chk_4', label_it: 'Prenotare i lodge / permessi / rifugi principali', label_en: 'Reserve main lodges, permits, or mountain huts', done: 0 },
-        { id: 'chk_5', label_it: 'Verificare vaccini, assicurazione viaggio e visti', label_en: 'Confirm vaccines, travel insurance, and visas', done: 0 }
+        { id: 'jp_chk_1', label_it: 'Voli per tutti e 8 prenotati: 23 Lug AGP→NRT / 20 Ago KIX→AGP (rimborsabili)', label_en: 'Flights for all 8 booked: 23 Jul AGP→NRT / 20 Aug KIX→AGP (refundable)', done: 1 },
+        { id: 'jp_chk_2', label_it: 'Confermare tappe, notti per città e chi sale sul Monte Fuji', label_en: 'Finalize stops, nights per city & who climbs Mount Fuji', done: 0 },
+        { id: 'jp_chk_3', label_it: 'Controllare 6 mesi di validità su tutti gli 8 passaporti', label_en: 'Verify 6-month validity on all 8 passports', done: 0 },
+        { id: 'jp_chk_4', label_it: 'Prenotare alloggi per 8 (attenzione alla settimana di Obon a metà agosto!)', label_en: 'Book stays for 8 (extra early for mid-August Obon week!)', done: 0 },
+        { id: 'jp_chk_5', label_it: 'Bloccare rifugio all’8ª stazione e accesso sentiero Yoshida (Fuji)', label_en: 'Reserve Mount Fuji 8th-station hut & Yoshida trail pass', done: 0 },
+        { id: 'jp_chk_6', label_it: 'Prenotare posti Shinkansen per Obon (30 giorni prima), eSIM e Suica', label_en: 'Reserve Obon Shinkansen seats (30 days out), eSIMs & Suica', done: 0 }
       ]
+    },
+    'future-trips': {
+      meta: { status: 'brainstorming', winner_option_id: null },
+      votes: [
+        { option_id: 'safari', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'top' },
+        { option_id: 'peru', user_email: 'waol76@gmail.com', user_name: 'Salvo', rank: 'like' }
+      ],
+      ideas: [],
+      comments: [
+        {
+          id: 'fut_cmt1', option_id: 'general',
+          author_email: 'waol76@gmail.com', author_name: 'Salvo',
+          body: 'Japan 2027 is our active plan — use this space to pitch brand-new destinations for our future holidays and vote on where the extended family should head next!',
+          created_at: '2026-11-28'
+        }
+      ],
+      checklist: []
     }
   };
 
@@ -185,7 +211,7 @@
     try { localStorage.setItem(LS_PLANNER, JSON.stringify(store)); } catch {}
   }
 
-  async function loadPlanner(tripId = 'summer-2027') {
+  async function loadPlanner(tripId = 'japan-2027') {
     if (await probeApi()) {
       const r = await fetch(`/api/planner?trip=${encodeURIComponent(tripId)}`, { credentials: 'include' });
       if (r.ok) {
@@ -195,12 +221,14 @@
       }
     }
     const store = readLocalStore();
-    if (!store[tripId]) store[tripId] = JSON.parse(JSON.stringify(DEFAULT_PLANNER['summer-2027']));
+    if (!store[tripId]) {
+      store[tripId] = JSON.parse(JSON.stringify(DEFAULT_PLANNER[tripId] || DEFAULT_PLANNER['japan-2027']));
+    }
     return { live: false, tripId, ...store[tripId] };
   }
 
   async function mutatePlanner(payload) {
-    const tripId = payload.tripId || 'summer-2027';
+    const tripId = payload.tripId || 'japan-2027';
     if (await probeApi()) {
       const r = await fetch('/api/planner', {
         method: 'POST',
@@ -211,7 +239,7 @@
       return r.json();
     }
     const store = readLocalStore();
-    const state = store[tripId] || (store[tripId] = JSON.parse(JSON.stringify(DEFAULT_PLANNER['summer-2027'])));
+    const state = store[tripId] || (store[tripId] = JSON.parse(JSON.stringify(DEFAULT_PLANNER[tripId] || DEFAULT_PLANNER['japan-2027'])));
     const user = getLocalUser();
 
     if (payload.action === 'vote') {

@@ -150,18 +150,18 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
   .spotlight-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spotlight-rail .cctl{grid-column:span 2;justify-self:start}
 }
-@media (max-width:720px){
+@media (max-width:780px){
   :root{--topbar-h:60px}
   .brand__sub,.user-pill,.spotlight-tab__meta{display:none}
   .topbar__inner{padding:0 10px;gap:4px}
-  .brand{gap:6px}
-  .brand__text{font-size:.68rem;letter-spacing:.14em}
-  .topbar__nav{gap:2px}
-  .nav-pill{padding:5px 7px;font-size:.6rem;letter-spacing:.06em}
-  .topbar__right{gap:5px}
-  .invite-btn{padding:4px 8px;font-size:.58rem;letter-spacing:.06em}
+  .brand{gap:5px}
+  .brand__text{font-size:.66rem;letter-spacing:.12em}
+  .topbar__nav{gap:1px}
+  .nav-pill{padding:5px 6px;font-size:.58rem;letter-spacing:.05em}
+  .topbar__right{gap:4px}
+  .invite-btn{padding:4px 7px;font-size:.56rem;letter-spacing:.05em}
   .lang{padding:2px}
-  .lang button{padding:4px 6px;font-size:.58rem}
+  .lang button{padding:4px 6px;font-size:.56rem}
   .archive-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -174,6 +174,7 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
     <nav class="topbar__nav" aria-label="Primary">
       <a class="nav-pill" href="/" data-t="navHome">Home</a>
       <a class="nav-pill" href="/planner/" data-t="navPlanner">Planner</a>
+      <a class="nav-pill" href="/next/" data-t="navNext">Prossime Mete</a>
       <a class="nav-pill on" href="/viaggi/" data-t="navJournals">Diari</a>
     </nav>
     <div class="topbar__right">
@@ -318,7 +319,7 @@ const TRIPS = [
 const UI = {
   it: {
     pageTitle: "SALBER — Diario di Viaggio", sub: "Casa dei Viaggi",
-    navHome: "Home", navPlanner: "Planner", navJournals: "Diari", invite: "Invita",
+    navHome: "Home", navPlanner: "Planner", navNext: "Prossime Mete", navJournals: "Diari", invite: "Invita",
     explore: "Apri il Diario", viewAtlas: "Vedi Atlante", read: "Leggi",
     archiveEye: "Collezione 2026 · Quattro Viaggi",
     archiveTitle: "I Diari di <em>Famiglia</em>",
@@ -331,7 +332,7 @@ const UI = {
   },
   en: {
     pageTitle: "SALBER — Travel Journal", sub: "Travel House",
-    navHome: "Home", navPlanner: "Planner", navJournals: "Journals", invite: "Invite",
+    navHome: "Home", navPlanner: "Planner", navNext: "Next Trips", navJournals: "Journals", invite: "Invite",
     explore: "Explore Journal", viewAtlas: "View Atlas", read: "Read Journal",
     archiveEye: "2026 Collection · Four Journeys",
     archiveTitle: "The Family <em>Journals</em>",

@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SALBER — Family Vacation Planner</title>
+<title>SALBER — Japan 2027 Planner</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Salber Family Vacation Planner — compare upcoming options, vote together, share ideas, and coordinate milestones.">
+<meta name="description" content="Salber Family Japan 2027 Planner — route map, stop-by-stop itinerary, experience polls, wishlist ideas, discussion, and prep checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/assets/family-app.js"></script>
 <style>
 :root{
   --bg:#F5F0E8;--bg-soft:#EDE6DA;--surface:#FAF7F2;--ink:#171614;--ink-muted:#655F56;
-  --obsidian:#0D0F0E;--brass:#B8824A;--brass-light:#D9A971;--slate:#2B5B6E;--sage:#2F6B4E;
+  --obsidian:#0D0F0E;--brass:#B8824A;--brass-light:#D9A971;--slate:#2B5B6E;--sage:#2F6B4E;--crimson:#9B3B2E;
   --line:rgba(23,22,20,.11);--ease:cubic-bezier(.22,1,.36,1);
   --font-serif:"Cormorant Garamond",Georgia,serif;
   --font-sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
@@ -28,57 +30,58 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 
 /* Shared Adaptive Topbar */
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);z-index:900;border-bottom:1px solid transparent;transition:background-color .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),backdrop-filter .35s var(--ease)}
-.topbar--hero{background:linear-gradient(180deg,rgba(13,15,14,.68) 0%,rgba(13,15,14,0) 100%);color:#FAF7F2}
+.topbar--hero{background:linear-gradient(180deg,rgba(13,15,14,.72) 0%,rgba(13,15,14,0) 100%);color:#FAF7F2}
 .topbar--solid{background:rgba(245,240,232,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);border-bottom-color:var(--line)}
-.topbar__inner{max-width:1400px;height:100%;margin:0 auto;padding:0 clamp(14px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.topbar__inner{max-width:1400px;height:100%;margin:0 auto;padding:0 clamp(14px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
 .brand__mark{width:9px;height:9px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(184,130,74,.25)}
 .brand__text{font-family:var(--font-mono);font-size:.78rem;font-weight:500;letter-spacing:.22em}
 .brand__sub{font-family:var(--font-serif);font-style:italic;font-size:1.05rem;opacity:.8;padding-left:10px;border-left:1px solid rgba(128,128,128,.35)}
-.topbar__nav{display:flex;align-items:center;gap:4px}
-.nav-pill{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;opacity:.78;transition:opacity .2s,background .2s}
+.topbar__nav{display:flex;align-items:center;gap:3px}
+.nav-pill{font-family:var(--font-mono);font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;padding:7px 12px;border-radius:999px;opacity:.78;white-space:nowrap;transition:opacity .2s,background .2s}
 .nav-pill:hover,.nav-pill.on{opacity:1}
 .topbar--hero .nav-pill.on{background:rgba(255,255,255,.18)}
 .topbar--solid .nav-pill.on{background:rgba(23,22,20,.08)}
 .topbar__right{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.invite-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,169,113,.6);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+.invite-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,169,113,.6);font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
 .invite-btn:hover{background:rgba(184,130,74,.2)}
 .topbar--solid .invite-btn{border-color:rgba(184,130,74,.55);color:var(--ink)}
-.user-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.24);font-family:var(--font-mono);font-size:.66rem;opacity:.9}
+.user-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);font-family:var(--font-mono);font-size:.65rem;opacity:.9}
 .topbar--solid .user-pill{border-color:var(--line)}
-.user-pill:hover{background:rgba(184,130,74,.16)}
 .lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(13,15,14,.36)}
 .topbar--solid .lang{border-color:var(--line);background:rgba(23,22,20,.05)}
-.lang button{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;padding:5px 9px;border-radius:999px;opacity:.76}
+.lang button{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;padding:5px 9px;border-radius:999px;opacity:.76}
 .lang button[aria-pressed="true"]{opacity:1;background:#FAF7F2;color:var(--obsidian)}
 .topbar--solid .lang button[aria-pressed="true"]{background:var(--ink);color:#FAF7F2}
 
-/* Hero */
-.hero{position:relative;padding-top:calc(var(--topbar-h) + 46px);padding-bottom:clamp(40px,6vw,64px);background:var(--obsidian);color:#FAF7F2;overflow:hidden}
-.hero__bg{position:absolute;inset:0;z-index:1;opacity:.32}
-.hero__bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
-.hero__scrim{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 78% 18%,rgba(184,130,74,.22) 0%,transparent 55%),linear-gradient(180deg,rgba(13,15,14,.55) 0%,rgba(13,15,14,.84) 65%,rgba(13,15,14,.98) 100%)}
+/* Hero with subtle Mount Fuji silhouette art */
+.hero{position:relative;padding-top:calc(var(--topbar-h) + 48px);padding-bottom:clamp(42px,6vw,68px);background:var(--obsidian);color:#FAF7F2;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.85}
+.hero__scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(13,15,14,.42) 0%,rgba(13,15,14,.62) 60%,rgba(13,15,14,.94) 100%)}
 .hero__inner{position:relative;z-index:4;max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;gap:22px}
-.hero__top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.status-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(184,130,74,.24);border:1px solid rgba(217,169,113,.55);color:#F7E5CE;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
-.status-pill i{width:7px;height:7px;border-radius:50%;background:var(--brass-light)}
-.status-pill.confirmed{background:rgba(47,107,78,.32);border-color:rgba(143,211,175,.55);color:#DFF4E7}
-.status-pill.confirmed i{background:#8FD3AF}
-.mode-badge{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid rgba(250,247,242,.22);color:rgba(250,247,242,.74)}
-.hero h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:.96;letter-spacing:-.02em;margin:0}
+.hero__top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(47,107,78,.32);border:1px solid rgba(143,211,175,.55);color:#DFF4E7;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.status-pill i{width:7px;height:7px;border-radius:50%;background:#8FD3AF}
+.flex-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(184,130,74,.22);border:1px solid rgba(217,169,113,.5);color:#F7E5CE;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.mode-badge{font-family:var(--font-mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid rgba(250,247,242,.22);color:rgba(250,247,242,.74)}
+.hero h1{font-family:var(--font-serif);font-weight:500;font-size:clamp(3rem,7vw,6.2rem);line-height:.94;letter-spacing:-.02em;margin:0}
 .hero h1 em{font-style:italic;color:#EFE5D5}
-.hero__lead{font-weight:300;font-size:clamp(.98rem,1.3vw,1.15rem);line-height:1.65;color:rgba(250,247,242,.85);max-width:62ch;margin:0}
-.hero__stats{display:flex;flex-wrap:wrap;gap:18px 40px;padding-top:20px;border-top:1px solid rgba(250,247,242,.18)}
-.hero__stats span{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,247,242,.66);margin-bottom:4px}
+.hero__lead{font-weight:300;font-size:clamp(.98rem,1.3vw,1.16rem);line-height:1.65;color:rgba(250,247,242,.88);max-width:64ch;margin:0}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:#FAF7F2;color:var(--obsidian);font-family:var(--font-mono);font-size:.7rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase}
+.btn-primary:hover{background:var(--brass-light)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(250,247,242,.34);color:#FAF7F2;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero__stats{display:flex;flex-wrap:wrap;gap:18px 40px;padding-top:20px;border-top:1px solid rgba(250,247,242,.2)}
+.hero__stats span{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,247,242,.68);margin-bottom:4px}
 .hero__stats b{font-family:var(--font-serif);font-size:1.55rem;font-weight:500}
-.admin-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:rgba(250,247,242,.08);border:1px solid rgba(217,169,113,.32)}
-.admin-bar__label{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#F7E5CE}
-.admin-bar__controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.admin-select{padding:7px 12px;border-radius:999px;border:1px solid rgba(250,247,242,.28);background:rgba(13,15,14,.7);color:#FAF7F2;font-family:var(--font-mono);font-size:.68rem}
-.btn-brass{padding:8px 15px;border-radius:999px;background:var(--brass);color:#FAF7F2;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
-.btn-brass:hover{background:var(--brass-light);color:var(--obsidian)}
-.btn-outline-light{padding:7px 13px;border-radius:999px;border:1px solid rgba(250,247,242,.3);color:#FAF7F2;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
-.btn-outline-light:hover{background:rgba(255,255,255,.12)}
+.flight-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.flight-strip{grid-template-columns:1fr}}
+.fcard{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:14px;background:rgba(250,247,242,.08);border:1px solid rgba(250,247,242,.18);backdrop-filter:blur(10px)}
+.fcard__leg{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-light);margin-bottom:3px}
+.fcard__route{font-family:var(--font-serif);font-size:1.4rem;font-weight:500;color:#FAF7F2}
+.fcard__meta{font-family:var(--font-mono);font-size:.64rem;color:rgba(250,247,242,.74);text-align:right;line-height:1.5}
 
 /* Sticky Subnav */
 .subnav{position:sticky;top:var(--topbar-h);z-index:700;background:rgba(245,240,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -98,72 +101,81 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .eyebrow{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
 .section-title{font-family:var(--font-serif);font-weight:500;font-size:clamp(2rem,4vw,3.3rem);line-height:1.02;letter-spacing:-.02em;margin:0}
 .section-title em{font-style:italic;font-weight:400}
-.section-sub{max-width:52ch;font-size:.94rem;line-height:1.62;color:var(--ink-muted);margin:0}
+.section-sub{max-width:54ch;font-size:.94rem;line-height:1.62;color:var(--ink-muted);margin:0}
 
-/* Confirmed Banner */
-.confirmed-banner{margin-bottom:28px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,#17241E 0%,#21362C 100%);color:#FAF7F2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.confirmed-banner small{display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#9FD9B9;margin-bottom:4px}
-.confirmed-banner strong{font-family:var(--font-serif);font-size:1.75rem;font-weight:500}
+/* Interactive Japan Route Map + Stop Panel */
+.atlas-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.95fr);gap:24px;align-items:stretch}
+@media(max-width:980px){.atlas-layout{grid-template-columns:1fr}}
+.map-frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#DCE5E6;min-height:460px;box-shadow:0 4px 20px rgba(15,14,12,.06)}
+#jp-map{width:100%;height:100%;min-height:460px}
+#jp-map.lmap--editorial .leaflet-tile-pane{filter:sepia(.14) saturate(.80) contrast(.97) brightness(1.01)}
+.map-switch{position:absolute;top:14px;right:14px;z-index:450;display:inline-flex;padding:3px;border-radius:999px;background:rgba(250,247,242,.92);border:1px solid var(--line)}
+.map-switch button{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;color:var(--ink-muted)}
+.map-switch button.on{background:var(--ink);color:#FAF7F2}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--obsidian);color:#FAF7F2;border:2px solid #FAF7F2;box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;place-items:center;font-family:var(--font-mono);font-size:.7rem;font-weight:500;transition:transform .25s var(--ease),background .25s}
+.pin.on{background:var(--brass);transform:scale(1.2);box-shadow:0 0 0 5px rgba(184,130,74,.28),0 8px 18px rgba(0,0,0,.35)}
+.leaflet-tooltip.plabel{background:var(--obsidian);color:#FAF7F2;border:1px solid rgba(250,247,242,.18);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:.68rem;white-space:nowrap}
+.leaflet-tooltip.plabel::before{display:none}
+.stop-panel{display:flex;flex-direction:column;gap:14px}
+.stop-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;flex:1;box-shadow:0 4px 20px rgba(15,14,12,.05)}
+.stop-card__meta{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.stop-card h3{font-family:var(--font-serif);font-size:2.1rem;font-weight:500;line-height:1.04;margin:0}
+.stop-card__lead{font-size:.94rem;line-height:1.62;color:var(--ink-muted);margin:0}
+.stop-card ul{margin:4px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.stop-card__tip{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55;color:var(--slate)}
+.stop-rail{display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stop-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted)}
+.stop-chip.on{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
 
-/* Contender Cards */
-.contenders-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-@media(max-width:1040px){.contenders-grid{grid-template-columns:1fr}}
-.ccard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 4px 22px rgba(15,14,12,.05);transition:border-color .25s,box-shadow .25s;scroll-margin-top:calc(var(--topbar-h) + 64px)}
-.ccard.is-winner{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass),0 18px 42px rgba(184,130,74,.14)}
-.ccard.is-dimmed{opacity:.76}
-.ccard__head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ccard__tag{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.ccard__score{font-family:var(--font-mono);font-size:.68rem;padding:4px 10px;border-radius:999px;background:var(--bg-soft);color:var(--ink)}
-.ccard h3{font-family:var(--font-serif);font-size:2.05rem;font-weight:500;line-height:1.04;margin:0}
-.ccard__route{font-family:var(--font-mono);font-size:.7rem;color:var(--slate);line-height:1.55;margin:0}
-.ccard__summary{font-size:.93rem;line-height:1.62;color:var(--ink-muted);margin:0}
-.ccard__facts{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.86rem}
-.ccard__fact{display:grid;grid-template-columns:108px 1fr;gap:10px;align-items:baseline}
-.ccard__fact span{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
-.ccard__fact b{font-weight:500;color:var(--ink);line-height:1.45}
+/* Stop-by-Stop Itinerary Cards */
+.legs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1024px){.legs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.legs-grid{grid-template-columns:1fr}}
+.leg-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.leg-card__top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.leg-card__num{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.leg-card__nights{font-family:var(--font-mono);font-size:.66rem;padding:3px 9px;border-radius:999px;background:var(--bg-soft);color:var(--ink-muted)}
+.leg-card h3{font-family:var(--font-serif);font-size:1.75rem;font-weight:500;line-height:1.06;margin:0}
+.leg-card__climate{font-family:var(--font-mono);font-size:.66rem;color:var(--slate)}
+.leg-card p{font-size:.89rem;line-height:1.6;color:var(--ink-muted);margin:0;flex:1}
+.leg-tags{display:flex;flex-wrap:wrap;gap:6px}
+.leg-tags span{font-family:var(--font-mono);font-size:.62rem;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink-muted)}
 
-/* Voting Widget */
-.vote-box{display:grid;gap:10px;margin-top:auto}
-.vote-label{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
-.vote-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.vbtn{padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-family:var(--font-mono);font-size:.67rem;letter-spacing:.04em;color:var(--ink);transition:all .2s;text-align:center}
+/* Japan Decisions & Module Polls */
+.polls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.polls-grid{grid-template-columns:1fr}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.pcard__top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pcard__tag{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.pcard__score{font-family:var(--font-mono);font-size:.66rem;padding:3px 9px;border-radius:999px;background:var(--bg-soft)}
+.pcard h3{font-family:var(--font-serif);font-size:1.65rem;font-weight:500;line-height:1.08;margin:0}
+.pcard p{font-size:.9rem;line-height:1.58;color:var(--ink-muted);margin:0}
+.vote-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.vbtn{padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-family:var(--font-mono);font-size:.65rem;color:var(--ink);transition:all .2s}
 .vbtn:hover{border-color:var(--brass)}
 .vbtn.on-top{background:var(--obsidian);color:#FAF7F2;border-color:var(--obsidian)}
 .vbtn.on-like{background:var(--slate);color:#FAF7F2;border-color:var(--slate)}
 .vbtn.on-maybe{background:var(--brass);color:#FAF7F2;border-color:var(--brass)}
-.voters{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
-.voter-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--bg-soft);font-family:var(--font-mono);font-size:.64rem;color:var(--ink)}
+.voters{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}
+.voter-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--bg-soft);font-family:var(--font-mono);font-size:.63rem;color:var(--ink)}
 .voter-chip--top{background:rgba(184,130,74,.2);color:#754C20}
-.voter-empty{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted);opacity:.75}
+.voter-empty{font-family:var(--font-mono);font-size:.64rem;color:var(--ink-muted);opacity:.75}
 
-/* Comparison Matrix */
-.matrix-wrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(15,14,12,.04)}
-.table-scroll{overflow-x:auto}
-table.matrix{width:100%;border-collapse:collapse;min-width:680px}
-table.matrix th,table.matrix td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.9rem;line-height:1.55}
-table.matrix thead th{background:var(--bg-soft);font-family:var(--font-serif);font-size:1.3rem;font-weight:500;color:var(--ink)}
-table.matrix thead th:first-child{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);vertical-align:middle}
-table.matrix tbody td:first-child{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);width:170px}
-table.matrix tbody tr:last-child td{border-bottom:0}
-.matrix-note{padding:16px 20px;background:var(--bg-soft);border-top:1px solid var(--line);font-size:.9rem;line-height:1.6;color:var(--ink-muted);margin:0}
-
-/* Filter Pills */
+/* Filter Pills & Ideas Board */
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.pill{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);transition:all .2s}
+.pill{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
 .pill:hover{border-color:var(--brass);color:var(--ink)}
 .pill.on{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
-
-/* Ideas Board */
-.ideas-layout{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);gap:28px;align-items:start}
-@media(max-width:960px){.ideas-layout{grid-template-columns:1fr}}
-.composer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:0 4px 18px rgba(15,14,12,.04)}
-.composer h3{font-family:var(--font-serif);font-size:1.65rem;font-weight:500;margin:0}
-.composer label{display:grid;gap:5px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.ideas-layout,.discuss-layout{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);gap:28px;align-items:start}
+@media(max-width:960px){.ideas-layout,.discuss-layout{grid-template-columns:1fr}}
+.composer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
+.composer h3{font-family:var(--font-serif);font-size:1.6rem;font-weight:500;margin:0}
+.composer label{display:grid;gap:5px;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
 .composer input,.composer select,.composer textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(23,22,20,.16);background:var(--bg);font:inherit;font-size:.9rem;color:var(--ink)}
-.composer textarea{resize:vertical;min-height:78px}
+.composer textarea{resize:vertical;min-height:76px}
 .composer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.composer-row{grid-template-columns:1fr}}
-.btn-dark{padding:11px 18px;border-radius:999px;background:var(--ink);color:#FAF7F2;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;justify-self:start;transition:background .2s}
+.btn-dark{padding:11px 18px;border-radius:999px;background:var(--ink);color:#FAF7F2;font-family:var(--font-mono);font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;justify-self:start}
 .btn-dark:hover{background:var(--brass)}
 
 .ideas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -172,71 +184,76 @@ table.matrix tbody tr:last-child td{border-bottom:0}
 .icard__top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .itag{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--bg-soft);color:var(--slate)}
 .icat{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
-.icard h4{font-family:var(--font-serif);font-size:1.45rem;font-weight:500;line-height:1.12;margin:0}
+.icard h4{font-family:var(--font-serif);font-size:1.42rem;font-weight:500;line-height:1.12;margin:0}
 .icard p{font-size:.88rem;line-height:1.58;color:var(--ink-muted);margin:0;flex:1}
-.icard__link{font-family:var(--font-mono);font-size:.68rem;color:var(--slate);text-decoration:underline;word-break:break-all}
-.icard__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted)}
-.upvote-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-family:var(--font-mono);font-size:.68rem;color:var(--ink);transition:all .2s}
+.icard__link{font-family:var(--font-mono);font-size:.66rem;color:var(--slate);text-decoration:underline;word-break:break-all}
+.icard__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.65rem;color:var(--ink-muted)}
+.upvote-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-family:var(--font-mono);font-size:.67rem;color:var(--ink)}
 .upvote-btn.on{background:rgba(184,130,74,.18);border-color:var(--brass);color:#754C20;font-weight:500}
-.del-btn{font-family:var(--font-mono);font-size:.64rem;color:#A13D2D;text-decoration:underline}
+.del-btn{font-family:var(--font-mono);font-size:.63rem;color:#A13D2D;text-decoration:underline}
 
-/* Discussion Thread */
-.discuss-layout{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.45fr);gap:28px;align-items:start}
-@media(max-width:960px){.discuss-layout{grid-template-columns:1fr}}
 .thread-list{display:grid;gap:12px}
 .cmt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:8px}
 .cmt__head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .cmt__who{display:inline-flex;align-items:center;gap:10px}
-.avatar{width:30px;height:30px;border-radius:50%;background:var(--obsidian);color:#FAF7F2;display:grid;place-items:center;font-family:var(--font-mono);font-size:.7rem;font-weight:500}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--obsidian);color:#FAF7F2;display:grid;place-items:center;font-family:var(--font-mono);font-size:.68rem;font-weight:500}
 .cmt__author{font-weight:600;font-size:.9rem}
-.cmt__date{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted)}
-.cmt__body{font-size:.94rem;line-height:1.62;color:var(--ink);margin:0;white-space:pre-wrap}
+.cmt__date{font-family:var(--font-mono);font-size:.65rem;color:var(--ink-muted)}
+.cmt__body{font-size:.93rem;line-height:1.62;color:var(--ink);margin:0;white-space:pre-wrap}
 
-/* Timeline & Checklist */
+/* Practical & Checklist */
+.prac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:40px}
+@media(max-width:1024px){.prac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.prac-grid{grid-template-columns:1fr}}
+.prac-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.prac-card h4{font-family:var(--font-serif);font-size:1.45rem;font-weight:500;margin:0}
+.prac-card ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.86rem;line-height:1.5;color:var(--ink-muted)}
+
 .prep-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:900px){.prep-layout{grid-template-columns:1fr}}
 .milestones{display:grid;border-left:2px solid rgba(184,130,74,.45);margin-left:8px}
 .mile{position:relative;padding:0 0 22px 22px}
 .mile:last-child{padding-bottom:0}
 .mile::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--brass)}
+.mile.done::before{background:var(--sage);border-color:var(--sage)}
 .mile.now::before{background:var(--brass)}
-.mile__when{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:3px}
-.mile strong{display:block;font-family:var(--font-serif);font-size:1.38rem;font-weight:500;margin-bottom:3px}
+.mile__when{font-family:var(--font-mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:3px}
+.mile.done .mile__when{color:var(--sage)}
+.mile strong{display:block;font-family:var(--font-serif);font-size:1.35rem;font-weight:500;margin-bottom:3px}
 .mile p{margin:0;font-size:.88rem;line-height:1.55;color:var(--ink-muted)}
 
 .check-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:16px}
 .prog{display:grid;gap:7px}
-.prog__meta{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.prog__meta{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
 .prog__bar{height:8px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
 .prog__fill{height:100%;background:var(--sage);border-radius:999px;transition:width .3s var(--ease)}
 .check-list{display:grid;gap:8px}
-.chk-item{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .2s}
+.chk-item{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .chk-item:hover{border-color:var(--brass)}
 .chk-item input{width:18px;height:18px;accent-color:var(--sage);margin-top:2px;cursor:pointer}
 .chk-item.done span{text-decoration:line-through;color:var(--ink-muted)}
-.chk-item span{font-size:.92rem;line-height:1.45}
-
+.chk-item span{font-size:.91rem;line-height:1.45}
 .empty-state{padding:28px;border-radius:16px;border:1px dashed rgba(23,22,20,.2);text-align:center;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-muted)}
 
 .site-footer{padding:34px clamp(20px,4vw,56px);border-top:1px solid var(--line);background:var(--bg)}
 .site-footer__inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .site-footer__title{font-family:var(--font-serif);font-size:1.3rem;font-weight:500;display:block}
 .site-footer__note{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;color:var(--ink-muted)}
-.section-link{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:3px}
+.section-link{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:3px}
 
-@media(max-width:720px){
+@media(max-width:780px){
   :root{--topbar-h:60px}
   .brand__sub,.user-pill{display:none}
   .topbar__inner{padding:0 10px;gap:4px}
-  .brand{gap:6px}
-  .brand__text{font-size:.68rem;letter-spacing:.14em}
-  .topbar__nav{gap:2px}
-  .nav-pill{padding:5px 7px;font-size:.6rem;letter-spacing:.06em}
-  .topbar__right{gap:5px}
-  .invite-btn{padding:4px 8px;font-size:.58rem;letter-spacing:.06em}
+  .brand{gap:5px}
+  .brand__text{font-size:.66rem;letter-spacing:.12em}
+  .topbar__nav{gap:1px}
+  .nav-pill{padding:5px 6px;font-size:.58rem;letter-spacing:.05em}
+  .topbar__right{gap:4px}
+  .invite-btn{padding:4px 7px;font-size:.56rem;letter-spacing:.05em}
   .lang{padding:2px}
-  .lang button{padding:4px 6px;font-size:.58rem}
-  .ccard__fact{grid-template-columns:1fr;gap:2px}
+  .lang button{padding:4px 6px;font-size:.56rem}
+  .map-frame,#jp-map{min-height:360px}
 }
 </style>
 </head>
@@ -247,6 +264,7 @@ table.matrix tbody tr:last-child td{border-bottom:0}
     <nav class="topbar__nav" aria-label="Primary">
       <a class="nav-pill" href="/" data-t="navHome">Home</a>
       <a class="nav-pill on" href="/planner/" data-t="navPlanner">Planner</a>
+      <a class="nav-pill" href="/next/" data-t="navNext">Prossime Mete</a>
       <a class="nav-pill" href="/viaggi/" data-t="navJournals">Diari</a>
     </nav>
     <div class="topbar__right">
@@ -261,106 +279,115 @@ table.matrix tbody tr:last-child td{border-bottom:0}
 </header>
 
 <section class="hero" id="hero">
-  <div class="hero__bg">
-    <img src="/viaggi/2026-07-provenza/foto/f106.webp" alt="Family horizon" fetchpriority="high">
-  </div>
+  <canvas id="fuji-sky" aria-hidden="true"></canvas>
   <div class="hero__scrim"></div>
   <div class="hero__inner">
     <div class="hero__top">
-      <div class="status-pill" id="status-pill"><i></i><span id="status-text"></span></div>
+      <div class="pill-group">
+        <div class="status-pill"><i></i><span data-t="statusActive">Piano Attivo · Estate 2027</span></div>
+        <div class="flex-pill" data-t="flightsBadge">✓ Voli Prenotati (Rimborsabili)</div>
+      </div>
       <span class="mode-badge" id="mode-badge" hidden></span>
     </div>
     <h1 id="hero-title"></h1>
     <p class="hero__lead" id="hero-lead"></p>
-
-    <div class="admin-bar" id="admin-bar" hidden>
-      <span class="admin-bar__label" data-t="adminControl">Controllo Admin · Decisione Finale</span>
-      <div class="admin-bar__controls">
-        <select class="admin-select" id="winner-select" aria-label="Select confirmed destination">
-          <option value="" data-t="optNone">Votazione aperta (nessun vincitore)</option>
-          <option value="safari">Kenya Safari &amp; Mare</option>
-          <option value="peru">Perù: Ande &amp; Amazzonia</option>
-          <option value="japan-china">Cina &amp; Giappone</option>
-        </select>
-        <button type="button" class="btn-brass" id="lock-winner-btn" data-t="saveDecision">Salva Decisione</button>
-        <button type="button" class="btn-outline-light" id="invite-hero-btn">+ <span data-t="inviteFamily">Invita Famiglia</span></button>
+    <div class="hero__actions">
+      <a class="btn-primary" href="#decisions" data-t="ctaPolls">Vota le Scelte Giappone →</a>
+      <a class="btn-ghost" href="/next/" data-t="ctaFuture">Idee &amp; Voti per Prossime Vacanze</a>
+    </div>
+    <div class="flight-strip">
+      <div class="fcard">
+        <div>
+          <div class="fcard__leg" data-t="flOut">Andata · Ven 23 Lug 2027</div>
+          <div class="fcard__route">09:55 AGP → 12:45 NRT <small style="font-family:var(--font-mono);font-size:.65rem;opacity:.75">+1</small></div>
+        </div>
+        <div class="fcard__meta">1 stop · 19h 50m<br>Economy Deluxe</div>
+      </div>
+      <div class="fcard">
+        <div>
+          <div class="fcard__leg" data-t="flRet">Ritorno · Ven 20 Ago 2027</div>
+          <div class="fcard__route">18:40 KIX → 08:20 AGP <small style="font-family:var(--font-mono);font-size:.65rem;opacity:.75">+1</small></div>
+        </div>
+        <div class="fcard__meta">1 stop · 20h 40m<br>Economy Deluxe</div>
       </div>
     </div>
-
     <div class="hero__stats">
-      <div><span data-t="stDates">Date</span><b id="st-dates">22 Lug – 12 Ago 2027</b></div>
+      <div><span data-t="stDates">In Giappone</span><b id="st-dates">24 Lug – 20 Ago 2027</b></div>
       <div><span data-t="stCountdown">Mancano</span><b id="st-days">—</b></div>
-      <div><span data-t="stCrew">Equipaggio</span><b data-t="stCrewVal">6 viaggiatori</b></div>
-      <div><span data-t="stLeader">In Testa Ora</span><b id="st-leader">—</b></div>
+      <div><span data-t="stCrew">Equipaggio</span><b data-t="stCrewVal">8 adulti · famiglia allargata</b></div>
+      <div><span data-t="stProgress">Checklist</span><b id="st-progress">1 / 6</b></div>
     </div>
   </div>
 </section>
 
-<nav class="subnav" aria-label="Planner sections">
+<nav class="subnav" aria-label="Japan Planner sections">
   <div class="subnav__inner">
     <div class="subnav__links">
-      <a href="#contenders" data-t="subContenders">Opzioni &amp; Voto</a>
-      <a href="#compare" data-t="subCompare">Confronto</a>
+      <a href="#route" data-t="subRoute">Mappa &amp; Tappe</a>
+      <a href="#decisions" data-t="subDecisions">Scelte Aperte</a>
       <a href="#ideas" data-t="subIdeas">Idee &amp; Desideri</a>
       <a href="#discussion" data-t="subDiscussion">Discussione</a>
-      <a href="#checklist" data-t="subChecklist">Scadenze &amp; Checklist</a>
+      <a href="#prep" data-t="subPrep">Pratico &amp; Checklist</a>
     </div>
     <div class="preview-switcher" id="preview-switcher" hidden>
       <span data-t="actingAs">Profilo:</span>
       <select id="profile-select" aria-label="Switch preview profile">
         <option value="Salvo|waol76@gmail.com|admin">Salvo (Admin)</option>
+        <option value="Mario|mario@salber.it|member">Mario</option>
+        <option value="Luna|luna@salber.it|member">Luna</option>
         <option value="Elena|elena@salber.it|member">Elena</option>
-        <option value="Leonardo|leo@salber.it|member">Leonardo</option>
       </select>
     </div>
   </div>
 </nav>
 
 <main>
-  <!-- 1. Contenders & Voting -->
-  <section class="section" id="contenders">
-    <div class="confirmed-banner" id="confirmed-banner" hidden>
-      <div>
-        <small data-t="confirmedLabel">Destinazione confermata per l’Estate 2027</small>
-        <strong id="confirmed-name"></strong>
-      </div>
-      <span style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85" data-t="confirmedSub">Usa idee e checklist qui sotto per organizzare i dettagli</span>
-    </div>
-
+  <!-- 1. Interactive Japan Route Map & Chapters -->
+  <section class="section" id="route">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-t="contEye">Fase 1 · Voto di Famiglia</p>
-        <h2 class="section-title" id="cont-title"></h2>
+        <p class="eyebrow" data-t="routeEye">01 · Itinerario di Bozza · 6 Tappe</p>
+        <h2 class="section-title" id="route-title"></h2>
       </div>
-      <p class="section-sub" data-t="contSub"></p>
+      <p class="section-sub" data-t="routeSub"></p>
     </div>
-    <div class="contenders-grid" id="contenders-grid"></div>
+
+    <div class="atlas-layout" style="margin-bottom:32px">
+      <div class="map-frame">
+        <div id="jp-map"></div>
+        <div class="map-switch">
+          <button type="button" class="on" data-ms="map" data-t="mapLbl">Mappa</button>
+          <button type="button" data-ms="sat">Satellite</button>
+        </div>
+      </div>
+      <div class="stop-panel">
+        <div class="stop-card" id="stop-card"></div>
+        <div class="stop-rail" id="stop-rail"></div>
+      </div>
+    </div>
+
+    <div class="legs-grid" id="legs-grid"></div>
   </section>
 
-  <!-- 2. Side-by-Side Comparison (ZERO prices) -->
+  <!-- 2. Open Japan Decisions (Family Poll on Japan-specific choices) -->
   <div class="band">
-    <section class="section" id="compare">
+    <section class="section" id="decisions">
       <div class="section-head">
         <div>
-          <p class="eyebrow" data-t="cmpEye">Fase 2 · Confronto Diretto</p>
-          <h2 class="section-title" id="cmp-title"></h2>
+          <p class="eyebrow" data-t="decEye">02 · Scelte da Decidere Insieme</p>
+          <h2 class="section-title" id="dec-title"></h2>
         </div>
-        <p class="section-sub" data-t="cmpSub"></p>
+        <p class="section-sub" data-t="decSub"></p>
       </div>
-      <div class="matrix-wrap">
-        <div class="table-scroll">
-          <table class="matrix" id="matrix-table"></table>
-        </div>
-        <p class="matrix-note" id="matrix-note"></p>
-      </div>
+      <div class="polls-grid" id="polls-grid"></div>
     </section>
   </div>
 
-  <!-- 3. Ideas & Wishlist Board -->
+  <!-- 3. Japan Ideas & Wishlist Board -->
   <section class="section" id="ideas">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-t="ideasEye">Fase 3 · Bacheca Condivisa</p>
+        <p class="eyebrow" data-t="ideasEye">03 · Bacheca Giappone</p>
         <h2 class="section-title" id="ideas-title"></h2>
       </div>
       <p class="section-sub" data-t="ideasSub"></p>
@@ -368,20 +395,15 @@ table.matrix tbody tr:last-child td{border-bottom:0}
     <div class="pills" id="idea-filters"></div>
     <div class="ideas-layout">
       <form class="composer" id="idea-form">
-        <h3 data-t="addIdeaHead">Proponi un’idea</h3>
+        <h3 data-t="addIdeaHead">Aggiungi un’idea per il Giappone</h3>
         <label>
           <span data-t="fldTitle">Titolo</span>
-          <input type="text" id="idea-title" required maxlength="120" placeholder="Es. Mongolfiera all'alba sul Mara">
+          <input type="text" id="idea-title" required maxlength="120">
         </label>
         <div class="composer-row">
           <label>
-            <span data-t="fldDest">Destinazione</span>
-            <select id="idea-opt">
-              <option value="safari">Kenya Safari</option>
-              <option value="peru">Perù</option>
-              <option value="japan-china">Cina &amp; Giappone</option>
-              <option value="general" data-t="optGeneral">Generale</option>
-            </select>
+            <span data-t="fldStop">Tappa</span>
+            <select id="idea-opt"></select>
           </label>
           <label>
             <span data-t="fldCat">Categoria</span>
@@ -389,13 +411,13 @@ table.matrix tbody tr:last-child td{border-bottom:0}
               <option value="experience" data-t="catExp">Esperienza</option>
               <option value="stay" data-t="catStay">Alloggio</option>
               <option value="food" data-t="catFood">Cibo</option>
-              <option value="practical" data-t="catPrac">Pratico</option>
+              <option value="practical" data-t="catPrac">Treni &amp; Pratico</option>
             </select>
           </label>
         </div>
         <label>
-          <span data-t="fldNote">Perché ti piace / dettagli</span>
-          <textarea id="idea-note" maxlength="500" placeholder="Aggiungi un consiglio o cosa vorresti fare..."></textarea>
+          <span data-t="fldNote">Dettagli / perché andarci</span>
+          <textarea id="idea-note" maxlength="500"></textarea>
         </label>
         <label>
           <span data-t="fldLink">Link (facoltativo)</span>
@@ -407,12 +429,12 @@ table.matrix tbody tr:last-child td{border-bottom:0}
     </div>
   </section>
 
-  <!-- 4. Family Discussion -->
+  <!-- 4. Family Planning Discussion -->
   <div class="band">
     <section class="section" id="discussion">
       <div class="section-head">
         <div>
-          <p class="eyebrow" data-t="discEye">Fase 4 · Parliamone Insieme</p>
+          <p class="eyebrow" data-t="discEye">04 · Parliamone Insieme</p>
           <h2 class="section-title" id="disc-title"></h2>
         </div>
         <p class="section-sub" data-t="discSub"></p>
@@ -420,19 +442,14 @@ table.matrix tbody tr:last-child td{border-bottom:0}
       <div class="pills" id="comment-filters"></div>
       <div class="discuss-layout">
         <form class="composer" id="comment-form">
-          <h3 data-t="addNoteHead">Lascia un messaggio</h3>
+          <h3 data-t="addNoteHead">Lascia una nota</h3>
           <label>
-            <span data-t="fldTopic">Argomento</span>
-            <select id="comment-opt">
-              <option value="general" data-t="optGeneral">Generale</option>
-              <option value="safari">Kenya Safari</option>
-              <option value="peru">Perù</option>
-              <option value="japan-china">Cina &amp; Giappone</option>
-            </select>
+            <span data-t="fldStop">Tappa</span>
+            <select id="comment-opt"></select>
           </label>
           <label>
             <span data-t="fldMsg">Messaggio</span>
-            <textarea id="comment-body" required maxlength="800" placeholder="Scrivi dubbi, preferenze di date o proposte per la famiglia..."></textarea>
+            <textarea id="comment-body" required maxlength="800"></textarea>
           </label>
           <button type="submit" class="btn-dark" data-t="submitComment">Pubblica nota →</button>
         </form>
@@ -441,22 +458,25 @@ table.matrix tbody tr:last-child td{border-bottom:0}
     </section>
   </div>
 
-  <!-- 5. Milestones & Shared Checklist -->
-  <section class="section" id="checklist">
+  <!-- 5. Practical Summer Notes, Milestones & Checklist -->
+  <section class="section" id="prep">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-t="prepEye">Fase 5 · Tempistiche &amp; Azioni</p>
+        <p class="eyebrow" data-t="prepEye">05 · Estate in Giappone · Pratico &amp; Checklist</p>
         <h2 class="section-title" id="prep-title"></h2>
       </div>
       <p class="section-sub" data-t="prepSub"></p>
     </div>
+
+    <div class="prac-grid" id="prac-grid"></div>
+
     <div class="prep-layout">
       <div class="milestones" id="milestones-list"></div>
       <div class="check-card">
         <div class="prog">
           <div class="prog__meta">
-            <span data-t="chkHeading">Checklist Condivisa di Famiglia</span>
-            <span id="chk-count">0 / 5</span>
+            <span data-t="chkHeading">Checklist Condivisa · Giappone 2027</span>
+            <span id="chk-count">0 / 6</span>
           </div>
           <div class="prog__bar"><div class="prog__fill" id="chk-fill" style="width:0%"></div></div>
         </div>
@@ -470,229 +490,317 @@ table.matrix tbody tr:last-child td{border-bottom:0}
   <div class="site-footer__inner">
     <div>
       <span class="site-footer__title">Salber Family Travel House</span>
-      <span class="site-footer__note" data-t="footerNote">Archivio privato di famiglia · Pianificazione e diari di viaggio</span>
+      <span class="site-footer__note" data-t="footerNote">Giappone · Estate 2027 · Pianificazione di famiglia</span>
     </div>
-    <a class="section-link" href="/viaggi/" data-t="browseJournals">Sfoglia i diari 2026 →</a>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a class="section-link" href="/next/" data-t="footerNext">Prossime Mete &amp; Voti →</a>
+      <a class="section-link" href="/viaggi/" data-t="browseJournals">Diari 2026 →</a>
+    </div>
   </div>
 </footer>
 
 <script>
-const TRIP_ID = 'summer-2027';
+const TRIP_ID = 'japan-2027';
 
-const OPTIONS = [
+const STOPS = [
   {
-    id: 'safari',
-    short: { it: 'Kenya Safari', en: 'Kenya Safari' },
-    tag: { it: 'Opzione 1 · Africa', en: 'Option 1 · Africa' },
-    title: { it: 'Safari in Kenya e Mare', en: 'Kenya Safari & Indian Ocean' },
-    route: 'Nairobi · Masai Mara · Naivasha · Amboseli · Diani / Zanzibar',
+    id: 'tokyo', n: '01', coords: [35.68, 139.76],
+    name: { it: 'Tokyo & Nikko / Kamakura', en: 'Tokyo & Nikko / Kamakura' },
+    nights: { it: '24 – 30 Lug · 6 notti', en: '24 – 30 Jul · 6 nights' },
+    climate: { it: '25–33 °C · Estivo & vibrante', en: '25–33 °C · Warm & electric' },
     summary: {
-      it: 'La Grande Migrazione nelle settimane in cui accade, un Land Cruiser privato per dieci giorni tra savana e parchi, poi relax in una villa sull’Oceano Indiano.',
-      en: 'The Great Migration in its peak weeks, ten days in a private Land Cruiser across the Mara and Amboseli, followed by a laid-back villa on the Indian Ocean.'
+      it: 'Arrivo a Narita alle 12:45 e sei notti per godersi Tokyo senza fretta in otto: Shibuya, Harajuku, Akihabara, Asakusa all’alba, teamLab, più una gita in giornata a Nikko o Kamakura.',
+      en: 'Land at Narita at 12:45 and settle into six unhurried nights for all eight: Shibuya, Harajuku, Akihabara, dawn Asakusa, teamLab, plus a day trip to Nikko or Kamakura.'
     },
-    moment: { it: 'Gli gnu che attraversano il fiume Mara', en: 'Wildebeest crossing the Mara River' },
-    season: { it: 'Luglio/Agosto: stagione perfetta nel Mara', en: 'Jul/Aug: peak migration & dry season' },
-    pace: { it: 'Jeep privata, bici a Hell’s Gate, mare caldo', en: 'Private 4x4, cycling Hell’s Gate, warm ocean' },
-    bookFirst: { it: 'Campi del Masai Mara entro dicembre', en: 'Masai Mara camps by December' }
+    highlights: {
+      it: ['Shibuya Crossing, Harajuku e sale giochi di Akihabara', 'Asakusa al mattino presto + sushi al mercato di Tsukiji', 'teamLab + karaoke privato per 8 + partita di baseball al Tokyo Dome'],
+      en: ['Shibuya Crossing, Harajuku & Akihabara arcades', 'Early Asakusa + sushi at Tsukiji outer market', 'teamLab + private karaoke for 8 + baseball at Tokyo Dome']
+    },
+    tip: {
+      it: 'In otto adulti ci si può dividere per interessi durante il giorno e ritrovarsi a cena; ottime basi Shinjuku, Shibuya o Ueno.',
+      en: 'With 8 adults it’s easy to split up by interests by day and reunite for dinner; Shinjuku, Shibuya, or Ueno make ideal hubs.'
+    },
+    tags: ['Narita', 'Shibuya', 'teamLab', 'Nikko', 'Akihabara']
   },
   {
-    id: 'peru',
-    short: { it: 'Perù', en: 'Peru' },
-    tag: { it: 'Opzione 2 · Ande & Amazzonia', en: 'Option 2 · Andes & Amazon' },
-    title: { it: 'Perù, Ande e Amazzonia', en: 'Peru: Andes to Amazon' },
-    route: { it: 'Lima · Valle Sacra · Salkantay & Machu Picchu · Tambopata · Colca', en: 'Lima · Sacred Valley · Salkantay & Machu Picchu · Tambopata · Colca' },
+    id: 'fuji', n: '02', coords: [35.36, 138.73],
+    name: { it: 'Monte Fuji & Kawaguchiko', en: 'Mount Fuji & Kawaguchiko' },
+    nights: { it: '30 Lug – 2 Ago · 3 notti', en: '30 Jul – 2 Aug · 3 nights' },
+    climate: { it: '3–5 °C in vetta · 24 °C al lago', en: '3–5 °C summit · 24 °C lakeside' },
     summary: {
-      it: 'Cinque giorni a piedi fino a Machu Picchu all’alba, tre notti nella foresta amazzonica, i condor del Colca e la cucina di Lima. Il viaggio più attivo e più vario.',
-      en: 'Five days trekking into Machu Picchu at sunrise, three nights deep in the Amazon rainforest, Colca Canyon condors, and Lima’s food scene. The most active and varied journey.'
+      it: 'Fine luglio è piena stagione del Fuji. Chi vuole salire dorme nel rifugio all’8ª stazione per l’alba a 3.776 m; gli altri si godono i laghi, i battelli e gli onsen con vista sul vulcano.',
+      en: 'Late July is prime Mount Fuji climbing season. Climbers overnight at an 8th-station hut for sunrise at 3,776m while everyone else enjoys lakes, boats, and volcano-view onsen.'
     },
-    moment: { it: 'Machu Picchu alle 6:00 dopo 5 giorni a piedi', en: 'Machu Picchu at 6 AM after 5 days trekking' },
-    season: { it: 'Luglio: stagione secca sulle Ande, notti fredde', en: 'July: crisp Andean dry season, cool nights' },
-    pace: { it: 'Trekking, quota, canyon e foresta tropicale', en: 'Trekking, altitude, canyon & rainforest' },
-    bookFirst: { it: 'Permessi trekking e ingressi Machu Picchu', en: 'Trekking permits & Machu Picchu tickets' }
+    highlights: {
+      it: ['Notte in rifugio alpino e alba dalla vetta (3.776 m)', 'Giornata di recupero totale in ryokan con onsen a Kawaguchiko', 'Piena flessibilità per dividere scalatori e relax sul lago'],
+      en: ['Mountain hut overnight & sunrise atop Japan (3,776m)', 'Full recovery day in a lakeside Kawaguchiko onsen ryokan', 'Easy split between summit climbers & lakeside explorers']
+    },
+    tip: {
+      it: 'Il sentiero Yoshida ha accesso a numero chiuso: prenotare rifugio e pass appena aprono in primavera.',
+      en: 'The Yoshida Trail is capped daily: book the mountain hut and entry permit as soon as spring reservations open.'
+    },
+    tags: ['3.776 m', 'Alba', 'Onsen', 'Kawaguchiko']
   },
   {
-    id: 'japan-china',
-    short: { it: 'Cina & Giappone', en: 'China & Japan' },
-    tag: { it: 'Opzione 3 · Oriente', en: 'Option 3 · East Asia' },
-    title: { it: 'Cina e Giappone', en: 'China & Japan' },
-    route: { it: 'Pechino · Xi’an · Chengdu · Shanghai · Tokyo · Monte Fuji · Kyoto', en: 'Beijing · Xi’an · Chengdu · Shanghai · Tokyo · Mount Fuji · Kyoto' },
+    id: 'alps', n: '03', coords: [36.14, 137.25],
+    name: { it: 'Alpi Giapponesi · Takayama', en: 'Japanese Alps · Takayama' },
+    nights: { it: '2 – 6 Ago · 4 notti', en: '2 – 6 Aug · 4 nights' },
+    climate: { it: '12–23 °C · Fresco di montagna', en: '12–23 °C · Cool alpine air' },
     summary: {
-      it: 'La Grande Muraglia, i guerrieri di terracotta e i panda di Chengdu, poi Tokyo, l’alba dalla cima del Monte Fuji e i templi silenziosi di Kyoto.',
-      en: 'The Great Wall, Terracotta Warriors and Chengdu pandas, followed by electric Tokyo, sunrise from Mount Fuji’s summit, and Kyoto’s timeless temples.'
+      it: 'Quattro notti al fresco nel cuore montano del Giappone: le strade Edo di Takayama, la valle glaciale di Kamikochi (1.500 m), Shirakawa-go e le risaie di Hida in e-bike.',
+      en: 'Four cool-air nights in Japan’s alpine heart: Takayama’s Edo wooden lanes, Kamikochi’s 1,500m turquoise valley, Shirakawa-go, and e-biking Hida rice fields.'
     },
-    moment: { it: 'L’alba dalla cima del Monte Fuji dopo una notte in rifugio', en: 'Sunrise atop Mount Fuji after a night in a mountain hut' },
-    season: { it: 'Luglio: stagione aperta del Fuji, caldo umido in città', en: 'July: Mount Fuji climbing season, hot & humid cities' },
-    pace: { it: 'Treni veloci, città vibranti e salita a 3.776 m', en: 'Bullet trains, vibrant megacities & 3,776m climb' },
-    bookFirst: { it: 'Voli intercontinentali e rifugio sul Fuji', en: 'Long-haul flights & Mount Fuji hut' }
+    highlights: {
+      it: ['Sentiero pianeggiante lungo il fiume turchese a Kamikochi', 'Bici elettriche tra le risaie di Hida e manzo di Hida a cena', 'Villaggio storico di Shirakawa-go e mercati mattutini'],
+      en: ['Flat turquoise-river trail through Kamikochi valley', 'E-bikes through Hida rice paddies & Hida beef dinner', 'Shirakawa-go thatched village & morning markets']
+    },
+    tip: {
+      it: 'In 8 conviene spedire le valigie grandi da Tokyo a Kanazawa/Kyoto con Takkyubin e salire sulle Alpi leggeri.',
+      en: 'With 8 travelers, forward large suitcases from Tokyo to Kanazawa/Kyoto via Takkyubin and travel light in the Alps.'
+    },
+    tags: ['Takayama', 'Kamikochi', 'Shirakawa-go', 'E-bike']
+  },
+  {
+    id: 'kanazawa', n: '04', coords: [36.56, 136.65],
+    name: { it: 'Kanazawa', en: 'Kanazawa' },
+    nights: { it: '6 – 9 Ago · 3 notti', en: '6 – 9 Aug · 3 nights' },
+    climate: { it: '24–31 °C · Costa sul Mar del Giappone', en: '24–31 °C · Sea of Japan coast' },
+    summary: {
+      it: 'Eleganza autentica e ritmi umani: il giardino Kenroku-en, le case da tè di Higashi Chaya, i vicoli dei samurai di Nagamachi e il mercato del pesce Omicho.',
+      en: 'Refined craft and breathing room: Kenroku-en garden, Higashi Chaya teahouses, Nagamachi samurai lanes, and Omicho seafood market.'
+    },
+    highlights: {
+      it: ['Giardino Kenroku-en alle prime luci del mattino', 'Quartieri storici Higashi Chaya e Nagamachi', 'Pesce freschissimo al mercato Omicho e Museo del XXI Secolo'],
+      en: ['Kenroku-en garden in soft morning light', 'Higashi Chaya teahouses & Nagamachi samurai lanes', 'Fresh seafood at Omicho Market & 21st Century Museum']
+    },
+    tip: {
+      it: 'Collegata direttamente da Shirakawa-go in bus e poi verso Kyoto con treno espresso/Shinkansen.',
+      en: 'Direct scenic bus link from Shirakawa-go, then fast rail down to Kyoto.'
+    },
+    tags: ['Kenroku-en', 'Higashi Chaya', 'Omicho', 'Samurai']
+  },
+  {
+    id: 'kyoto', n: '05', coords: [35.01, 135.77],
+    name: { it: 'Kyoto & Nara (Obon!)', en: 'Kyoto & Nara (Obon!)' },
+    nights: { it: '9 – 16 Ago · 7 notti', en: '9 – 16 Aug · 7 nights' },
+    climate: { it: '26–35 °C · Alba, sera & fuochi del 16 Ago', en: '26–35 °C · Dawn, dusk & Aug 16 bonfires' },
+    summary: {
+      it: 'Una settimana intera nella capitale dei mille templi, proprio durante la settimana di Obon: Fushimi Inari alle 6, Arashiyama, Nara, cene sul fiume a Pontocho e i grandi falò di Gozan no Okuribi il 16 agosto!',
+      en: 'A full week in the ancient capital right through Obon: Fushimi Inari at 6 AM, Arashiyama, Nara, riverside Pontocho dinners, and the iconic Gozan no Okuribi mountain bonfires on August 16!'
+    },
+    highlights: {
+      it: ['Fushimi Inari all’alba (4 km di portali rossi senza folla)', 'Gozan no Okuribi la sera del 16 agosto: i falò giganti sulle montagne', 'Nara tra cervi e Grande Buddha + casa machiya per tutto il gruppo'],
+      en: ['Fushimi Inari at sunrise (4 km of torii gates without crowds)', 'Gozan no Okuribi on Aug 16: giant kanji bonfires on the hillsides', 'Nara deer & Great Buddha + machiya home base for all 8']
+    },
+    tip: {
+      it: 'Obon (13–16 agosto) è altissima stagione interna: bloccare la machiya/hotel per 8 a Kyoto con largo anticipo.',
+      en: 'Obon (Aug 13–16) is peak domestic holiday week: book Kyoto stays for 8 as early as possible.'
+    },
+    tags: ['Fushimi Inari', 'Gozan 16 Ago', 'Machiya', 'Nara']
+  },
+  {
+    id: 'osaka', n: '06', coords: [34.69, 135.50],
+    name: { it: 'Hiroshima, Miyajima & Osaka', en: 'Hiroshima, Miyajima & Osaka' },
+    nights: { it: '16 – 20 Ago · 4 notti', en: '16 – 20 Aug · 4 nights' },
+    climate: { it: '26–34 °C · Volo KIX 18:40', en: '26–34 °C · KIX flight 18:40' },
+    summary: {
+      it: 'Gran finale tra l’isola di Miyajima (il torii sull’acqua), Hiroshima e gli ultimi giorni a Osaka tra i neon e lo street food di Dotonbori, prima del rientro da Kansai il 20 agosto alle 18:40.',
+      en: 'Grand finale pairing Miyajima’s floating torii gate and Hiroshima with final Osaka nights in Dotonbori’s neon street-food maze, before flying home from KIX on Aug 20 at 18:40.'
+    },
+    highlights: {
+      it: ['Notte o gita a Hiroshima Peace Park e isola di Miyajima', 'Serata street food a Dotonbori: takoyaki, okonomiyaki e neon', 'Ultimo giorno rilassato a Osaka prima del volo serale delle 18:40 da KIX'],
+      en: ['Overnight or day trip to Hiroshima Peace Park & Miyajima Island', 'Dotonbori street-food crawl: takoyaki, okonomiyaki & neon', 'Relaxed final morning in Osaka before the 18:40 KIX flight']
+    },
+    tip: {
+      it: 'Prenotare i posti Shinkansen intorno a Obon esattamente 30 giorni prima tramite SmartEX.',
+      en: 'Reserve Obon-week Shinkansen seats for 8 right at the 30-day SmartEX opening window.'
+    },
+    tags: ['Miyajima', 'Hiroshima', 'Dotonbori', 'KIX']
   }
 ];
 
-const MATRIX_ROWS = [
+const DECISIONS = [
   {
-    label: { it: 'Il momento che resta', en: 'The moment that stays' },
-    safari: { it: 'Gli gnu che attraversano il fiume Mara', en: 'Wildebeest herds crossing the Mara River' },
-    peru: { it: 'Machu Picchu alle sei del mattino, dopo cinque giorni a piedi', en: 'Machu Picchu at 6:00 AM after five days on foot' },
-    jc: { it: 'L’alba dalla cima del Fuji, dopo una notte in rifugio', en: 'Sunrise from Mount Fuji’s summit after a night in a hut' }
+    id: 'mod-fuji',
+    tag: { it: 'Scelta 1 · Avventura', en: 'Choice 1 · Adventure' },
+    title: { it: 'Salire in vetta al Monte Fuji (notte in rifugio)', en: 'Summit Mount Fuji (mountain hut overnight)' },
+    desc: {
+      it: 'Chi se la sente sale con frontale fino all’alba a 3.776 m; chi preferisce relax resta sul lago Kawaguchiko tra onsen e vista sul vulcano.',
+      en: 'Whoever wants the climb hikes by headlamp for sunrise at 3,776m; anyone opting out enjoys Lake Kawaguchiko’s onsen and volcano views.'
+    }
   },
   {
-    label: { it: 'Ritmo & Fisico', en: 'Pace & Physical' },
-    safari: { it: 'In jeep nei parchi, bici a Hell’s Gate, kite e relax al mare', en: 'Game drives by 4x4, cycling Hell’s Gate, kitesurf & beach' },
-    peru: { it: 'Trekking, quota, canyon e foresta: il più attivo', en: 'Trekking, altitude, canyon & jungle: the most active' },
-    jc: { it: 'Tanto cammino urbano, treni ad alta velocità e una salita vera a 3.776 m', en: 'Heavy urban walking, bullet trains & a real 3,776m climb' }
+    id: 'mod-hiroshima',
+    tag: { it: 'Scelta 2 · Itinerario', en: 'Choice 2 · Route' },
+    title: { it: 'Aggiungere Hiroshima & Miyajima (1–2 notti)', en: 'Include Hiroshima & Miyajima Island (1–2 nights)' },
+    desc: {
+      it: 'Un’ora e mezza di Shinkansen da Osaka per il Parco della Pace e il tramonto davanti al grande torii rosso sull’acqua.',
+      en: 'Just 90 minutes by Shinkansen from Osaka for the Peace Memorial Park and sunset over the floating red torii gate.'
+    }
   },
   {
-    label: { it: 'Fauna', en: 'Wildlife' },
-    safari: { it: 'La migliore del pianeta per i grandi mammiferi', en: 'Unrivaled on Earth for iconic big-game wildlife' },
-    peru: { it: 'Ara, scimmie, caimani in Amazzonia e condor del Colca', en: 'Macaws, monkeys, caimans in the Amazon & Colca condors' },
-    jc: { it: 'I panda giganti di Chengdu e i cervi di Nara', en: 'Giant pandas in Chengdu & free-roaming deer in Nara' }
+    id: 'mod-machiya',
+    tag: { it: 'Scelta 3 · Alloggio', en: 'Choice 3 · Stay' },
+    title: { it: 'Machiya per 8 a Kyoto + 1 notte in Ryokan con onsen', en: 'Kyoto Machiya for 8 + 1 Onsen Ryokan night' },
+    desc: {
+      it: 'Alternare hotel comodi a Tokyo con una grande casa tradizionale (o due adiacenti) per tutti e 8 a Kyoto e un vero ryokan termale.',
+      en: 'Pair sleek station hotels in Tokyo with a spacious wooden Kyoto townhouse (or two next door) for all 8 and one classic hot-spring ryokan.'
+    }
   },
   {
-    label: { it: 'Mare', en: 'Sea & Beach' },
-    safari: { it: 'Diani o Zanzibar, acqua calda a 26 °C', en: 'Diani or Zanzibar, warm 26 °C Indian Ocean water' },
-    peru: { it: 'Nessuno: il Pacifico ad agosto è freddo', en: 'None: the Pacific coast is cool in August' },
-    jc: { it: 'Nessuno (viaggio urbano e alpino)', en: 'None (city, culture & alpine focus)' }
+    id: 'mod-usj',
+    tag: { it: 'Scelta 4 · Ragazzi & Divertimento', en: 'Choice 4 · Fun Day' },
+    title: { it: 'Giornata a Universal Studios Japan & Super Nintendo World', en: 'Day at Universal Studios Japan & Super Nintendo World' },
+    desc: {
+      it: 'Una giornata ad alta energia a Osaka (oppure DisneySea a Tokyo) per spezzare templi e musei.',
+      en: 'A high-energy theme park day in Osaka (or Tokyo DisneySea) to break up temples and sightseeing.'
+    }
+  }
+];
+
+const PRACTICAL = [
+  {
+    title: { it: 'Ritmo Estivo & Caldo', en: 'Summer Rhythm & Heat' },
+    items: {
+      it: ['Regola d’oro: fuori alle 7:00, musei/pranzo 12–16, di nuovo fuori la sera', '4 giorni al fresco tra Fuji e Alpi (12–23 °C) nel mezzo del viaggio', 'Tenere 1 giorno elastico a Tokyo o Kyoto in caso di tifone', 'In vetta al Fuji all’alba ci sono 3–5 °C: serve piumino leggero'],
+      en: ['Golden rule: start at 7 AM, indoor break/lunch 12–4 PM, explore at night', '4 cool mountain days in Fuji & the Alps (12–23 °C) mid-trip', 'Keep 1 flexible buffer day in Tokyo or Kyoto for summer weather', 'Mount Fuji summit at dawn is 3–5 °C: pack a light down layer']
+    }
   },
   {
-    label: { it: 'Cibo', en: 'Food' },
-    safari: { it: 'Buono, ma non il motivo principale del viaggio', en: 'Good, though not the headline reason to go' },
-    peru: { it: 'Una vera ragione per andare (Lima e cucina andina)', en: 'A genuine reason to go (Lima & Andean cuisine)' },
-    jc: { it: 'Una ragione per andare, due volte (Cina + Giappone)', en: 'A reason to go, twice over (China + Japan)' }
+    title: { it: 'Treni & Valigie Leggere', en: 'Bullet Trains & Luggage' },
+    items: {
+      it: ['Biglietti Shinkansen singoli (su questa rotta convengono rispetto al JR Pass)', 'Carta Suica su Apple Wallet/telefono per metro, bus e negozi', 'Takkyubin: spedizione valigie da hotel a hotel per viaggiare leggeri', 'Una valigia media a testa per salire agilmente sui treni'],
+      en: ['Point-to-point Shinkansen tickets (often simpler than a full JR Pass)', 'Add Suica to Apple Wallet / phone for subways, buses & konbini', 'Use Takkyubin luggage forwarding between hotels to travel hands-free', 'One medium bag each keeps train transfers effortless']
+    }
   },
   {
-    label: { it: 'Clima & Salute', en: 'Climate & Health' },
-    safari: { it: 'Stagione secca ideale; profilassi antimalarica consigliata', en: 'Ideal dry season; malaria prophylaxis recommended' },
-    peru: { it: 'Secco e limpido sulle Ande; acclimatazione a Cusco (3.400 m)', en: 'Clear dry Andes; acclimatization needed in Cusco (3,400m)' },
-    jc: { it: 'Caldo umido estivo intorno ai 35 °C, possibili piogge/tifoni', en: 'Hot humid summer (~35 °C) with possible summer typhoons' }
+    title: { it: 'Documenti & Telefono', en: 'Passports & Phone' },
+    items: {
+      it: ['Passaporto valido almeno 6 mesi — nessun visto per 90 giorni', 'eSIM Giappone attivata prima della partenza per tutti', 'Carte accettate quasi ovunque + un po’ di contanti per templi e ramen', 'Assicurazione medica con copertura ritardi meteo'],
+      en: ['Passports valid 6+ months — visa-free up to 90 days', 'Activate Japan eSIMs before departure for everyone', 'Cards work almost everywhere + cash for temples & small ramen shops', 'Travel insurance covering weather delays']
+    }
   },
   {
-    label: { it: 'Da prenotare subito', en: 'Book first' },
-    safari: { it: 'Campi del Masai Mara entro dicembre', en: 'Masai Mara tented camps by December' },
-    peru: { it: 'Permessi trekking in autunno; ingressi Machu Picchu a marzo', en: 'Trekking permits in autumn; Machu Picchu slots in March' },
-    jc: { it: 'Voli multi-tratta entro dicembre; rifugio del Fuji in primavera', en: 'Open-jaw flights by December; Fuji mountain hut in spring' }
-  },
-  {
-    label: { it: 'Per i ragazzi', en: 'For teens & young adults' },
-    safari: { it: 'Il safari può stancare dal giorno 8; il mare finale lo bilancia', en: 'Safari can feel repetitive after day 8; beach finale fixes it' },
-    peru: { it: 'Difficile annoiarsi: ogni 3 giorni cambia completamente mondo', en: 'Impossible to get bored: a new world every 3 days' },
-    jc: { it: 'Tokyo da sola vale il viaggio; i templi vanno dosati bene', en: 'Tokyo alone is unforgettable; pace the temples well' }
+    title: { it: 'Quattro Parole Utili', en: 'Four Handy Phrases' },
+    items: {
+      it: ['Konnichiwa — buongiorno', 'Arigatō gozaimasu — grazie mille', 'Sumimasen — scusi / permesso', 'Oishii! — buonissimo!'],
+      en: ['Konnichiwa — hello / good afternoon', 'Arigatō gozaimasu — thank you very much', 'Sumimasen — excuse me / pardon', 'Oishii! — delicious!']
+    }
   }
 ];
 
 const MILESTONES = [
   {
+    done: true,
+    when: { it: 'Fatto · Nov 2026', en: 'Done · Nov 2026' },
+    title: { it: 'Voli per 8 prenotati: 23 Lug AGP→NRT · 20 Ago KIX→AGP', en: 'Flights for 8 booked: 23 Jul AGP→NRT · 20 Aug KIX→AGP' },
+    desc: { it: 'Tariffa Economy Deluxe rimborsabile per tutta la famiglia allargata: 27 notti in Giappone da disegnare insieme.', en: 'Refundable Economy Deluxe fares for all 8 extended family members: 27 full nights in Japan to shape together.' }
+  },
+  {
     now: true,
-    when: { it: 'Adesso · Nov / Dic', en: 'Now · Nov / Dec' },
-    title: { it: 'Voto di famiglia e scelta definitiva', en: 'Family vote & final decision' },
-    desc: { it: 'Tutti votano la meta preferita e aggiungono i propri desideri. Poi Salvo conferma la destinazione vincitrice.', en: 'Everyone casts their Top Pick and drops must-do ideas. Salvo locks the winning destination.' }
+    when: { it: 'Dic 2026 – Gen 2027', en: 'Dec 2026 – Jan 2027' },
+    title: { it: 'Definire tappe, notti e scelte aperte', en: 'Finalize route, nights & open polls' },
+    desc: { it: 'Decidere insieme salita al Fuji, Hiroshima/Miyajima, USJ e raccogliere le idee di tutti e 8.', en: 'Align all 8 travelers on the Fuji climb, Hiroshima/Miyajima, USJ, and everyone’s top wish-list ideas.' }
   },
   {
-    when: { it: 'Dicembre 2026', en: 'December 2026' },
-    title: { it: 'Passaporti e voli intercontinentali', en: 'Passports & long-haul flights' },
-    desc: { it: 'Controllare 6 mesi di validità residua su tutti i passaporti e bloccare i voli estivi con largo anticipo.', en: 'Verify 6-month validity on all 6 passports and lock in summer intercontinental flights early.' }
+    when: { it: 'Febbraio 2027', en: 'February 2027' },
+    title: { it: 'Prenotare hotel, machiya e ryokan per 8 (specie Obon!)', en: 'Book stays for 8 — extra early for Obon week!' },
+    desc: { it: 'Sistemazioni per 8 persone durante la settimana di Obon (13–16 ago) a Kyoto/Osaka vanno bloccate per prime.', en: 'Eight-person stays in Kyoto/Osaka during Obon week (Aug 13–16) sell out earliest.' }
   },
   {
-    when: { it: 'Gennaio – Marzo 2027', en: 'January – March 2027' },
-    title: { it: 'Lodge, permessi e tappe a numero chiuso', en: 'Lodges, permits & limited-entry slots' },
-    desc: { it: 'Prenotare campi del Mara, permessi Salkantay/Machu Picchu oppure rifugio del Monte Fuji e ryokan.', en: 'Reserve Mara camps, Salkantay/Machu Picchu permits, or Mount Fuji mountain hut and ryokans.' }
+    when: { it: 'Aprile – Maggio 2027', en: 'April – May 2027' },
+    title: { it: 'Rifugio e pass del Monte Fuji + biglietti teamLab/USJ', en: 'Mount Fuji hut & permit + teamLab / USJ tickets' },
+    desc: { it: 'Le prenotazioni dei rifugi sull’8ª stazione aprono in primavera e si riempiono subito.', en: '8th-station huts and Yoshida Trail passes open in spring and fill fast.' }
   },
   {
-    when: { it: 'Maggio 2027', en: 'May 2027' },
-    title: { it: 'Visti, vaccini e assicurazione viaggio', en: 'Visas, health prep & travel insurance' },
-    desc: { it: 'Completare eventuali eTA/visti, visita al centro vaccinazioni e polizza medica di famiglia.', en: 'Finalize any eTA/visas, travel clinic checkup, and comprehensive family medical coverage.' }
-  },
-  {
-    when: { it: '22 Luglio 2027', en: '22 July 2027' },
-    title: { it: 'Si parte!', en: 'Departure Day!' },
-    desc: { it: 'Tre settimane insieme per scrivere il prossimo grande diario di famiglia su salber.it.', en: 'Three weeks together to create the next flagship journal on salber.it.' }
+    when: { it: '23 Luglio 2027', en: '23 July 2027' },
+    title: { it: 'Decollo da Málaga (09:55 AGP → Narita)!', en: 'Takeoff from Málaga (09:55 AGP → Narita)!' },
+    desc: { it: 'Quattro settimane indimenticabili insieme tra Tokyo, Fuji, Alpi Giapponesi, Kanazawa, Kyoto, Miyajima e Osaka.', en: 'Four unforgettable weeks together across Tokyo, Mount Fuji, the Japanese Alps, Kanazawa, Kyoto, Miyajima & Osaka.' }
   }
 ];
 
 const UI = {
   it: {
-    brandSub: 'Casa dei Viaggi', navHome: 'Home', navPlanner: 'Planner', navJournals: 'Diari', invite: 'Invita',
-    statusOpen: 'Votazione Aperta · Estate 2027', statusLocked: 'Destinazione Confermata · Estate 2027',
-    heroTitle: 'La Sala <em>Decisioni</em>',
-    heroLead: 'Confrontiamo le tre grandi mete per l’Estate 2027, votiamo la nostra preferita, raccogliamo idee e discutiamo i dettagli insieme.',
-    adminControl: 'Controllo Admin · Decisione Finale', optNone: 'Votazione aperta (nessun vincitore)',
-    saveDecision: 'Salva Decisione', inviteFamily: 'Invita Famiglia',
-    stDates: 'Date', stCountdown: 'Mancano', stCrew: 'Equipaggio', stCrewVal: '6 viaggiatori', stLeader: 'In Testa Ora',
-    subContenders: 'Opzioni & Voto', subCompare: 'Confronto', subIdeas: 'Idee & Desideri', subDiscussion: 'Discussione', subChecklist: 'Scadenze & Checklist',
-    actingAs: 'Profilo:', daysWord: 'giorni',
-    confirmedLabel: 'Destinazione confermata per l’Estate 2027', confirmedSub: 'Usa idee, discussione e checklist qui sotto per organizzare ogni dettaglio',
-    contEye: 'Fase 1 · Voto di Famiglia', contTitle: 'Tre grandi viaggi sul <em>tavolo</em>',
-    contSub: 'Ogni membro della famiglia può scegliere una sola ★ Top Pick (e mettere 👍 Mi piace o 🤔 Forse alle altre). I voti si aggiornano in tempo reale.',
-    cmpEye: 'Fase 2 · Confronto Diretto', cmpTitle: 'Africa, Ande o <em>Oriente</em>',
-    cmpSub: 'Stesse date, tre mondi completamente diversi: confrontiamo ritmo, natura, cibo, clima e cosa prenotare per primo.',
-    matrixNote: 'La sintesi onesta: il Perù è la vacanza più varia e più attiva; il Kenya è un’esperienza irripetibile proprio nel mese perfetto per la Grande Migrazione; Cina e Giappone offrono le città e la cucina più ricche, ma con il caldo umido di luglio.',
-    ideasEye: 'Fase 3 · Bacheca Condivisa', ideasTitle: 'Idee & <em>Desideri</em>',
-    ideasSub: 'Hai visto un ristorante, un trekking, un hotel o un’esperienza imperdibile? Aggiungila qui e vota con il cuore le proposte degli altri.',
-    addIdeaHead: 'Proponi un’idea', fldTitle: 'Titolo', fldDest: 'Destinazione', fldCat: 'Categoria', fldNote: 'Perché ti piace / dettagli', fldLink: 'Link (facoltativo)',
-    optGeneral: 'Generale', catExp: 'Esperienza', catStay: 'Alloggio', catFood: 'Cibo', catPrac: 'Pratico', submitIdea: 'Aggiungi alla bacheca →',
-    discEye: 'Fase 4 · Parliamone Insieme', discTitle: 'Note di <em>Famiglia</em>',
-    discSub: 'Un filo diretto per domande, dubbi su date, preferenze di ritmo o proposte da condividere con tutti.',
-    addNoteHead: 'Lascia un messaggio', fldTopic: 'Argomento', fldMsg: 'Messaggio', submitComment: 'Pubblica nota →',
-    prepEye: 'Fase 5 · Tempistiche & Azioni', prepTitle: 'Scadenze & <em>Checklist</em>',
-    prepSub: 'Le tappe chiave da qui alla partenza del 22 luglio 2027 e la lista condivisa delle cose da fare.',
-    chkHeading: 'Checklist Condivisa di Famiglia', footerNote: 'Archivio privato di famiglia · Pianificazione e diari di viaggio', browseJournals: 'Sfoglia i diari 2026 →',
-    momentLbl: 'Il momento', seasonLbl: 'Stagione', paceLbl: 'Ritmo', bookLbl: 'Prenota prima',
-    yourVote: 'Il tuo voto', btnTop: '★ Top Pick', btnLike: '👍 Mi piace', btnMaybe: '🤔 Forse',
-    noVotes: 'Nessun voto ancora — rompi il ghiaccio!', votesUnit: 'punti', allFilter: 'Tutti',
-    emptyIdeas: 'Nessuna idea in questa categoria. Aggiungi la prima qui a fianco!',
-    emptyComments: 'Nessun messaggio in questo filtro. Inizia la conversazione!',
-    deleteLbl: 'Elimina', tieLabel: 'Parità', modeLive: 'Sincronizzato live (Cloudflare D1)', modePreview: 'Anteprima locale (salvato nel browser)',
-    confirmBtn: 'Conferma questa meta', confirmedBadge: '✓ Confermata'
+    brandSub: 'Casa dei Viaggi', navHome: 'Home', navPlanner: 'Planner', navNext: 'Prossime Mete', navJournals: 'Diari', invite: 'Invita',
+    statusActive: 'Piano Attivo · Estate 2027', flightsBadge: '✓ Voli per 8 Prenotati (Rimborsabili)',
+    flOut: 'Andata · Ven 23 Lug 2027', flRet: 'Ritorno · Ven 20 Ago 2027',
+    heroTitle: 'Giappone <em>2027</em>',
+    heroLead: 'I voli rimborsabili per tutti e 8 (famiglia allargata, con la fidanzata di Mario e il fidanzato di Luna!) sono prenotati: 27 notti da Narita a Osaka Kansai da progettare insieme.',
+    ctaPolls: 'Vota le Scelte Giappone →', ctaFuture: 'Voti & Idee per Prossime Vacanze',
+    stDates: 'In Giappone', stCountdown: 'Mancano', stCrew: 'Equipaggio', stCrewVal: '8 adulti · 27 notti', stProgress: 'Checklist',
+    subRoute: 'Mappa & Tappe', subDecisions: 'Scelte Aperte', subIdeas: 'Idee & Desideri', subDiscussion: 'Discussione', subPrep: 'Pratico & Checklist',
+    actingAs: 'Profilo:', daysWord: 'giorni', mapLbl: 'Mappa',
+    routeEye: '01 · Itinerario di Bozza · 6 Tappe', routeTitle: 'Da Tokyo al <em>Kansai</em>',
+    routeSub: 'Un percorso equilibrato per l’estate: città all’alba e di sera, e quattro giorni al fresco tra il Fuji e le Alpi Giapponesi. Clicca una tappa sulla mappa per esplorarla.',
+    decEye: '02 · Scelte da Decidere Insieme', decTitle: 'Cosa mettiamo <em>nel piano?</em>',
+    decSub: 'Quattro decisioni chiave sul nostro viaggio in Giappone: vota cosa ti entusiasma di più così costruiamo l’itinerario su misura per tutti e sei.',
+    ideasEye: '03 · Bacheca Giappone', ideasTitle: 'Idee, Ristoranti & <em>Esperienze</em>',
+    ideasSub: 'Aggiungi un quartiere, un locale, un tempio, un hotel o un’attività per il Giappone e vota con ♥ le proposte degli altri.',
+    addIdeaHead: 'Aggiungi un’idea per il Giappone', fldTitle: 'Titolo', fldStop: 'Tappa', fldCat: 'Categoria', fldNote: 'Dettagli / perché andarci', fldLink: 'Link (facoltativo)',
+    catExp: 'Esperienza', catStay: 'Alloggio', catFood: 'Cibo', catPrac: 'Treni & Pratico', submitIdea: 'Aggiungi alla bacheca →',
+    discEye: '04 · Parliamone Insieme', discTitle: 'Note di <em>Pianificazione</em>',
+    discSub: 'Spazio aperto per coordinare notti, ritmo delle giornate, camere, treni o dubbi sul Giappone.',
+    addNoteHead: 'Lascia una nota', fldMsg: 'Messaggio', submitComment: 'Pubblica nota →',
+    prepEye: '05 · Estate in Giappone · Pratico & Checklist', prepTitle: 'Consigli, Scadenze & <em>Checklist</em>',
+    prepSub: 'Tutto il pratico per l’estate giapponese (zero cifre) e la lista condivisa delle cose da fare.',
+    chkHeading: 'Checklist Condivisa · Giappone 2027',
+    footerNote: 'Giappone · Estate 2027 · Pianificazione di famiglia', footerNext: 'Prossime Mete & Voti →', browseJournals: 'Diari 2026 →',
+    btnTop: '★ Imperdibile', btnLike: '👍 Ci sta', btnMaybe: '🤔 Passo',
+    noVotes: 'Nessun voto ancora', votesUnit: 'punti', allFilter: 'Tutte', generalLbl: 'Generale',
+    emptyIdeas: 'Nessuna idea per questa tappa ancora. Aggiungi la prima qui a fianco!',
+    emptyComments: 'Nessuna nota per questa tappa. Inizia la conversazione!',
+    deleteLbl: 'Elimina', modeLive: 'Sincronizzato live (Cloudflare D1)', modePreview: 'Anteprima locale (salvato nel browser)'
   },
   en: {
-    brandSub: 'Travel House', navHome: 'Home', navPlanner: 'Planner', navJournals: 'Journals', invite: 'Invite',
-    statusOpen: 'Family Vote Open · Summer 2027', statusLocked: 'Destination Confirmed · Summer 2027',
-    heroTitle: 'The Decision <em>Room</em>',
-    heroLead: 'Weigh our three Summer 2027 journeys side by side, cast your Top Pick vote, collect wishlist ideas, and coordinate the plan together.',
-    adminControl: 'Admin Control · Final Decision', optNone: 'Voting open (no winner locked)',
-    saveDecision: 'Save Decision', inviteFamily: 'Invite Family',
-    stDates: 'Dates', stCountdown: 'Countdown', stCrew: 'Travelers', stCrewVal: '6 travelers', stLeader: 'Current Leader',
-    subContenders: 'Options & Vote', subCompare: 'Compare', subIdeas: 'Ideas & Wishlist', subDiscussion: 'Discussion', subChecklist: 'Timeline & Checklist',
-    actingAs: 'Acting as:', daysWord: 'days',
-    confirmedLabel: 'Confirmed destination for Summer 2027', confirmedSub: 'Use the ideas board, discussion thread, and checklist below to shape every detail',
-    contEye: 'Phase 1 · Family Vote', contTitle: 'Three journeys on <em>the table</em>',
-    contSub: 'Each family member gets one ★ Top Pick (plus 👍 Like or 🤔 Maybe on the others). Votes update live for everyone.',
-    cmpEye: 'Phase 2 · Side by Side', cmpTitle: 'Africa, Andes or <em>East Asia</em>',
-    cmpSub: 'Same dates, three completely different worlds — compare pace, wildlife, food, climate, and what needs early booking.',
-    matrixNote: 'The honest summary: Peru is the most varied and active adventure; Kenya is once-in-a-lifetime in the exact peak month of the Great Migration; China & Japan deliver unmatched cities and food, with warm humid July weather.',
-    ideasEye: 'Phase 3 · Shared Board', ideasTitle: 'Ideas & <em>Wishlist</em>',
-    ideasSub: 'Spotted an unforgettable excursion, restaurant, lodge, or tip? Drop it on the board and upvote your favorites.',
-    addIdeaHead: 'Propose an idea', fldTitle: 'Title', fldDest: 'Destination', fldCat: 'Category', fldNote: 'Why you love it / details', fldLink: 'Link (optional)',
-    optGeneral: 'General', catExp: 'Experience', catStay: 'Stay', catFood: 'Food', catPrac: 'Practical', submitIdea: 'Add to board →',
-    discEye: 'Phase 4 · Family Conversation', discTitle: 'Family <em>Discussion</em>',
-    discSub: 'Ask questions, trade preferences on pace or dates, and talk through the options together.',
-    addNoteHead: 'Post a note', fldTopic: 'Topic', fldMsg: 'Message', submitComment: 'Post note →',
-    prepEye: 'Phase 5 · Milestones & Actions', prepTitle: 'Timeline & <em>Checklist</em>',
-    prepSub: 'Key milestones between now and departure on 22 July 2027, plus our shared preparation checklist.',
-    chkHeading: 'Shared Family Checklist', footerNote: 'Private family archive · Trip planning & photo journals', browseJournals: 'Browse 2026 journals →',
-    momentLbl: 'The moment', seasonLbl: 'Season', paceLbl: 'Pace', bookLbl: 'Book first',
-    yourVote: 'Your vote', btnTop: '★ Top Pick', btnLike: '👍 Like', btnMaybe: '🤔 Maybe',
-    noVotes: 'No votes yet — be the first!', votesUnit: 'pts', allFilter: 'All',
-    emptyIdeas: 'No ideas under this filter yet. Add the first one on the left!',
-    emptyComments: 'No notes under this filter yet. Start the conversation!',
-    deleteLbl: 'Delete', tieLabel: 'Tied', modeLive: 'Live sync (Cloudflare D1)', modePreview: 'Local preview (browser storage)',
-    confirmBtn: 'Lock this trip', confirmedBadge: '✓ Confirmed'
+    brandSub: 'Travel House', navHome: 'Home', navPlanner: 'Planner', navNext: 'Next Trips', navJournals: 'Journals', invite: 'Invite',
+    statusActive: 'Active Trip Plan · Summer 2027', flightsBadge: '✓ Flights for 8 Booked (Refundable)',
+    flOut: 'Outbound · Fri 23 Jul 2027', flRet: 'Return · Fri 20 Aug 2027',
+    heroTitle: 'Japan <em>2027</em>',
+    heroLead: 'Refundable flights for all 8 of us (extended family, including Mario’s girlfriend & Luna’s boyfriend!) are booked: 27 nights from Tokyo Narita to Osaka Kansai to plan together.',
+    ctaPolls: 'Vote on Japan Choices →', ctaFuture: 'Future Holiday Ideas & Votes',
+    stDates: 'In Japan', stCountdown: 'Countdown', stCrew: 'Crew', stCrewVal: '8 adults · 27 nights', stProgress: 'Checklist',
+    subRoute: 'Map & Stops', subDecisions: 'Open Choices', subIdeas: 'Ideas & Wishlist', subDiscussion: 'Discussion', subPrep: 'Practical & Checklist',
+    actingAs: 'Acting as:', daysWord: 'days', mapLbl: 'Atlas',
+    routeEye: '01 · Draft Route · 6 Stops', routeTitle: 'From Tokyo to <em>Kansai</em>',
+    routeSub: 'Designed for Japanese summer: cities at dawn and dusk, with cool alpine days around Mount Fuji and Takayama right in the middle. Click any numbered pin to explore.',
+    decEye: '02 · Key Japan Choices', decTitle: 'What makes <em>the cut?</em>',
+    decSub: 'Four big decisions for our Japan itinerary — vote on what excites you most so we shape the three weeks around everyone.',
+    ideasEye: '03 · Japan Board', ideasTitle: 'Ideas, Food & <em>Experiences</em>',
+    ideasSub: 'Drop a neighborhood, ramen spot, ryokan, day trip, or museum for Japan and ♥ upvote everyone else’s favorites.',
+    addIdeaHead: 'Add a Japan idea', fldTitle: 'Title', fldStop: 'Stop', fldCat: 'Category', fldNote: 'Details / why it’s great', fldLink: 'Link (optional)',
+    catExp: 'Experience', catStay: 'Stay', catFood: 'Food', catPrac: 'Rail & Practical', submitIdea: 'Add to board →',
+    discEye: '04 · Family Conversation', discTitle: 'Planning <em>Notes</em>',
+    discSub: 'Coordinate nights per city, daily pace, stays, trains, or any questions about our Japan plan.',
+    addNoteHead: 'Post a note', fldMsg: 'Message', submitComment: 'Post note →',
+    prepEye: '05 · Summer in Japan · Practical & Checklist', prepTitle: 'Tips, Milestones & <em>Checklist</em>',
+    prepSub: 'Key summer logistics (zero prices) plus our shared preparation checklist.',
+    chkHeading: 'Shared Checklist · Japan 2027',
+    footerNote: 'Japan · Summer 2027 · Family trip planning', footerNext: 'Future Trips & Voting →', browseJournals: '2026 Journals →',
+    btnTop: '★ Must-do', btnLike: '👍 Count me in', btnMaybe: '🤔 Skip',
+    noVotes: 'No votes yet', votesUnit: 'pts', allFilter: 'All', generalLbl: 'General',
+    emptyIdeas: 'No ideas for this stop yet. Add the first one on the left!',
+    emptyComments: 'No notes under this filter yet. Start the thread!',
+    deleteLbl: 'Delete', modeLive: 'Live sync (Cloudflare D1)', modePreview: 'Local preview (browser storage)'
   }
 };
 
 let LANG = window.SalberApp.getLang();
 let session = null;
 let state = null;
+let activeStop = 0;
 let ideaFilter = 'all';
 let commentFilter = 'all';
+let jpMap = null, jpMarkers = [];
 
 const t = v => (v && typeof v === 'object') ? (v[LANG] ?? v.it) : v;
 const u = k => UI[LANG][k];
 const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
-function optionLabel(id) {
-  if (id === 'general') return u('optGeneral');
-  const o = OPTIONS.find(x => x.id === id);
-  return o ? t(o.short) : id;
+function stopLabel(id) {
+  if (id === 'general') return u('generalLbl');
+  const s = STOPS.find(x => x.id === id);
+  return s ? t(s.name) : id;
 }
 
 function catLabel(cat) {
@@ -707,122 +815,185 @@ function syncHeader() {
 }
 addEventListener('scroll', syncHeader, { passive: true });
 
-function scoreOption(optId) {
-  const votes = (state?.votes || []).filter(v => v.option_id === optId);
-  return votes.reduce((acc, v) => acc + (v.rank === 'top' ? 3 : v.rank === 'like' ? 2 : 1), 0);
+/* Subtle atmospheric Mount Fuji silhouette canvas in hero */
+function drawFujiSky() {
+  const c = document.getElementById('fuji-sky');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#0D1318'); g.addColorStop(.55, '#2A2220'); g.addColorStop(.85, '#593A2B'); g.addColorStop(1, '#0D0F0E');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // Warm crimson rising sun glow
+  const sx = w * .84, sy = h * .28, sr = Math.min(w, h) * .11;
+  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 3.8);
+  sg.addColorStop(0, 'rgba(217,169,113,.45)'); sg.addColorStop(.35, 'rgba(184,130,74,.18)'); sg.addColorStop(1, 'rgba(184,130,74,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, sr * 3.8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(186,74,56,.62)'; ctx.beginPath(); ctx.arc(sx, sy, sr * .85, 0, Math.PI * 2); ctx.fill();
+  // Fuji cone
+  const cx = w * .72, top = h * .28, base = h * .95, half = Math.max(w * .36, h * .75), cap = half * .07;
+  ctx.fillStyle = '#181D1B';
+  ctx.beginPath();
+  ctx.moveTo(cx - half, base);
+  ctx.quadraticCurveTo(cx - half * .3, base - (base - top) * .56, cx - cap, top);
+  ctx.lineTo(cx + cap, top);
+  ctx.quadraticCurveTo(cx + half * .3, base - (base - top) * .56, cx + half, base);
+  ctx.closePath(); ctx.fill();
+  // Soft snow-cap highlight
+  const sh = (base - top) * .22;
+  ctx.fillStyle = 'rgba(245,240,232,.22)';
+  ctx.beginPath();
+  ctx.moveTo(cx - cap, top); ctx.lineTo(cx + cap, top);
+  ctx.lineTo(cx + cap * 2.5, top + sh); ctx.lineTo(cx + cap * .6, top + sh * .72);
+  ctx.lineTo(cx - cap * .5, top + sh * 1.05); ctx.lineTo(cx - cap * 2.5, top + sh * .9);
+  ctx.closePath(); ctx.fill();
+}
+addEventListener('resize', drawFujiSky);
+drawFujiSky();
+
+function selectStop(i, fly = false) {
+  activeStop = i;
+  const s = STOPS[i];
+  document.querySelectorAll('#stop-rail .stop-chip').forEach((c, k) => c.classList.toggle('on', k === i));
+  document.getElementById('stop-card').innerHTML = `
+    <div class="stop-card__meta">${s.n} · ${t(s.nights)} · ${t(s.climate)}</div>
+    <h3>${t(s.name)}</h3>
+    <p class="stop-card__lead">${t(s.summary)}</p>
+    <ul>${t(s.highlights).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+    <div class="stop-card__tip">✦ ${t(s.tip)}</div>`;
+  jpMarkers.forEach((m, k) => {
+    const on = k === i;
+    m.setZIndexOffset(on ? 500 : 100);
+    const p = m.getElement() && m.getElement().querySelector('.pin');
+    if (p) p.classList.toggle('on', on);
+    m.unbindTooltip();
+    m.bindTooltip(t(STOPS[k].name), { permanent: on, direction: 'right', offset: [16, 0], className: 'plabel' });
+    if (on) m.openTooltip();
+  });
+  if (fly && jpMap) jpMap.flyTo(s.coords, 8, { duration: .8 });
 }
 
-function getLeaderText() {
-  const winnerId = state?.meta?.winner_option_id;
-  if (winnerId) return optionLabel(winnerId);
-  const scored = OPTIONS.map(o => ({ o, pts: scoreOption(o.id) })).sort((a, b) => b.pts - a.pts);
-  if (!scored[0].pts) return '—';
-  if (scored[0].pts === scored[1].pts) return u('tieLabel');
-  return t(scored[0].o.short);
+function initJapanMap() {
+  if (!window.L || jpMap) return;
+  const el = document.getElementById('jp-map');
+  el.classList.add('lmap--editorial');
+  jpMap = L.map(el, { scrollWheelZoom: false });
+  const layers = {
+    map: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }),
+    sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Esri, Maxar' })
+  };
+  layers.map.addTo(jpMap);
+  document.querySelectorAll('.map-switch button').forEach(b => b.onclick = () => {
+    Object.values(layers).forEach(l => jpMap.removeLayer(l));
+    layers[b.dataset.ms].addTo(jpMap);
+    el.classList.toggle('lmap--editorial', b.dataset.ms === 'map');
+    document.querySelectorAll('.map-switch button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  // Clean pin-only interactive Japan route atlas (no straight lines across land)
+  jpMarkers = STOPS.map((s, i) => {
+    const m = L.marker(s.coords, {
+      icon: L.divIcon({ className: '', html: `<div class="pin ${i === 0 ? 'on' : ''}">${s.n}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(jpMap);
+    m.on('click', () => selectStop(i, true));
+    return m;
+  });
+  jpMap.fitBounds(L.latLngBounds(STOPS.map(s => s.coords)), { paddingTopLeft: [45, 45], paddingBottomRight: [120, 45], maxZoom: 7 });
+  selectStop(0, false);
+}
+
+function populateStopSelects() {
+  const optsHtml = STOPS.map(s => `<option value="${s.id}">${esc(t(s.name))}</option>`).join('') +
+    `<option value="general">${esc(u('generalLbl'))}</option>`;
+  const iSel = document.getElementById('idea-opt');
+  const cSel = document.getElementById('comment-opt');
+  const iVal = iSel.value || 'tokyo';
+  const cVal = cSel.value || 'general';
+  iSel.innerHTML = optsHtml;
+  cSel.innerHTML = `<option value="general">${esc(u('generalLbl'))}</option>` + STOPS.map(s => `<option value="${s.id}">${esc(t(s.name))}</option>`).join('');
+  iSel.value = iVal;
+  cSel.value = cVal;
 }
 
 function renderAll() {
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = u(el.dataset.t); });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG ? 'true' : 'false'));
+  populateStopSelects();
 
-  const winnerId = state?.meta?.winner_option_id || '';
+  document.getElementById('idea-title').placeholder = LANG === 'it' ? 'Es. Ramen a Shinjuku o teamLab Borderless' : 'e.g. Shinjuku ramen alley or teamLab Borderless';
+  document.getElementById('idea-note').placeholder = LANG === 'it' ? 'Perché ci piacerebbe farlo...' : 'Why this would be unforgettable...';
+  document.getElementById('comment-body').placeholder = LANG === 'it' ? 'Condividi un’idea su notti, treni, hotel o ritmi...' : 'Share a note on nights, pace, stays, or logistics...';
+
   const isAdmin = session?.user?.role === 'admin';
   const myEmail = session?.user?.email || '';
 
-  // Localize placeholders & select option labels cleanly
-  document.getElementById('idea-title').placeholder = LANG === 'it' ? 'Es. Mongolfiera all’alba sul Mara' : 'e.g. Sunrise hot-air balloon over the Mara';
-  document.getElementById('idea-note').placeholder = LANG === 'it' ? 'Aggiungi un consiglio o cosa vorresti fare...' : 'Share why this would be unforgettable...';
-  document.getElementById('comment-body').placeholder = LANG === 'it' ? 'Scrivi dubbi, preferenze di date o proposte per la famiglia...' : 'Share a thought, date preference, or question...';
-  ['winner-select', 'idea-opt', 'comment-opt'].forEach(selId => {
-    const sel = document.getElementById(selId);
-    if (!sel) return;
-    [...sel.options].forEach(o => {
-      if (o.value === 'safari') o.textContent = LANG === 'it' ? 'Kenya Safari & Mare' : 'Kenya Safari & Ocean';
-      if (o.value === 'peru') o.textContent = LANG === 'it' ? 'Perù: Ande & Amazzonia' : 'Peru: Andes & Amazon';
-      if (o.value === 'japan-china') o.textContent = LANG === 'it' ? 'Cina & Giappone' : 'China & Japan';
-    });
-  });
-
-  // Hero status & metadata
-  const sp = document.getElementById('status-pill');
-  sp.classList.toggle('confirmed', Boolean(winnerId));
-  document.getElementById('status-text').textContent = winnerId ? u('statusLocked') : u('statusOpen');
   document.getElementById('hero-title').innerHTML = u('heroTitle');
   document.getElementById('hero-lead').textContent = u('heroLead');
-
   const mb = document.getElementById('mode-badge');
   mb.hidden = false;
   mb.textContent = state?.live ? u('modeLive') : u('modePreview');
 
-  const dep = new Date(2027, 6, 22);
+  const dep = new Date(2027, 6, 23);
   const dLeft = Math.max(0, Math.floor((dep - new Date()) / 864e5));
-  document.getElementById('st-dates').textContent = LANG === 'it' ? '22 Lug – 12 Ago 2027' : '22 Jul – 12 Aug 2027';
+  document.getElementById('st-dates').textContent = LANG === 'it' ? '24 Lug – 20 Ago 2027' : '24 Jul – 20 Aug 2027';
   document.getElementById('st-days').textContent = `${dLeft} ${u('daysWord')}`;
-  document.getElementById('st-leader').textContent = getLeaderText();
 
-  // Admin decision bar
-  const ab = document.getElementById('admin-bar');
-  ab.hidden = !isAdmin;
-  if (isAdmin) document.getElementById('winner-select').value = winnerId;
-
-  // Confirmed banner
-  const cb = document.getElementById('confirmed-banner');
-  if (winnerId) {
-    const winOpt = OPTIONS.find(o => o.id === winnerId);
-    cb.hidden = false;
-    document.getElementById('confirmed-name').textContent = winOpt ? t(winOpt.title) : winnerId;
-  } else {
-    cb.hidden = true;
-  }
+  const chk = state?.checklist || [];
+  const doneCnt = chk.filter(c => Number(c.done) === 1).length;
+  document.getElementById('st-progress').textContent = `${doneCnt} / ${chk.length}`;
 
   // Section titles
-  document.getElementById('cont-title').innerHTML = u('contTitle');
-  document.getElementById('cmp-title').innerHTML = u('cmpTitle');
+  document.getElementById('route-title').innerHTML = u('routeTitle');
+  document.getElementById('dec-title').innerHTML = u('decTitle');
   document.getElementById('ideas-title').innerHTML = u('ideasTitle');
   document.getElementById('disc-title').innerHTML = u('discTitle');
   document.getElementById('prep-title').innerHTML = u('prepTitle');
 
-  // 1. Contender cards + live voting
-  const votes = state?.votes || [];
-  document.getElementById('contenders-grid').innerHTML = OPTIONS.map(opt => {
-    const ov = votes.filter(v => v.option_id === opt.id);
-    const pts = scoreOption(opt.id);
-    const mine = ov.find(v => v.user_email === myEmail)?.rank || '';
-    const isWin = winnerId === opt.id;
-    const isDim = Boolean(winnerId && !isWin);
+  // Stop rail & stop cards
+  document.getElementById('stop-rail').innerHTML = STOPS.map((s, i) => `
+    <button type="button" class="stop-chip ${i === activeStop ? 'on' : ''}" data-st="${i}">${s.n} · ${esc(t(s.name))}</button>`).join('');
+  document.querySelectorAll('#stop-rail .stop-chip').forEach(b => b.onclick = () => selectStop(Number(b.dataset.st), true));
+  selectStop(activeStop, false);
 
-    const chips = ov.length
-      ? ov.map(v => {
+  document.getElementById('legs-grid').innerHTML = STOPS.map((s, i) => `
+    <article class="leg-card">
+      <div class="leg-card__top">
+        <span class="leg-card__num">${s.n}</span>
+        <span class="leg-card__nights">${t(s.nights)}</span>
+      </div>
+      <h3>${t(s.name)}</h3>
+      <div class="leg-card__climate">${t(s.climate)}</div>
+      <p>${t(s.summary)}</p>
+      <div class="leg-tags">${s.tags.map(tg => `<span>${esc(tg)}</span>`).join('')}</div>
+    </article>`).join('');
+
+  // Open Japan Decisions (Polls)
+  const votes = state?.votes || [];
+  document.getElementById('polls-grid').innerHTML = DECISIONS.map(d => {
+    const dv = votes.filter(v => v.option_id === d.id);
+    const pts = dv.reduce((a, v) => a + (v.rank === 'top' ? 3 : v.rank === 'like' ? 2 : 0), 0);
+    const mine = dv.find(v => v.user_email === myEmail)?.rank || '';
+    const chips = dv.length
+      ? dv.map(v => {
           const ico = v.rank === 'top' ? '★' : v.rank === 'like' ? '👍' : '🤔';
           return `<span class="voter-chip ${v.rank === 'top' ? 'voter-chip--top' : ''}">${ico} ${esc(v.user_name)}</span>`;
         }).join('')
       : `<span class="voter-empty">${u('noVotes')}</span>`;
-
     return `
-      <article class="ccard ${isWin ? 'is-winner' : ''} ${isDim ? 'is-dimmed' : ''}" id="opt-${opt.id}">
-        <div class="ccard__head">
-          <span class="ccard__tag">${isWin ? '★ ' : ''}${t(opt.tag)}</span>
-          <span class="ccard__score">${pts} ${u('votesUnit')}</span>
+      <article class="pcard">
+        <div class="pcard__top">
+          <span class="pcard__tag">${t(d.tag)}</span>
+          <span class="pcard__score">${pts} ${u('votesUnit')}</span>
         </div>
-        <h3>${t(opt.title)}</h3>
-        <p class="ccard__route">${esc(t(opt.route))}</p>
-        <p class="ccard__summary">${t(opt.summary)}</p>
-        <div class="ccard__facts">
-          <div class="ccard__fact"><span>${u('momentLbl')}</span><b>${t(opt.moment)}</b></div>
-          <div class="ccard__fact"><span>${u('seasonLbl')}</span><b>${t(opt.season)}</b></div>
-          <div class="ccard__fact"><span>${u('paceLbl')}</span><b>${t(opt.pace)}</b></div>
-          <div class="ccard__fact"><span>${u('bookLbl')}</span><b>${t(opt.bookFirst)}</b></div>
+        <h3>${t(d.title)}</h3>
+        <p>${t(d.desc)}</p>
+        <div class="vote-btns">
+          <button type="button" class="vbtn ${mine === 'top' ? 'on-top' : ''}" data-vote="${d.id}" data-rank="top">${u('btnTop')}</button>
+          <button type="button" class="vbtn ${mine === 'like' ? 'on-like' : ''}" data-vote="${d.id}" data-rank="like">${u('btnLike')}</button>
+          <button type="button" class="vbtn ${mine === 'maybe' ? 'on-maybe' : ''}" data-vote="${d.id}" data-rank="maybe">${u('btnMaybe')}</button>
         </div>
-        <div class="vote-box">
-          <span class="vote-label">${u('yourVote')}</span>
-          <div class="vote-btns">
-            <button type="button" class="vbtn ${mine === 'top' ? 'on-top' : ''}" data-vote="${opt.id}" data-rank="top">${u('btnTop')}</button>
-            <button type="button" class="vbtn ${mine === 'like' ? 'on-like' : ''}" data-vote="${opt.id}" data-rank="like">${u('btnLike')}</button>
-            <button type="button" class="vbtn ${mine === 'maybe' ? 'on-maybe' : ''}" data-vote="${opt.id}" data-rank="maybe">${u('btnMaybe')}</button>
-          </div>
-          <div class="voters">${chips}</div>
-        </div>
+        <div class="voters">${chips}</div>
       </article>`;
   }).join('');
 
@@ -841,39 +1012,17 @@ function renderAll() {
     };
   });
 
-  // 2. Comparison Matrix (strictly zero euro/price rows)
-  document.getElementById('matrix-table').innerHTML = `
-    <thead>
-      <tr>
-        <th></th>
-        <th>${t(OPTIONS[0].short)}</th>
-        <th>${t(OPTIONS[1].short)}</th>
-        <th>${t(OPTIONS[2].short)}</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${MATRIX_ROWS.map(r => `
-        <tr>
-          <td>${t(r.label)}</td>
-          <td>${t(r.safari)}</td>
-          <td>${t(r.peru)}</td>
-          <td>${t(r.jc)}</td>
-        </tr>`).join('')}
-    </tbody>`;
-  document.getElementById('matrix-note').textContent = u('matrixNote');
-
-  // 3. Ideas board
-  const filterItems = ['all', 'safari', 'peru', 'japan-china', 'general'];
+  // Japan Ideas Board
+  const filterItems = ['all', ...STOPS.map(s => s.id), 'general'];
   document.getElementById('idea-filters').innerHTML = filterItems.map(f => `
     <button type="button" class="pill ${ideaFilter === f ? 'on' : ''}" data-if="${f}">
-      ${f === 'all' ? u('allFilter') : optionLabel(f)}
+      ${f === 'all' ? u('allFilter') : esc(stopLabel(f))}
     </button>`).join('');
   document.querySelectorAll('[data-if]').forEach(b => b.onclick = () => { ideaFilter = b.dataset.if; renderAll(); });
 
   const allIdeas = state?.ideas || [];
   const shownIdeas = (ideaFilter === 'all' ? allIdeas : allIdeas.filter(i => i.option_id === ideaFilter))
-    .slice()
-    .sort((a, b) => (b.upvotes?.length || 0) - (a.upvotes?.length || 0));
+    .slice().sort((a, b) => (b.upvotes?.length || 0) - (a.upvotes?.length || 0));
 
   document.getElementById('ideas-grid').innerHTML = shownIdeas.length
     ? shownIdeas.map(i => {
@@ -883,7 +1032,7 @@ function renderAll() {
         return `
           <article class="icard">
             <div class="icard__top">
-              <span class="itag">${esc(optionLabel(i.option_id))}</span>
+              <span class="itag">${esc(stopLabel(i.option_id))}</span>
               <span class="icat">${esc(catLabel(i.category))}</span>
             </div>
             <h4>${esc(i.title)}</h4>
@@ -909,10 +1058,10 @@ function renderAll() {
     await reloadPlanner();
   });
 
-  // 4. Family Discussion
+  // Family Discussion
   document.getElementById('comment-filters').innerHTML = filterItems.map(f => `
     <button type="button" class="pill ${commentFilter === f ? 'on' : ''}" data-cf="${f}">
-      ${f === 'all' ? u('allFilter') : optionLabel(f)}
+      ${f === 'all' ? u('allFilter') : esc(stopLabel(f))}
     </button>`).join('');
   document.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { commentFilter = b.dataset.cf; renderAll(); });
 
@@ -929,22 +1078,27 @@ function renderAll() {
                 <div class="cmt__date">${esc((c.created_at || '').slice(0, 10))}</div>
               </div>
             </div>
-            <span class="itag">${esc(optionLabel(c.option_id))}</span>
+            <span class="itag">${esc(stopLabel(c.option_id))}</span>
           </div>
           <p class="cmt__body">${esc(c.body)}</p>
         </article>`).join('')
     : `<div class="empty-state">${u('emptyComments')}</div>`;
 
-  // 5. Milestones & Checklist
+  // Practical cards
+  document.getElementById('prac-grid').innerHTML = PRACTICAL.map(p => `
+    <article class="prac-card">
+      <h4>${t(p.title)}</h4>
+      <ul>${t(p.items).map(li => `<li>${esc(li)}</li>`).join('')}</ul>
+    </article>`).join('');
+
+  // Milestones & Checklist
   document.getElementById('milestones-list').innerHTML = MILESTONES.map(m => `
-    <div class="mile ${m.now ? 'now' : ''}">
+    <div class="mile ${m.done ? 'done' : m.now ? 'now' : ''}">
       <span class="mile__when">${t(m.when)}</span>
       <strong>${t(m.title)}</strong>
       <p>${t(m.desc)}</p>
     </div>`).join('');
 
-  const chk = state?.checklist || [];
-  const doneCnt = chk.filter(c => Number(c.done) === 1).length;
   const pct = chk.length ? Math.round((doneCnt / chk.length) * 100) : 0;
   document.getElementById('chk-count').textContent = `${doneCnt} / ${chk.length}`;
   document.getElementById('chk-fill').style.width = `${pct}%`;
@@ -977,7 +1131,6 @@ async function reloadPlanner() {
   renderAll();
 }
 
-// Form handlers
 document.getElementById('idea-form').addEventListener('submit', async e => {
   e.preventDefault();
   const title = document.getElementById('idea-title').value.trim();
@@ -1008,18 +1161,6 @@ document.getElementById('comment-form').addEventListener('submit', async e => {
   document.getElementById('comment-body').value = '';
   await reloadPlanner();
 });
-
-document.getElementById('lock-winner-btn').addEventListener('click', async () => {
-  const val = document.getElementById('winner-select').value || null;
-  await window.SalberApp.mutatePlanner({
-    action: 'setDecision',
-    tripId: TRIP_ID,
-    winnerOptionId: val
-  });
-  await reloadPlanner();
-});
-
-document.getElementById('invite-hero-btn').addEventListener('click', () => window.SalberApp.openInviteModal());
 
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
   LANG = b.dataset.lang;
@@ -1059,7 +1200,6 @@ document.getElementById('profile-select').addEventListener('change', e => {
   state = pState;
   refreshUserChrome();
 
-  // In local preview mode, show a quick family profile switcher so Salvo can test multi-member voting right away
   if (!sess.live) {
     const sw = document.getElementById('preview-switcher');
     sw.hidden = false;
@@ -1069,6 +1209,7 @@ document.getElementById('profile-select').addEventListener('change', e => {
   }
 
   renderAll();
+  initJapanMap();
 })();
 </script>
 </body>
