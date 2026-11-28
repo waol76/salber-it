@@ -1,60 +1,117 @@
-<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span class="fl" aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span class="fl" aria-hidden="true">🇬🇧</span>EN</button></div>
+<header class="topbar topbar--hero" id="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../" class="back-pill" id="backlink" data-t="allTripsShort">← Viaggi</a>
+
+    <nav class="topbar__nav" aria-label="Giorni" data-ta="aria-label:days">
+      <ul id="daynav">
+        <li><a href="#percorso" class="on" data-t="route">Percorso</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar__right">
+      <div class="view-toggle" role="group" aria-label="Modalità vista">
+        <button type="button" data-mode="story" aria-pressed="true" data-t="storyMode">Racconto</button>
+        <button type="button" data-mode="gallery" aria-pressed="false" data-t="galleryMode">Galleria</button>
+      </div>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
 
 <header class="hero" id="top">
-  <div class="slides" id="slides"><img src="foto/__HERO__.webp" alt="__HEROALT__" id="heroimg" class="on" fetchpriority="high"></div>
-  <div class="hctl" id="hctl" hidden><button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button><div class="hdots" id="hdots"></div><button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button></div>
-  <div class="wrap inner">
-    <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · __DATES__ · __REGION__</p>
-    <h1 id="herotitle">__TITLE__</h1>
-    <p class="sub" id="herosub">__SUB__</p>
+  <div class="slides" id="slides">
+    <img src="foto/__HERO__.__HEROEXT__" alt="__HEROALT__" id="heroimg" class="on" fetchpriority="high">
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="inner">
+    <div class="hero__topgrid">
+      <div class="hero__copy">
+        <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · __DATES__ · __REGION__</p>
+        <h1 id="herotitle">__TITLE__</h1>
+        <p class="sub" id="herosub">__SUB__</p>
+      </div>
+      <div class="hctl" id="hctl" hidden>
+        <button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button>
+        <div class="hdots" id="hdots"></div>
+        <span class="hcount" id="hcount">01 / 05</span>
+        <button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button>
+      </div>
+    </div>
     <div class="facts" id="facts"></div>
   </div>
 </header>
 
-<nav class="days" aria-label="Giorni" data-ta="aria-label:days"><div class="wrap"><ul id="daynav">
-  <li><a href="#percorso" data-t="route">Percorso</a></li>
-</ul></div></nav>
-
 <main>
-<section class="wrap" id="percorso">
-  <div class="sechead">
-    <p class="eyebrow" data-t="theRoute">Il percorso</p>
-    <h2 id="maptitle">__MAPTITLE__</h2>
-    <p data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+  <div class="atlas-band">
+    <section class="wrap" id="percorso">
+      <div class="sechead">
+        <div>
+          <p class="eyebrow" data-t="theRoute">Il percorso</p>
+          <h2 id="maptitle">__MAPTITLE__</h2>
+        </div>
+        <p class="mapintro" data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+      </div>
+      <div class="mapgrid">
+        <div class="mapbox">
+          <div id="lmap" hidden></div>
+          <div class="mapmode" id="mapmode" hidden>
+            <button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button>
+            <button type="button" data-l="dark" aria-pressed="false" data-t="darkMap">Scura</button>
+            <button type="button" data-l="sat" aria-pressed="false">Satellite</button>
+          </div>
+          <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
+            <rect class="land" width="760" height="640"/>
+            <path class="sea" id="sea"/>
+            <path class="route" id="route"/>
+            <g id="stops"></g>
+          </svg>
+          <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
+        </div>
+        <div class="panel">
+          <article class="card" id="card" aria-live="polite"></article>
+          <div class="stop-rail" id="stoprail"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="mapgrid">
-    <div class="mapbox">
-      <div id="lmap" hidden></div>
-      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
-      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
-        <rect class="land" width="760" height="640"/>
-        <path class="sea" id="sea"/>
-        <path class="route" id="route"/>
-        <g id="stops"></g>
-      </svg>
-      <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
-    </div>
-    <div class="panel">
-      <article class="card" id="card" aria-live="polite"></article>
-      <div class="stats" id="stats"></div>
-    </div>
-  </div>
-</section>
 
-<div class="wrap" id="giorni"></div>
+  <div class="wrap" id="giorni"></div>
 </main>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto" data-ta="aria-label:photo">
-  <div class="stage"><img id="lbimg" alt=""></div>
-  <div class="bar">
-    <div class="cap" id="lbcap"></div>
-    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">←</button><button type="button" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">→</button><button type="button" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close" data-t="close">Chiudi</button></div>
+  <div class="lb__top">
+    <div class="lb__meta">
+      <span class="lb__counter" id="lbcnt">01 / 50</span>
+      <span aria-hidden="true">·</span>
+      <span id="lbmeta"></span>
+    </div>
+    <button type="button" class="lb__close" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close">
+      <span data-t="close">Chiudi</span>
+      <kbd>ESC</kbd>
+    </button>
+  </div>
+  <div class="stage" id="lbstage">
+    <button type="button" class="lb__arrow" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">‹</button>
+    <figure class="lb__fig">
+      <img id="lbimg" alt="">
+      <figcaption id="lbcap"></figcaption>
+    </figure>
+    <button type="button" class="lb__arrow" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">›</button>
+  </div>
+  <div class="lb__stripwrap">
+    <div class="lb__strip" id="lbstrip" role="listbox" aria-label="Miniature"></div>
   </div>
 </div>
 
-<footer class="wrap">
-  <p id="footertext">__FOOTER__</p>
-  <p><a href="../" data-t="allTrips">← Tutti i viaggi</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footertext">__FOOTER__</p>
+    <a href="../" data-t="allTrips">← Tutti i viaggi</a>
+  </div>
 </footer>
 
 <script>
@@ -62,191 +119,508 @@ const CFG = __CFG__;
 const TRIP = CFG.trip;
 const PHOTOS = __PHOTOS__;
 const STOPS = TRIP.stops, DAYS = TRIP.days;
-const UI={
- it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto",slide:"Immagine"},
- en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo",slide:"Slide"}};
-let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
-const t=v=>(v&&typeof v==="object"&&!Array.isArray(v))?(v[LANG]??v.it):v;
-const u=k=>UI[LANG][k];
-const NS="http://www.w3.org/2000/svg";
-function el(tag,attrs,parent,ns){const e=ns?document.createElementNS(NS,tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
-const $=id=>document.getElementById(id);
-const byId=Object.fromEntries(PHOTOS.map(p=>[p.id,p]));
-const cap=p=>t(p.cap)||"";
-let curStop=TRIP.startStop,kmVal=null,mapHooks=null;
+const UI = {
+  it: {
+    route: "Percorso", theRoute: "Atlante del Percorso",
+    mapIntro: "Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; scegli tra mappa, scura o satellite.",
+    map: "Mappa", darkMap: "Scura", legend1: "— percorso", legend2: "Mappa schematica: costa approssimata",
+    close: "Chiudi", allTrips: "← Tutti i viaggi", allTripsShort: "← Viaggi",
+    storyMode: "Racconto", galleryMode: "Galleria", contactSheet: "Provini a Contatto",
+    photographs: "fotografie", allDays: "Tutti i giorni",
+    days: "Giorni", mapAria: "Mappa schematica del percorso",
+    prev: "Foto precedente", next: "Foto successiva", goDay: "Vai al capitolo →",
+    trips: "Viaggi", of: "di", photo: "Foto", slide: "Immagine"
+  },
+  en: {
+    route: "Route", theRoute: "Interactive Route Atlas",
+    mapIntro: "Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the individual photos; switch between Atlas, Noir, or Satellite.",
+    map: "Atlas", darkMap: "Noir", legend1: "— route", legend2: "Sketch map: coastline approximate",
+    close: "Close", allTrips: "← All trips", allTripsShort: "← All Trips",
+    storyMode: "Story", galleryMode: "Gallery", contactSheet: "Contact Sheet",
+    photographs: "Photographs", allDays: "All Days",
+    days: "Days", mapAria: "Sketch map of the route",
+    prev: "Previous photo", next: "Next photo", goDay: "Read chapter →",
+    trips: "Trips", of: "of", photo: "Photo", slide: "Slide"
+  }
+};
 
-/* page texts: hero, labels, facts, stats, day nav */
-function renderTexts(){
-  document.documentElement.lang=LANG;
-  document.title=t(CFG.pagetitle);
-  $("heroimg").alt=t(CFG.heroalt);
-  const ey=$("heroeye");ey.textContent="";el("a",{href:"../"},ey).textContent=u("trips");ey.append(" · "+t(CFG.dates)+" · "+t(CFG.region));
-  $("herotitle").textContent=t(CFG.title);$("herotitle").classList.toggle("long",Math.max(...t(CFG.title).split(" ").map(w=>w.length))>8||t(CFG.title).length>14);$("herosub").textContent=t(CFG.sub);
-  $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
-  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
-  document.querySelectorAll("[data-ta]").forEach(e=>{const [a,k]=e.dataset.ta.split(":");e.setAttribute(a,u(k));});
-  const f=$("facts");f.innerHTML="";TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=t(k);el("b",{},d).textContent=t(v);});
-  const s=$("stats");s.innerHTML="";TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=(i===0&&kmVal!=null)?kmVal:t(v);if(i===0)b.id="km";el("span",{},d).textContent=t(k);});
-  const n=$("daynav");n.querySelectorAll("li.d").forEach(x=>x.remove());DAYS.forEach(d=>{const li=el("li",{class:"d"},n);el("a",{href:"#"+d.id},li).textContent=t(d.nav);});
-  navCue();
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false"));
-}
-
-function navCue(){const n=$("daynav");n.classList.toggle("more",n.scrollLeft+n.clientWidth<n.scrollWidth-4);}
-$("daynav").addEventListener("scroll",navCue,{passive:true});addEventListener("resize",navCue);
-
-/* drawn fallback map */
-const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
-const P=(lon,lat)=>[((lon-F[0])/(F[2]-F[0])*760).toFixed(1),((F[1]-lat)/(F[1]-F[3])*640).toFixed(1)];
-(function(){
-  if(TRIP.sea)$("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
-  const pts=TRIP.route.map(([a,b])=>P(a,b).map(Number));
-  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}d+=` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
-  $("route").setAttribute("d",d);
+let LANG = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "it" || q === "en") return q;
+    const s = localStorage.getItem("salber-lang");
+    if (s === "it" || s === "en") return s;
+  } catch (e) {}
+  return /^en\b/i.test(navigator.language || "") ? "en" : "it";
 })();
-function renderSvgStops(){
-  const sg=$("stops");sg.innerHTML="";
-  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop"+(s.id===curStop?" on":""),tabindex:"0",role:"button","aria-label":t(s.name),"data-id":s.id},sg,true);
-    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
-    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=t(s.name);
-    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+
+const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[LANG] ?? v.it) : v;
+const u = k => UI[LANG][k];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, ns) {
+  const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
 }
-function select(id){
-  curStop=id;const s=STOPS.find(x=>x.id===id),card=$("card");
-  document.querySelectorAll(".map .stop").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
-  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.id===id));
-  card.innerHTML="";
-  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:(byId[s.photo]&&cap(byId[s.photo]))||t(s.name),loading:"lazy"},card);
-  img.addEventListener("click",()=>openLB(PHOTOS.indexOf(byId[s.photo])));
-  const b=el("div",{class:"body"},card);
-  el("span",{class:"when"},b).textContent=t(s.when);el("h3",{},b).textContent=t(s.name);el("p",{},b).textContent=t(s.text);
-  if(s.go)el("a",{class:"go",href:"#"+s.go},b).textContent=u("goDay");
-  if(window.stopLabels)stopLabels();
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(PHOTOS.map(p => [p.id, p]));
+const cap = p => (p && t(p.cap)) || "";
+const fext = id => (byId[id] && byId[id].ext) || "webp";
+const thumbSrc = id => "foto/" + id + "-t." + fext(id);
+const fullSrc = id => "foto/" + id + "." + fext(id);
+const fmtCoord = (lat, lon) => (lat != null && lon != null)
+  ? `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} · ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`
+  : "";
+
+let curStop = TRIP.startStop, kmVal = null, mapHooks = null, mapInstance = null;
+let viewMode = "story", galleryDay = "all";
+
+/* adaptive header theme */
+function syncHeader() {
+  const hero = $("top"), bar = $("topbar");
+  if (!hero || !bar) return;
+  const solid = scrollY > hero.offsetHeight - 88;
+  bar.classList.toggle("topbar--solid", solid);
+  bar.classList.toggle("topbar--hero", !solid);
+}
+addEventListener("scroll", syncHeader, { passive: true });
+addEventListener("resize", syncHeader);
+
+/* page texts */
+function renderTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t(CFG.pagetitle);
+  $("heroimg").alt = t(CFG.heroalt);
+  const ey = $("heroeye");
+  ey.textContent = "";
+  el("a", { href: "../" }, ey).textContent = u("trips");
+  ey.append(" · " + t(CFG.dates) + " · " + t(CFG.region));
+  const titleStr = t(CFG.title);
+  $("herotitle").textContent = titleStr;
+  $("herotitle").classList.toggle("long", Math.max(...titleStr.split(" ").map(w => w.length)) > 9 || titleStr.length > 14);
+  $("herosub").textContent = t(CFG.sub);
+  $("maptitle").textContent = t(CFG.maptitle);
+  $("footertext").textContent = t(CFG.footer);
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = u(e.dataset.t); });
+  document.querySelectorAll("[data-ta]").forEach(e => { const [a, k] = e.dataset.ta.split(":"); e.setAttribute(a, u(k)); });
+
+  const f = $("facts"); f.innerHTML = "";
+  TRIP.facts.forEach(([k, v]) => {
+    const d = el("div", {}, f);
+    el("span", {}, d).textContent = t(k);
+    el("b", {}, d).textContent = t(v);
+  });
+
+  const s = $("stats"); s.innerHTML = "";
+  TRIP.stats.forEach(([v, k], i) => {
+    const d = el("div", {}, s);
+    const b = el("b", {}, d);
+    b.textContent = (i === 0 && kmVal != null) ? kmVal : t(v);
+    if (i === 0) b.id = "km";
+    el("span", {}, d).textContent = t(k);
+  });
+
+  const n = $("daynav");
+  n.querySelectorAll("li.d").forEach(x => x.remove());
+  DAYS.forEach(d => {
+    const li = el("li", { class: "d" }, n);
+    el("a", { href: "#" + d.id }, li).textContent = t(d.nav);
+  });
+
+  const rail = $("stoprail"); rail.innerHTML = "";
+  STOPS.forEach(st => {
+    const btn = el("button", { type: "button", class: "stop-chip" + (st.id === curStop ? " on" : ""), "data-stop": st.id }, rail);
+    btn.textContent = st.n + " · " + t(st.name);
+    btn.addEventListener("click", () => select(st.id, true));
+  });
+
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+  document.querySelectorAll(".view-toggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === viewMode ? "true" : "false"));
 }
 
-/* days */
-function renderDays(){
-  const root=$("giorni");root.innerHTML="";
-  DAYS.forEach((d,di)=>{
-    const sec=el("section",{class:"day",id:d.id},root);
-    const st=el("div",{class:"story"},sec);
-    el("div",{class:"num"},st).textContent=di+1;
-    el("span",{class:"date"},st).textContent=t(d.date);
-    el("h3",{},st).textContent=t(d.title);
-    t(d.text).forEach(x=>{el("p",{},st).textContent=t(x);});
-    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=t(w);});
-    const wall=el("div",{class:"wall"},sec);
-    PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
-      const big=k===0||(cap(p)&&k%5===0);
-      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0",role:"button","aria-label":cap(p)||t(d.title)},wall);
-      el("img",{src:"foto/"+p.id+"-t.webp",alt:cap(p)||t(d.title),loading:"lazy",width:p.w,height:p.h},f);
-      if(cap(p))el("figcaption",{},f).textContent=cap(p);
-      const open=()=>openLB(PHOTOS.indexOf(p));
-      f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+/* SVG fallback map */
+const F = TRIP.frame;
+const P = (lon, lat) => [((lon - F[0]) / (F[2] - F[0]) * 760).toFixed(1), ((F[1] - lat) / (F[1] - F[3]) * 640).toFixed(1)];
+(function () {
+  if (TRIP.sea) $("sea").setAttribute("d", "M" + TRIP.sea.map(([a, b]) => P(a, b).join(" ")).join(" L") + " Z");
+  const pts = TRIP.route.map(([a, b]) => P(a, b).map(Number));
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`;
+  }
+  d += ` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  $("route").setAttribute("d", d);
+})();
+
+function renderSvgStops() {
+  const sg = $("stops"); sg.innerHTML = "";
+  STOPS.forEach(s => {
+    const [x, y] = P(s.lon, s.lat);
+    const g = el("g", { class: "stop" + (s.id === curStop ? " on" : ""), tabindex: "0", role: "button", "aria-label": t(s.name), "data-id": s.id }, sg, true);
+    el("circle", { class: "halo", cx: x, cy: y, r: 20 }, g, true);
+    el("circle", { class: "dot", cx: x, cy: y, r: 11 }, g, true);
+    el("text", { class: "n", x: x, y: +y + 0.5 }, g, true).textContent = s.n;
+    el("text", { class: "nm", x: +x + (s.lx ?? 14), y: +y + (s.ly ?? 5) }, g, true).textContent = t(s.name);
+    g.addEventListener("click", () => select(s.id));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s.id); } });
+  });
+}
+
+function select(id, fly = false) {
+  curStop = id;
+  const s = STOPS.find(x => x.id === id) || STOPS[0], card = $("card");
+  document.querySelectorAll(".map .stop").forEach(g => g.classList.toggle("on", g.dataset.id === id));
+  document.querySelectorAll(".pin").forEach(p => p.classList.toggle("on", p.dataset.id === id));
+  document.querySelectorAll("#stoprail .stop-chip").forEach(c => c.classList.toggle("on", c.dataset.stop === id));
+  card.innerHTML = "";
+  const img = el("img", { src: thumbSrc(s.photo), alt: (byId[s.photo] && cap(byId[s.photo])) || t(s.name), loading: "lazy" }, card);
+  img.addEventListener("click", () => openLB(PHOTOS.indexOf(byId[s.photo])));
+  const b = el("div", { class: "body" }, card);
+  el("span", { class: "when" }, b).textContent = t(s.when) + " · " + fmtCoord(s.lat, s.lon);
+  el("h3", {}, b).textContent = t(s.name);
+  el("p", {}, b).textContent = t(s.text);
+  if (s.go) {
+    const a = el("a", { class: "go", href: "#" + s.go }, b);
+    a.textContent = u("goDay");
+    a.addEventListener("click", () => {
+      if (viewMode === "gallery") { viewMode = "story"; renderAll(); }
+    });
+  }
+  if (window.stopLabels) stopLabels();
+  if (fly && mapInstance) {
+    mapInstance.flyTo([s.lat, s.lon], Math.max(mapInstance.getZoom(), 11), { duration: 0.7 });
+  }
+}
+
+/* story & gallery rendering */
+function makeFigure(p, fallbackTitle, extraCls) {
+  const cls = (p.w === p.h ? "sq" : (p.w >= p.h ? "l" : "p")) + (extraCls ? " " + extraCls : "");
+  const f = el("figure", { class: cls, tabindex: "0", role: "button", "aria-label": cap(p) || fallbackTitle });
+  el("img", { src: thumbSrc(p.id), alt: cap(p) || fallbackTitle, loading: "lazy", decoding: "async", width: p.w, height: p.h }, f);
+  if (cap(p)) el("figcaption", {}, f).textContent = cap(p);
+  const idx = PHOTOS.indexOf(p);
+  f.addEventListener("click", () => openLB(idx));
+  f.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      requestAnimationFrame(() => openLB(idx));
+    }
+  });
+  return f;
+}
+
+function renderDays() {
+  const root = $("giorni"); root.innerHTML = "";
+  if (viewMode === "gallery") {
+    const filtered = galleryDay === "all" ? PHOTOS : PHOTOS.filter(p => p.day === Number(galleryDay));
+    const tb = el("div", { class: "gallery-toolbar" }, root);
+    const left = el("div", {}, tb);
+    el("p", { class: "eyebrow" }, left).textContent = u("contactSheet");
+    left.firstChild.style.color = "var(--ink-muted)";
+    el("h2", {}, left).textContent = filtered.length + " " + u("photographs");
+    const pills = el("div", { class: "filter-pills", role: "group" }, tb);
+    const allBtn = el("button", { type: "button", class: "filter-pill" + (galleryDay === "all" ? " on" : "") }, pills);
+    allBtn.textContent = u("allDays");
+    allBtn.addEventListener("click", () => { galleryDay = "all"; renderDays(); });
+    DAYS.forEach((d, di) => {
+      const btn = el("button", { type: "button", class: "filter-pill" + (String(galleryDay) === String(di + 1) ? " on" : "") }, pills);
+      btn.textContent = t(d.nav);
+      btn.addEventListener("click", () => { galleryDay = String(di + 1); renderDays(); });
+    });
+    const grid = el("div", { class: "wall contact-grid" }, root);
+    filtered.forEach(p => grid.appendChild(makeFigure(p, t(DAYS[p.day - 1].title), "")));
+    return;
+  }
+
+  DAYS.forEach((d, di) => {
+    const sec = el("section", { class: "day", id: d.id }, root);
+    const st = el("div", { class: "story" }, sec);
+    el("div", { class: "num" }, st).textContent = String(di + 1).padStart(2, "0");
+    el("span", { class: "date" }, st).textContent = t(d.date);
+    el("h3", {}, st).textContent = t(d.title);
+    t(d.text).forEach(x => { el("p", {}, st).textContent = t(x); });
+    const wh = el("div", { class: "where" }, st);
+    d.where.forEach(w => { el("span", {}, wh).textContent = t(w); });
+    const wall = el("div", { class: "wall" }, sec);
+    PHOTOS.filter(p => p.day === di + 1).forEach((p, k) => {
+      const big = k === 0 && p.w >= p.h;
+      wall.appendChild(makeFigure(p, t(d.title), big ? "big" : ""));
     });
   });
 }
 
-/* hero highlights: crossfade carousel (optional "hero_slides" in config) */
-const SLIDES=(()=>{const ids=(CFG.hero_slides||[]).filter(id=>byId[id]&&id!==CFG.hero);return ids.length?[CFG.hero,...ids]:[CFG.hero];})();
-let slideI=0,slideTimer=null,slidePaused=false,slideStopped=false;
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function slideAlt(i){return i===0?t(CFG.heroalt):(cap(byId[SLIDES[i]])||t(CFG.title));}
-function renderSlideTexts(){
-  const imgs=$("slides").querySelectorAll("img");imgs.forEach((im,i)=>{im.alt=slideAlt(i);});
-  $("hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-label",u("slide")+" "+(i+1)));
+/* hero highlights carousel */
+const SLIDES = (() => {
+  const ids = (CFG.hero_slides || []).filter(id => byId[id] && id !== CFG.hero);
+  return ids.length ? [CFG.hero, ...ids] : [CFG.hero];
+})();
+let slideI = 0, slidePaused = false, slideStopped = false;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function slideAlt(i) { return i === 0 ? t(CFG.heroalt) : (cap(byId[SLIDES[i]]) || t(CFG.title)); }
+function renderSlideTexts() {
+  $("slides").querySelectorAll("img").forEach((im, i) => { im.alt = slideAlt(i); });
+  $("hdots").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-label", u("slide") + " " + (i + 1)));
 }
-function goSlide(i){
-  if(SLIDES.length<2)return;slideI=(i+SLIDES.length)%SLIDES.length;
-  $("slides").querySelectorAll("img").forEach((im,k)=>{const on=k===slideI;im.classList.toggle("on",on);im.setAttribute("aria-hidden",on?"false":"true");});
-  $("hdots").querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",k===slideI);b.setAttribute("aria-current",k===slideI?"true":"false");});
+function goSlide(i) {
+  if (SLIDES.length < 2) return;
+  slideI = (i + SLIDES.length) % SLIDES.length;
+  $("slides").querySelectorAll("img").forEach((im, k) => {
+    const on = k === slideI;
+    im.classList.toggle("on", on);
+    im.setAttribute("aria-hidden", on ? "false" : "true");
+  });
+  $("hdots").querySelectorAll("button").forEach((b, k) => {
+    b.classList.toggle("on", k === slideI);
+    b.setAttribute("aria-current", k === slideI ? "true" : "false");
+  });
+  $("hcount").textContent = String(slideI + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
 }
-function tick(){if(!slidePaused&&!slideStopped&&!document.hidden)goSlide(slideI+1);}
-function manual(i){slideStopped=true;goSlide(i);}
-if(SLIDES.length>1){
-  const box=$("slides"),dots=$("hdots"),ctl=$("hctl"),hero=document.querySelector(".hero");
-  SLIDES.slice(1).forEach(id=>{el("img",{"data-src":"foto/"+id+".webp",alt:"",decoding:"async","aria-hidden":"true"},box);});
-  SLIDES.forEach((id,i)=>{const b=el("button",{type:"button"},dots);b.addEventListener("click",()=>manual(i));});
-  ctl.hidden=false;
-  $("hprev").addEventListener("click",()=>manual(slideI-1));$("hnext").addEventListener("click",()=>manual(slideI+1));
-  hero.addEventListener("mouseenter",()=>{slidePaused=true;});hero.addEventListener("mouseleave",()=>{slidePaused=false;});
-  ctl.addEventListener("focusin",()=>{slidePaused=true;});ctl.addEventListener("focusout",()=>{slidePaused=false;});
-  let sx=null,sy=null;
-  hero.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-  hero.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))manual(slideI+(dx<0?1:-1));sx=null;},{passive:true});
-  /* the first photo loads as before; the others only after the page has loaded */
-  const loadRest=()=>box.querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src");});
-  if(document.readyState==="complete")setTimeout(loadRest,300);else addEventListener("load",()=>setTimeout(loadRest,300));
+if (SLIDES.length > 1) {
+  const box = $("slides"), dots = $("hdots"), ctl = $("hctl"), hero = $("top");
+  SLIDES.slice(1).forEach(id => { el("img", { "data-src": fullSrc(id), alt: "", decoding: "async", "aria-hidden": "true" }, box); });
+  SLIDES.forEach((_, i) => { const b = el("button", { type: "button" }, dots); b.addEventListener("click", () => { slideStopped = true; goSlide(i); }); });
+  ctl.hidden = false;
+  $("hprev").addEventListener("click", () => { slideStopped = true; goSlide(slideI - 1); });
+  $("hnext").addEventListener("click", () => { slideStopped = true; goSlide(slideI + 1); });
+  hero.addEventListener("mouseenter", () => { slidePaused = true; });
+  hero.addEventListener("mouseleave", () => { slidePaused = false; });
+  ctl.addEventListener("focusin", () => { slidePaused = true; });
+  ctl.addEventListener("focusout", () => { slidePaused = false; });
+  let sx = null, sy = null;
+  hero.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { slideStopped = true; goSlide(slideI + (dx < 0 ? 1 : -1)); }
+    sx = null;
+  }, { passive: true });
+  const loadRest = () => box.querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+  if (document.readyState === "complete") setTimeout(loadRest, 250);
+  else addEventListener("load", () => setTimeout(loadRest, 250));
   goSlide(0);
-  if(!reduceMotion)slideTimer=setInterval(tick,6000);
+  if (!reduceMotion) setInterval(() => { if (!slidePaused && !slideStopped && !document.hidden) goSlide(slideI + 1); }, 6200);
 }
 
-/* lightbox */
-const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
-let cur=0,lastFocus=null;
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur],k=cur;lbimg.src="foto/"+p.id+"-t.webp";const full=new Image();full.onload=()=>{if(cur===k)lbimg.src=full.src;};full.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
-let openedAt=0;
-/* focus moves to Close only after the opening key is released, so Enter can't also press Close */
-function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;openedAt=performance.now();document.body.style.overflow="hidden";
-  const f=()=>{if(!lb.hidden)$("lbclose").focus();};document.addEventListener("keyup",f,{once:true});setTimeout(f,400);}
-function closeLB(){if(performance.now()-openedAt<350)return;lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
-$("lbprev").onclick=()=>show(cur-1);
-$("lbnext").onclick=()=>show(cur+1);
-$("lbclose").onclick=closeLB;
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))closeLB();});
-document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
-let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
-lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
+/* cinema lightbox with filmstrip */
+const lb = $("lb"), lbimg = $("lbimg"), lbcap = $("lbcap"), lbstrip = $("lbstrip");
+let cur = 0, lastFocus = null, stripBuilt = false;
 
-function renderAll(){renderTexts();if(typeof renderSlideTexts==="function"&&SLIDES.length>1)renderSlideTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
+function buildStrip() {
+  if (stripBuilt) return;
+  stripBuilt = true;
+  lbstrip.innerHTML = "";
+  PHOTOS.forEach((p, i) => {
+    const b = el("button", { type: "button", class: "strip-thumb", "aria-label": cap(p) || (u("photo") + " " + (i + 1)) }, lbstrip);
+    el("img", { src: thumbSrc(p.id), alt: "", loading: "lazy" }, b);
+    b.addEventListener("click", () => show(i));
+  });
+}
+
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[cur], k = cur;
+  lbimg.src = thumbSrc(p.id);
+  const full = new Image();
+  full.onload = () => { if (cur === k) lbimg.src = full.src; };
+  full.src = fullSrc(p.id);
+  lbimg.alt = cap(p) || u("photo");
+  lbcap.textContent = cap(p) || "";
+  $("lbcnt").textContent = String(cur + 1).padStart(2, "0") + " / " + String(PHOTOS.length).padStart(2, "0");
+  const coords = fmtCoord(p.lat, p.lon);
+  $("lbmeta").textContent = t(DAYS[p.day - 1].date) + (p.t ? " · " + p.t : "") + (coords ? " · " + coords : "");
+  lbstrip.querySelectorAll(".strip-thumb").forEach((th, idx) => {
+    const on = idx === cur;
+    th.classList.toggle("on", on);
+    if (on) th.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+}
+
+function openLB(i) {
+  if (i < 0) return;
+  buildStrip();
+  lastFocus = document.activeElement;
+  show(i);
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => $("lbclose").focus());
+}
+
+function closeLB() {
+  lb.hidden = true;
+  document.body.style.overflow = "";
+  lastFocus && lastFocus.focus();
+}
+
+$("lbprev").onclick = () => show(cur - 1);
+$("lbnext").onclick = () => show(cur + 1);
+$("lbclose").onclick = closeLB;
+lb.addEventListener("click", e => { if (e.target === lb || e.target === $("lbstage")) closeLB(); });
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+let tx = null;
+$("lbstage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("lbstage").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 48) show(cur + (dx < 0 ? 1 : -1));
+  tx = null;
+}, { passive: true });
+
+function renderAll() {
+  renderTexts();
+  if (SLIDES.length > 1) renderSlideTexts();
+  renderSvgStops();
+  select(curStop, false);
+  renderDays();
+  if (!lb.hidden) show(cur);
+  if (mapHooks) mapHooks();
+  syncHeader();
+}
 renderAll();
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
-  if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem("salber-lang",LANG);}catch(e){}
-  const y=scrollY;renderAll();scrollTo(0,y);
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === LANG) return;
+  LANG = b.dataset.lang;
+  try { localStorage.setItem("salber-lang", LANG); } catch (e) {}
+  const y = scrollY;
+  renderAll();
+  scrollTo(0, y);
 }));
 
-/* real map (on salber.it); stays on the drawn map if tiles can't load */
-(function(){
-  if(!window.L)return;
-  const box=$("lmap"),svg=$("svgmap"),legend=$("legend"),mode=$("mapmode");
-  box.hidden=false;
-  const map=L.map(box,{scrollWheelZoom:false});
-  const layers={map:L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
-                sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar"})};
-  let fails=0,loaded=0;
-  layers.map.on("tileload",()=>{loaded++;});layers.map.on("tileerror",()=>{fails++;if(fails>3&&loaded===0)fallback();});
-  layers.map.addTo(map);setTimeout(()=>{if(loaded===0)fallback();},6000);
-  function fallback(){try{map.remove();}catch(e){}mapHooks=null;box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
-  svg.style.display="none";legend.style.display="none";mode.hidden=false;
-  mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
-  const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
-  const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
-  if(TRIP.routing!==false)fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
-    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));kmVal=Math.round(j.routes[0].distance/1000);const k=$("km");if(k)k.textContent=kmVal;}}).catch(()=>{});
-  const tip=p=>'<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px" alt="">'+(cap(p)?'<div style="max-width:140px;white-space:normal;margin-top:4px"></div>':'');
-  const pm=[],sm=[];
-  PHOTOS.forEach((p,i)=>{if(p.lat==null)return;const j=(i%5-2)*0.00012;
-    pm.push([p,L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
-     .bindTooltip("",{direction:"top",offset:[0,-6]}).on("click",()=>openLB(i)).addTo(map)]);});
-  STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
-    m.on("click",()=>select(s.id));sm.push([s,m]);});
-  /* permanent label only on the selected stop; the others show theirs on hover or tap */
-  window.stopLabels=()=>sm.forEach(([s,m])=>{const on=s.id===curStop;m.unbindTooltip();m.bindTooltip(t(s.name),{permanent:on,direction:"right",offset:[16,0],className:"plabel"});m.setZIndexOffset(on?1000:0);});
-  mapHooks=()=>{
-    pm.forEach(([p,m])=>{const w=document.createElement("div");w.innerHTML=tip(p);const c=w.querySelector("div");if(c)c.textContent=cap(p);m.setTooltipContent(w);});
+document.querySelectorAll(".view-toggle button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.mode === viewMode) return;
+  viewMode = b.dataset.mode;
+  document.querySelectorAll(".view-toggle button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === viewMode ? "true" : "false"));
+  renderDays();
+  $("giorni").scrollIntoView({ behavior: "smooth" });
+}));
+
+/* real Leaflet map: OSRM winding road routes on land (no straight lines!), dashed sea track on boat trips */
+(function () {
+  if (!window.L) return;
+  const box = $("lmap"), svg = $("svgmap"), legend = $("legend"), mode = $("mapmode");
+  box.hidden = false;
+  box.classList.add("lmap--editorial");
+  const map = L.map(box, { scrollWheelZoom: false });
+  mapInstance = map;
+
+  const layers = {
+    map: L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }),
+    dark: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Tiles © Esri" }),
+    sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar" })
+  };
+
+  let fails = 0, loaded = 0;
+  layers.map.on("tileload", () => { loaded++; });
+  layers.map.on("tileerror", () => { fails++; if (fails > 3 && loaded === 0) fallback(); });
+  layers.map.addTo(map);
+  setTimeout(() => { if (loaded === 0) fallback(); }, 6000);
+
+  function fallback() {
+    try { map.remove(); } catch (e) {}
+    mapInstance = null; mapHooks = null;
+    box.hidden = true; mode.hidden = true;
+    svg.style.display = ""; legend.style.display = "";
+  }
+  svg.style.display = "none"; legend.style.display = "none"; mode.hidden = false;
+
+  mode.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    Object.values(layers).forEach(l => map.removeLayer(l));
+    layers[b.dataset.l].addTo(map);
+    box.classList.toggle("lmap--editorial", b.dataset.l === "map");
+    mode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+
+  /* Land trips: start empty and draw ONLY real OSRM winding road geometry (never ugly straight lines).
+     Sea trips (routing === false): draw dashed maritime track along coastal waypoints. */
+  const isSea = TRIP.routing === false;
+  const line = L.polyline(
+    isSea ? TRIP.route.map(([a, b]) => [b, a]) : [],
+    { color: "#B8824A", weight: isSea ? 3.5 : 4.5, opacity: 0.92, dashArray: isSea ? "6 7" : null }
+  ).addTo(map);
+
+  if (!isSea) {
+    const wp = TRIP.routeWaypoints || STOPS.map(s => [s.lon, s.lat]);
+    fetch("https://router.project-osrm.org/route/v1/driving/" + wp.map(([a, b]) => a + "," + b).join(";") + "?overview=full&geometries=geojson")
+      .then(r => r.json())
+      .then(j => {
+        const c = j.routes && j.routes[0] && j.routes[0].geometry.coordinates;
+        if (c) {
+          line.setLatLngs(c.map(([x, y]) => [y, x]));
+          kmVal = Math.round(j.routes[0].distance / 1000);
+          const k = $("km");
+          if (k) k.textContent = kmVal;
+        }
+      })
+      .catch(() => {});
+  }
+
+  const tip = p => '<img src="' + thumbSrc(p.id) + '" style="width:140px;display:block;border-radius:4px" alt="">' + (cap(p) ? '<div style="max-width:140px;white-space:normal;margin-top:4px;font-size:12px"></div>' : '');
+  const pm = [], sm = [];
+  PHOTOS.forEach((p, i) => {
+    if (p.lat == null) return;
+    const j = (i % 5 - 2) * 0.00012;
+    pm.push([p, L.circleMarker([p.lat + j, p.lon - j], { radius: 5, color: "#FAF7F2", weight: 1.5, fillColor: "#2B5B6E", fillOpacity: 0.95 })
+      .bindTooltip("", { direction: "top", offset: [0, -6] })
+      .on("click", () => openLB(i))
+      .addTo(map)]);
+  });
+
+  STOPS.forEach(s => {
+    const m = L.marker([s.lat, s.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="pin" data-id="' + s.id + '">' + s.n + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(map);
+    m.on("click", () => select(s.id, false));
+    sm.push([s, m]);
+  });
+
+  window.stopLabels = () => sm.forEach(([s, m]) => {
+    const on = s.id === curStop;
+    m.unbindTooltip();
+    m.bindTooltip(t(s.name), { permanent: on, direction: "right", offset: [16, 0], className: "plabel" });
+    m.setZIndexOffset(on ? 1000 : 0);
+  });
+
+  mapHooks = () => {
+    pm.forEach(([p, m]) => {
+      const w = document.createElement("div");
+      w.innerHTML = tip(p);
+      const c = w.querySelector("div");
+      if (c) c.textContent = cap(p);
+      m.setTooltipContent(w);
+    });
     stopLabels();
   };
   mapHooks();
-  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])),{paddingTopLeft:[40,50],paddingBottomRight:[130,40]});
-  map.on("click",()=>map.scrollWheelZoom.enable());
-  select(curStop);
+  map.fitBounds(L.latLngBounds(STOPS.map(s => [s.lat, s.lon])), { paddingTopLeft: [44, 50], paddingBottomRight: [140, 44] });
+  map.on("click", () => map.scrollWheelZoom.enable());
+  select(curStop, false);
 })();
 
-/* nav highlight */
-(function(){
-  if(!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav.days a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
-  const watch=()=>{io.disconnect();document.querySelectorAll("nav.days a").forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});};
-  watch();document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",watch));
+/* scroll-spy nav highlight */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll("#daynav a").forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  const watch = () => {
+    io.disconnect();
+    document.querySelectorAll("#daynav a").forEach(l => {
+      const s = document.querySelector(l.getAttribute("href"));
+      s && io.observe(s);
+    });
+  };
+  watch();
+  document.querySelectorAll(".lang button, .view-toggle button").forEach(b => b.addEventListener("click", watch));
 })();
 </script>

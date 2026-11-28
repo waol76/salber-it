@@ -9,233 +9,1110 @@
 <meta name="description" content="Una giornata da Málaga: il Tajo visto dall&#x27;alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-/* Layout: travel album. Full-bleed photo hero, sticky day nav, map of the route with clickable stops, then one chapter per day: short story on the left, photo wall on the right, lightbox on click. Shares the salber.it field-journal palette. */
-:root{
-  --bg:#EEF0EA; --surface:#F7F8F4; --surface2:#E3E7DF; --ink:#182019; --muted:#5B675F; --line:#CDD5CB;
-  --accent:#B97A14; --river:#2B7F96; --grass:#4F7F3B;
-  --land:#DEE4D8; --land2:#D2DACB; --water:#C2D8E0; --hill:#C6D3BA;
-  --display:"Bricolage Grotesque","Arial Narrow",Impact,sans-serif;
-  --body:"Newsreader",Georgia,"Times New Roman",serif;
-  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+/* ==========================================================================
+   SALBER — Editorial Travel Journal Stylesheet (shared across all albums)
+   ========================================================================== */
+:root {
+  --bg: #F5F0E8;
+  --bg-soft: #EDE6DA;
+  --surface: #FAF7F2;
+  --ink: #171614;
+  --ink-muted: #655F56;
+  --ink-subtle: #8A8378;
+  --obsidian: #0D0F0E;
+  --obsidian-soft: #171A18;
+  --brass: #B8824A;
+  --brass-light: #D9A971;
+  --slate: #2B5B6E;
+  --line: rgba(23, 22, 20, 0.11);
+  --shadow-sm: 0 4px 20px rgba(15, 14, 12, 0.06);
+  --shadow-lg: 0 24px 64px rgba(15, 14, 12, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --topbar-h: 66px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1411; --surface:#161E19; --surface2:#1E2823; --ink:#EEE7D8; --muted:#A3AC9F; --line:#2A3630;
-  --accent:#E0A43C; --river:#5EB0C2; --grass:#6F9B5A;
-  --land:#1B2520; --land2:#222E27; --water:#132A34; --hill:#27402D; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E1411; --surface:#161E19; --surface2:#1E2823; --ink:#EEE7D8; --muted:#A3AC9F; --line:#2A3630;
-  --accent:#E0A43C; --river:#5EB0C2; --grass:#6F9B5A;
-  --land:#1B2520; --land2:#222E27; --water:#132A34; --hill:#27402D; color-scheme:dark}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
-body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.55}
-h1,h2,h3{font-family:var(--display); font-weight:800; margin:0; line-height:.95; text-wrap:balance}
-h2{font-size:clamp(36px,5.5vw,60px); letter-spacing:-.02em}
-p{margin:0; max-width:62ch}
-a{color:var(--river)}
-:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
-button{font:inherit; color:inherit}
-.eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(16px,4vw,40px)}
+*, *::before, *::after { box-sizing: border-box; }
 
-/* hero: a real photo */
-.hero{position:relative; min-height:min(86vh,780px); display:grid; align-items:end; color:#F4EFE4; overflow:hidden; isolation:isolate; background:#1a1a1a}
-.slides{position:absolute; inset:0; z-index:-2}
-.slides img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .7s ease}
-.slides img.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
-/* dark scrim behind all hero text and stats; the fade to the page starts only below the stats row */
-.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(10,14,12,.38) 0%,rgba(10,14,12,.12) 30%,rgba(10,14,12,.72) 62%,rgba(10,14,12,.82) calc(100% - 64px),var(--bg) 100%)}
-.hero .inner{display:grid; gap:18px; padding-block:48px 34px; margin-bottom:56px; text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.hero .eyebrow a{color:inherit; text-decoration:underline; text-decoration-color:rgba(244,239,228,.45); text-underline-offset:3px}
-.hero .eyebrow a:hover{text-decoration-color:currentColor}
-.hero .eyebrow{color:#F4EFE4; opacity:.85}
-.hero h1{font-size:clamp(84px,17vw,230px); letter-spacing:-.045em; line-height:.84}
-.hero .sub{font-size:clamp(19px,2.3vw,25px); max-width:34ch; line-height:1.3; font-weight:500}
-.facts{display:flex; flex-wrap:wrap; gap:14px 36px; border-top:1px solid rgba(244,239,228,.35); padding-top:16px}
-.facts div{display:grid; gap:2px}
-.facts span{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; opacity:.8}
-.facts b{font-family:var(--display); font-weight:800; font-size:22px}
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-nav.days{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:color-mix(in oklab,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-nav.days ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
-nav.days a{display:block; padding:14px 12px; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); text-decoration:none; white-space:nowrap; border-bottom:2px solid transparent; margin-bottom:-1px}
-nav.days a:hover,nav.days a.on{color:var(--ink); border-color:var(--accent)}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
 
-section{padding-block:clamp(56px,8vw,104px)}
-.sechead{display:grid; gap:12px; margin-bottom:32px}
-.sechead p{color:var(--muted); font-size:20px}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
-/* map */
-.mapgrid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:28px; align-items:start}
-@media (max-width:860px){.mapgrid{grid-template-columns:1fr}}
-.mapbox{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px; min-width:0}
-svg.map{width:100%; height:auto; display:block}
-.map .sea{fill:var(--water)} .map .land{fill:var(--land)} .map .lake{fill:var(--water)} .map .hill{fill:var(--hill); opacity:.9}
-.map .river{fill:none; stroke:var(--water); stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
-.map .town circle{fill:var(--muted)} .map .town text{font-family:var(--mono); font-size:12px; fill:var(--muted)}
-.map .lbl{font-family:var(--mono); font-size:11.5px; fill:var(--muted); letter-spacing:.14em}
-.map .route{fill:none; stroke:var(--accent); stroke-width:3.2; stroke-linecap:round; stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 2.4s ease-out .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.map .stop{cursor:pointer}
-.map .stop .halo{fill:var(--accent); opacity:0; transition:opacity .2s}
-.map .stop .dot{fill:var(--surface); stroke:var(--ink); stroke-width:2.5}
-.map .stop .n{font-family:var(--display); font-weight:800; font-size:13px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none}
-.map .stop .nm{font-family:var(--mono); font-size:13px; font-weight:500; fill:var(--ink); paint-order:stroke; stroke:var(--surface); stroke-width:4px; pointer-events:none}
-.map .stop.on .dot{fill:var(--accent); stroke:var(--accent)} .map .stop.on .n{fill:var(--bg)} .map .stop.on .halo{opacity:.25}
-.map .stop:focus{outline:none} .map .stop:focus-visible .dot{stroke:var(--accent); stroke-width:4}
-.legend{display:flex; flex-wrap:wrap; gap:6px 18px; padding:8px; font-family:var(--mono); font-size:12px; color:var(--muted)}
-.panel{display:grid; gap:14px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 64px)}
-.card{background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:grid}
-.card img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; cursor:zoom-in}
-.card .body{padding:18px 20px 20px; display:grid; gap:8px}
-.card .when{font-family:var(--mono); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
-.card h3{font-size:28px}
-.card .go{justify-self:start; font-family:var(--mono); font-size:13px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--accent)}
-.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
-.stats div{display:grid; gap:2px; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px}
-.stats b{font-family:var(--display); font-weight:800; font-size:26px; font-variant-numeric:tabular-nums}
-.stats span{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
-@media (max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+/* ---------- Adaptive Floating Glass Header ---------- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 900;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+}
 
-/* days */
-.day{display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr); gap:clamp(24px,4vw,56px); padding-block:clamp(40px,6vw,72px); border-top:1px solid var(--line); align-items:start}
-@media (max-width:900px){.day{grid-template-columns:1fr}}
-.day .story{display:grid; gap:16px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 70px)}
-@media (max-width:900px){.day .story{position:static}}
-.day .num{font-family:var(--display); font-weight:800; font-size:clamp(64px,9vw,120px); line-height:.8; color:var(--accent); letter-spacing:-.04em}
-.day .date{font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.day h3{font-size:clamp(30px,3.6vw,44px); letter-spacing:-.015em}
-.day .story p{font-size:18px}
-.day .where{display:flex; flex-wrap:wrap; gap:6px}
-.day .where span{font-family:var(--mono); font-size:12.5px; padding:5px 10px; border:1px solid var(--line); border-radius:4px; color:var(--muted)}
-.wall{display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:120px; grid-auto-flow:dense; gap:8px; min-width:0}
-.wall figure{margin:0; position:relative; overflow:hidden; border-radius:4px; background:var(--surface2); cursor:zoom-in}
-.wall figure.p{grid-column:span 2; grid-row:span 3}
-.wall figure.l{grid-column:span 3; grid-row:span 2}
-.wall figure.big.l{grid-column:span 4; grid-row:span 3}
-.wall figure.big.p{grid-column:span 3; grid-row:span 4}
-.wall img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
-.wall figure:hover img{transform:scale(1.04)}
-.wall figcaption{position:absolute; left:0; right:0; bottom:0; padding:22px 10px 8px; font-size:14px; color:#F4EFE4; background:linear-gradient(180deg,transparent,rgba(0,0,0,.65)); opacity:0; transition:opacity .2s}
-.wall figure:hover figcaption,.wall figure:focus-visible figcaption{opacity:1}
-@media (max-width:600px){.wall{grid-template-columns:repeat(4,1fr); grid-auto-rows:90px} .wall figure.l,.wall figure.big.l{grid-column:span 4; grid-row:span 2} .wall figure.p,.wall figure.big.p{grid-column:span 2; grid-row:span 3}}
-@media (hover:none){.wall figcaption{opacity:1}}
+.topbar--hero {
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0.62) 0%, rgba(13, 15, 14, 0) 100%);
+  color: #FAF7F2;
+}
 
-/* lightbox */
-.lb{position:fixed; inset:0; z-index:5000; background:rgba(8,10,9,.94); display:grid; grid-template-rows:1fr auto; padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
-.lb[hidden]{display:none}
-.lb .stage{display:grid; place-items:center; min-height:0}
-.lb .stage{position:relative; overflow:hidden}
-.lb img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
-.lb .bar{display:flex; align-items:center; justify-content:space-between; gap:16px; color:#EEE7D8; padding-top:12px}
-.lb .cap{font-size:17px} .lb .cap small{display:block; font-family:var(--mono); font-size:12px; opacity:.7}
-.lb .ctl{display:flex; gap:8px}
-.lb button{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:#EEE7D8; border-radius:6px; padding:8px 14px; font-family:var(--mono); font-size:14px; cursor:pointer}
-.lb button:hover{background:rgba(255,255,255,.16)}
+.topbar--solid {
+  background: rgba(245, 240, 232, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
 
+.topbar__inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
 
-#lmap{height:min(72vh,620px); width:100%; border-radius:6px; background:var(--surface2)}
-.mapbox{position:relative; isolation:isolate; z-index:0}
-.mapmode{position:absolute; top:16px; right:16px; z-index:500; display:flex; border-radius:6px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.mapmode button{border:0; background:#fff; color:#182019; font-family:var(--mono); font-size:12.5px; padding:7px 11px; cursor:pointer}
-.mapmode button[aria-pressed="true"]{background:#182019; color:#fff}
-.leaflet-container{font-family:var(--mono)}
-.pin{width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; border:3px solid #fff; display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.pin.on{transform:scale(1.2)}
-.leaflet-tooltip.plabel{font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,.92); border:0; box-shadow:0 1px 3px rgba(0,0,0,.2); color:#182019}
-footer{border-top:1px solid var(--line); padding-block:32px 56px; color:var(--muted); font-size:15px; display:grid; gap:8px}
-/* language switch (IT / EN) */
-.lang{position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:12px; z-index:20; display:flex; padding:3px; gap:2px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
-.lang button{all:unset; cursor:pointer; padding:6px 11px; border-radius:999px; font:500 12.5px/1 var(--mono,"DM Mono",monospace); letter-spacing:.08em; color:#F4EFE4; opacity:.7; display:flex; gap:6px; align-items:center}
-.lang button[aria-pressed="true"]{background:rgba(244,239,228,.95); color:#182019; opacity:1}
-.lang button:focus-visible{outline:2px solid #E0A43C; outline-offset:2px}
-.lang .fl{font-size:15px; line-height:1}
-/* long trip names (e.g. "Ibiza e Formentera") get a smaller title so they fit on phones */
-.hero h1.long{font-size:clamp(50px,12vw,190px)}
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 169, 113, 0.55);
+  flex-shrink: 0;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
 
-/* anchor jumps land below the sticky day nav */
-#percorso,.day{scroll-margin-top:64px}
-/* right-edge fade when the day nav has more items off screen */
-nav.days ul.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.topbar--solid .back-pill { border-color: var(--line); }
+.back-pill:hover { background: rgba(184, 130, 74, 0.16); transform: translateX(-2px); }
 
-/* hero carousel controls: in the band below the stats, clear of the text and the IT/EN switch */
-.hctl{position:absolute; z-index:2; right:clamp(16px,4vw,40px); bottom:12px; display:flex; align-items:center; gap:6px; padding:3px; border-radius:999px; background:rgba(20,24,21,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18)}
-.hctl[hidden]{display:none}
-.hctl > button{all:unset; cursor:pointer; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:#F4EFE4; font:400 20px/1 var(--display); opacity:.8}
-.hctl > button:hover{opacity:1; background:rgba(255,255,255,.12)}
-.hdots{display:flex; gap:2px}
-.hdots button{all:unset; cursor:pointer; width:18px; height:30px; display:grid; place-items:center}
-.hdots button::before{content:""; width:6px; height:6px; border-radius:50%; background:#F4EFE4; opacity:.4; transition:opacity .3s, transform .3s}
-.hdots button.on::before{opacity:1; transform:scale(1.3)}
-.hctl button:focus-visible{outline:2px solid #E0A43C; outline-offset:1px}
-@media (max-width:640px){.hctl{right:auto; left:50%; transform:translateX(-50%)}}
+.topbar__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#daynav {
+  list-style: none;
+  margin: 0;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+}
+#daynav::-webkit-scrollbar { display: none; }
+
+#daynav a {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 7px 11px;
+  border-radius: 999px;
+  opacity: 0.76;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+#daynav a:hover, #daynav a.on { opacity: 1; }
+.topbar--hero #daynav a.on { background: rgba(255, 255, 255, 0.18); }
+.topbar--solid #daynav a.on { background: rgba(23, 22, 20, 0.08); }
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.view-toggle, .lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(13, 15, 14, 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.topbar--solid .view-toggle,
+.topbar--solid .lang {
+  border-color: var(--line);
+  background: rgba(23, 22, 20, 0.05);
+}
+
+.view-toggle button, .lang button {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  opacity: 0.76;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), opacity 0.2s;
+}
+
+.view-toggle button[aria-pressed="true"],
+.lang button[aria-pressed="true"] {
+  opacity: 1;
+  background: #FAF7F2;
+  color: var(--obsidian);
+}
+
+.topbar--solid .view-toggle button[aria-pressed="true"],
+.topbar--solid .lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #FAF7F2;
+}
+
+/* ---------- Full-Bleed Hero Highlights Carousel ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 94svh;
+  min-height: 620px;
+  max-height: 960px;
+  background: var(--obsidian);
+  color: #FAF7F2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.slides { position: absolute; inset: 0; z-index: 1; }
+
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.85s var(--ease), transform 7.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.slides img.on {
+  opacity: 1;
+  transform: scale(1.0);
+  z-index: 2;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(10, 12, 11, 0.46) 0%, rgba(10, 12, 11, 0.08) 34%, rgba(10, 12, 11, 0.56) 66%, rgba(10, 12, 11, 0.92) 100%),
+    radial-gradient(ellipse at 18% 82%, rgba(10, 12, 11, 0.42) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.hero .inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(28px, 4.5vh, 48px);
+}
+
+.hero__topgrid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.hero__copy { max-width: 780px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.82);
+  margin: 0 0 14px;
+}
+
+.eyebrow a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(217, 169, 113, 0.7);
+}
+.eyebrow a:hover { color: var(--brass-light); }
+
+.sechead .eyebrow { color: var(--ink-muted); }
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 7.6vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  color: #FAF7F2;
+}
+
+.hero h1.long { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+
+.hero .sub {
+  font-weight: 300;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(250, 247, 242, 0.88);
+  margin: 0;
+  max-width: 58ch;
+}
+
+.hctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(13, 15, 14, 0.56);
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.hctl > button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: #FAF7F2;
+  transition: background 0.2s;
+}
+.hctl > button:hover { background: rgba(255, 255, 255, 0.16); }
+
+.hdots { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; }
+.hdots button {
+  width: 7px; height: 7px; border-radius: 999px;
+  background: rgba(250, 247, 242, 0.36);
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+.hdots button.on { width: 22px; background: var(--brass-light); }
+
+.hcount {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(250, 247, 242, 0.86);
+  padding: 0 4px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 38px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(250, 247, 242, 0.22);
+}
+
+.facts div span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.68);
+  margin-bottom: 4px;
+}
+
+.facts div b {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: #FAF7F2;
+  line-height: 1.1;
+}
+
+/* ---------- Layout & Route Atlas Band ---------- */
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.atlas-band {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+#percorso {
+  padding-block: clamp(48px, 6.5vw, 88px);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+.sechead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(26px, 3.5vw, 44px);
+}
+
+.sechead h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sechead .mapintro {
+  max-width: 48ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.mapgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.mapbox {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #DCE5E6;
+  min-height: 540px;
+  box-shadow: var(--shadow-sm);
+}
+
+#lmap { width: 100%; height: 100%; min-height: 540px; }
+#lmap.lmap--editorial .leaflet-tile-pane {
+  filter: sepia(0.14) saturate(0.80) contrast(0.97) brightness(1.01);
+}
+
+.mapmode {
+  position: absolute;
+  top: 16px; right: 16px;
+  z-index: 450;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.mapmode button {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.mapmode button[aria-pressed="true"] { background: var(--ink); color: #FAF7F2; }
+
+.pin {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--obsidian);
+  color: #FAF7F2;
+  border: 2px solid #FAF7F2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.pin.on {
+  background: var(--brass);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 5px rgba(184, 130, 74, 0.28), 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-tooltip.plabel {
+  background: var(--obsidian);
+  color: #FAF7F2;
+  border: 1px solid rgba(250, 247, 242, 0.18);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+.leaflet-tooltip.plabel::before { display: none; }
+
+/* SVG Fallback Map */
+svg.map { width: 100%; height: auto; display: block; background: #E9E2D4; }
+svg.map .land { fill: #E9E2D4; }
+svg.map .sea { fill: #CFE0E5; }
+svg.map .route { fill: none; stroke: var(--brass); stroke-width: 4; stroke-linecap: round; }
+svg.map .stop { cursor: pointer; }
+svg.map .stop .halo { fill: var(--brass); opacity: 0; }
+svg.map .stop.on .halo { opacity: 0.22; }
+svg.map .stop .dot { fill: var(--obsidian); stroke: #FAF7F2; stroke-width: 2; }
+svg.map .stop.on .dot { fill: var(--brass); }
+svg.map .stop .n { fill: #FAF7F2; font: 500 11px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+svg.map .stop .nm { fill: var(--ink); font: 500 12px var(--font-sans); }
+.legend { display: flex; justify-content: space-between; padding: 10px 14px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); background: var(--surface); border-top: 1px solid var(--line); }
+
+/* Right Stop Panel + Stop Rail + Stats */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card .body {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card .when {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 10px;
+}
+
+.card p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.card a.go {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(43, 91, 110, 0.4);
+  transition: color 0.2s, border-color 0.2s;
+}
+.card a.go:hover { color: var(--brass); border-bottom-color: var(--brass); }
+
+.stop-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.stop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.stop-chip:hover { border-color: var(--brass); color: var(--ink); }
+.stop-chip.on { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stats div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stats b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.stats span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+/* ---------- Editorial Day Chapters (Story Mode) ---------- */
+#giorni { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 7vw, 96px); }
+
+section.day {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.85fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: start;
+  padding-block: clamp(52px, 6.5vw, 88px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+section.day:last-child { border-bottom: 0; }
+
+.story {
+  position: sticky;
+  top: calc(var(--topbar-h) + 28px);
+}
+
+.story .num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.4rem, 5.5vw, 4.8rem);
+  line-height: 0.85;
+  color: var(--brass);
+  margin-bottom: 14px;
+}
+
+.story .date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 10px;
+}
+
+.story h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+
+.story p {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+}
+.story p:first-of-type { color: var(--ink); }
+
+.story .where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.story .where span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+/* 12-Col Asymmetric Magazine Photo Spread */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wall figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: pointer;
+  grid-column: span 6;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.wall figure.big { grid-column: span 12; }
+.wall figure:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+.wall figure img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.wall figure.big img { aspect-ratio: 16 / 9; }
+.wall figure.p img { aspect-ratio: 4 / 5; }
+.wall figure.sq img { aspect-ratio: 1 / 1; }
+.wall figure:hover img { transform: scale(1.035); }
+
+.wall figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0) 0%, rgba(13, 15, 14, 0.80) 100%);
+  color: #FAF7F2;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.wall figure:hover figcaption,
+.wall figure:focus-visible figcaption,
+.wall figure.big figcaption { opacity: 1; }
+
+/* Contact Sheet Gallery Mode */
+.gallery-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  margin-bottom: 28px;
+}
+
+.gallery-toolbar h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin: 0;
+}
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.filter-pill.on { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.contact-grid figure { grid-column: span 1 !important; }
+.contact-grid figure img { aspect-ratio: 4 / 3 !important; }
+
+/* ---------- Cinema Lightbox with Filmstrip ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 12, 11, 0.96);
+  color: #FAF7F2;
+  backdrop-filter: blur(20px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 18px clamp(16px, 3vw, 36px) 16px;
+  gap: 12px;
+}
+
+.lb__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lb__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(250, 247, 242, 0.76);
+}
+.lb__counter { color: var(--brass-light); }
+
+.lb__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lb__close:hover { background: rgba(255, 255, 255, 0.14); }
+.lb__close kbd { font-family: var(--font-mono); font-size: 0.62rem; opacity: 0.6; }
+
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb__fig {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+#lbimg {
+  max-width: 100%;
+  max-height: calc(100vh - 215px);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+#lbcap {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-style: italic;
+  color: rgba(250, 247, 242, 0.94);
+  text-align: center;
+  max-width: 68ch;
+}
+
+.lb__arrow {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 247, 242, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  font-size: 1.2rem;
+}
+.lb__arrow:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--brass-light); }
+
+.lb__stripwrap { display: flex; justify-content: center; overflow: hidden; }
+.lb__strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 6px 4px;
+  scrollbar-width: none;
+}
+.lb__strip::-webkit-scrollbar { display: none; }
+
+.strip-thumb {
+  flex: 0 0 64px;
+  height: 44px;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0.45;
+  border: 2px solid transparent;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.strip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.strip-thumb:hover { opacity: 0.85; }
+.strip-thumb.on { opacity: 1; border-color: var(--brass-light); transform: translateY(-2px); }
+
+/* ---------- Footer ---------- */
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 36px clamp(20px, 4vw, 56px);
+}
+
+footer.site-footer .wrap {
+  padding-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+#footertext {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+footer.site-footer a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--brass);
+  padding-bottom: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .mapgrid { grid-template-columns: 1fr; }
+  .mapbox, #lmap { min-height: 420px; }
+  section.day { grid-template-columns: 1fr; }
+  .story { position: static; }
+}
+
+@media (max-width: 720px) {
+  :root { --topbar-h: 60px; }
+  .topbar__inner { padding: 0 12px; gap: 8px; }
+  .topbar__nav { display: none; }
+  .back-pill { padding: 6px 10px; font-size: 0.64rem; letter-spacing: 0.06em; }
+  .view-toggle button, .lang button { padding: 5px 8px; font-size: 0.62rem; }
+  .wall figure, .wall figure.big { grid-column: span 12; }
+  .wall figcaption { opacity: 1; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage { grid-template-columns: 1fr; position: relative; }
+  .lb__arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    z-index: 4; width: 38px; height: 38px;
+    background: rgba(13, 15, 14, 0.72);
+  }
+  #lbprev { left: 4px; }
+  #lbnext { right: 4px; }
+  .lb__close kbd { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>
-<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true"><span class="fl" aria-hidden="true">🇮🇹</span>IT</button><button type="button" data-lang="en" aria-pressed="false"><span class="fl" aria-hidden="true">🇬🇧</span>EN</button></div>
+<header class="topbar topbar--hero" id="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../" class="back-pill" id="backlink" data-t="allTripsShort">← Viaggi</a>
+
+    <nav class="topbar__nav" aria-label="Giorni" data-ta="aria-label:days">
+      <ul id="daynav">
+        <li><a href="#percorso" class="on" data-t="route">Percorso</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar__right">
+      <div class="view-toggle" role="group" aria-label="Modalità vista">
+        <button type="button" data-mode="story" aria-pressed="true" data-t="storyMode">Racconto</button>
+        <button type="button" data-mode="gallery" aria-pressed="false" data-t="galleryMode">Galleria</button>
+      </div>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
 
 <header class="hero" id="top">
-  <div class="slides" id="slides"><img src="foto/r02.webp" alt="La gola del Tajo a Ronda sotto un cielo limpido" id="heroimg" class="on" fetchpriority="high"></div>
-  <div class="hctl" id="hctl" hidden><button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button><div class="hdots" id="hdots"></div><button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button></div>
-  <div class="wrap inner">
-    <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · 26 settembre 2026 · Andalusia</p>
-    <h1 id="herotitle">Ronda</h1>
-    <p class="sub" id="herosub">Una giornata da Málaga: il Tajo visto dall'alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.</p>
+  <div class="slides" id="slides">
+    <img src="foto/r02.webp" alt="La gola del Tajo a Ronda sotto un cielo limpido" id="heroimg" class="on" fetchpriority="high">
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="inner">
+    <div class="hero__topgrid">
+      <div class="hero__copy">
+        <p class="eyebrow" id="heroeye"><a href="../">Viaggi</a> · 26 settembre 2026 · Andalusia</p>
+        <h1 id="herotitle">Ronda</h1>
+        <p class="sub" id="herosub">Una giornata da Málaga: il Tajo visto dall&#x27;alto e da dentro, con i caschi in testa, poi una tavolata con la carne sulla pietra.</p>
+      </div>
+      <div class="hctl" id="hctl" hidden>
+        <button type="button" id="hprev" data-ta="aria-label:prev" aria-label="Foto precedente">‹</button>
+        <div class="hdots" id="hdots"></div>
+        <span class="hcount" id="hcount">01 / 05</span>
+        <button type="button" id="hnext" data-ta="aria-label:next" aria-label="Foto successiva">›</button>
+      </div>
+    </div>
     <div class="facts" id="facts"></div>
   </div>
 </header>
 
-<nav class="days" aria-label="Giorni" data-ta="aria-label:days"><div class="wrap"><ul id="daynav">
-  <li><a href="#percorso" data-t="route">Percorso</a></li>
-</ul></div></nav>
-
 <main>
-<section class="wrap" id="percorso">
-  <div class="sechead">
-    <p class="eyebrow" data-t="theRoute">Il percorso</p>
-    <h2 id="maptitle">Da Málaga alla città sul precipizio</h2>
-    <p data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+  <div class="atlas-band">
+    <section class="wrap" id="percorso">
+      <div class="sechead">
+        <div>
+          <p class="eyebrow" data-t="theRoute">Il percorso</p>
+          <h2 id="maptitle">Da Málaga alla città sul precipizio</h2>
+        </div>
+        <p class="mapintro" data-t="mapIntro">Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.</p>
+      </div>
+      <div class="mapgrid">
+        <div class="mapbox">
+          <div id="lmap" hidden></div>
+          <div class="mapmode" id="mapmode" hidden>
+            <button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button>
+            <button type="button" data-l="dark" aria-pressed="false" data-t="darkMap">Scura</button>
+            <button type="button" data-l="sat" aria-pressed="false">Satellite</button>
+          </div>
+          <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
+            <rect class="land" width="760" height="640"/>
+            <path class="sea" id="sea"/>
+            <path class="route" id="route"/>
+            <g id="stops"></g>
+          </svg>
+          <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
+        </div>
+        <div class="panel">
+          <article class="card" id="card" aria-live="polite"></article>
+          <div class="stop-rail" id="stoprail"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="mapgrid">
-    <div class="mapbox">
-      <div id="lmap" hidden></div>
-      <div class="mapmode" id="mapmode" hidden><button type="button" data-l="map" aria-pressed="true" data-t="map">Mappa</button><button type="button" data-l="sat" aria-pressed="false">Satellite</button></div>
-      <svg class="map" id="svgmap" viewBox="0 0 760 640" role="img" aria-label="Mappa schematica del percorso" data-ta="aria-label:mapAria">
-        <rect class="land" width="760" height="640"/>
-        <path class="sea" id="sea"/>
-        <path class="route" id="route"/>
-        <g id="stops"></g>
-      </svg>
-      <div class="legend" id="legend"><span data-t="legend1">— percorso</span><span data-t="legend2">Mappa schematica: costa approssimata</span></div>
-    </div>
-    <div class="panel">
-      <article class="card" id="card" aria-live="polite"></article>
-      <div class="stats" id="stats"></div>
-    </div>
-  </div>
-</section>
 
-<div class="wrap" id="giorni"></div>
+  <div class="wrap" id="giorni"></div>
 </main>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto" data-ta="aria-label:photo">
-  <div class="stage"><img id="lbimg" alt=""></div>
-  <div class="bar">
-    <div class="cap" id="lbcap"></div>
-    <div class="ctl"><button type="button" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">←</button><button type="button" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">→</button><button type="button" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close" data-t="close">Chiudi</button></div>
+  <div class="lb__top">
+    <div class="lb__meta">
+      <span class="lb__counter" id="lbcnt">01 / 50</span>
+      <span aria-hidden="true">·</span>
+      <span id="lbmeta"></span>
+    </div>
+    <button type="button" class="lb__close" id="lbclose" aria-label="Chiudi" data-ta="aria-label:close">
+      <span data-t="close">Chiudi</span>
+      <kbd>ESC</kbd>
+    </button>
+  </div>
+  <div class="stage" id="lbstage">
+    <button type="button" class="lb__arrow" id="lbprev" aria-label="Foto precedente" data-ta="aria-label:prev">‹</button>
+    <figure class="lb__fig">
+      <img id="lbimg" alt="">
+      <figcaption id="lbcap"></figcaption>
+    </figure>
+    <button type="button" class="lb__arrow" id="lbnext" aria-label="Foto successiva" data-ta="aria-label:next">›</button>
+  </div>
+  <div class="lb__stripwrap">
+    <div class="lb__strip" id="lbstrip" role="listbox" aria-label="Miniature"></div>
   </div>
 </div>
 
-<footer class="wrap">
-  <p id="footertext">Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.</p>
-  <p><a href="../" data-t="allTrips">← Tutti i viaggi</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footertext">Foto di famiglia, 26 settembre 2026. Percorso ricostruito dai dati delle foto.</p>
+    <a href="../" data-t="allTrips">← Tutti i viaggi</a>
+  </div>
 </footer>
 
 <script>
@@ -243,192 +1120,509 @@ const CFG = {"pagetitle": {"it": "Ronda, settembre 2026", "en": "Ronda, Septembe
 const TRIP = CFG.trip;
 const PHOTOS = [{"id": "r02", "day": 1, "cap": {"it": "Il Tajo di Ronda, cento metri di vuoto", "en": "The Tajo of Ronda, a hundred-metre drop"}, "t": "12:17", "w": 1800, "h": 1350, "lat": 36.73906, "lon": -5.16624}, {"id": "r00", "day": 1, "cap": {"it": "Tutti al belvedere", "en": "Everyone at the viewpoint"}, "t": "12:11", "w": 1800, "h": 1350, "lat": 36.7408, "lon": -5.16595}, {"id": "r03", "day": 1, "cap": {"it": "Caschi in testa per il sentiero nella gola", "en": "Helmets on for the gorge trail"}, "t": "12:31", "w": 1800, "h": 1350, "lat": 36.73941, "lon": -5.16748}, {"id": "r05", "day": 1, "cap": "", "t": "12:45", "w": 1350, "h": 1800, "lat": 36.74061, "lon": -5.16581}, {"id": "r06", "day": 1, "cap": {"it": "La passerella dentro il Tajo", "en": "The walkway inside the Tajo"}, "t": "12:46", "w": 1350, "h": 1800, "lat": 36.74008, "lon": -5.1655}, {"id": "r09", "day": 1, "cap": "", "t": "12:50", "w": 1800, "h": 1350, "lat": 36.74063, "lon": -5.16421}, {"id": "r10", "day": 1, "cap": "", "t": "12:54", "w": 1350, "h": 1800, "lat": 36.74054, "lon": -5.16554}, {"id": "r13", "day": 1, "cap": {"it": "Il mirador sulla Serranía", "en": "The mirador over the Serranía"}, "t": "13:41", "w": 1800, "h": 1350, "lat": 36.74122, "lon": -5.168}, {"id": "r16", "day": 1, "cap": "", "t": "13:43", "w": 1800, "h": 1350, "lat": 36.74123, "lon": -5.16799}, {"id": "r18", "day": 1, "cap": {"it": "La tavolata", "en": "The long table"}, "t": "14:58", "w": 1800, "h": 1350, "lat": 36.75438, "lon": -5.16101}, {"id": "r20", "day": 1, "cap": {"it": "La chuleta sulla pietra", "en": "Chuleta on the hot stone"}, "t": "15:24", "w": 1350, "h": 1800, "lat": 36.7544, "lon": -5.1609}, {"id": "r17", "day": 1, "cap": {"it": "Un Ribera del Duero per brindare", "en": "A Ribera del Duero for the toast"}, "t": "14:44", "w": 1350, "h": 1800, "lat": 36.75438, "lon": -5.16099}];
 const STOPS = TRIP.stops, DAYS = TRIP.days;
-const UI={
- it:{route:"Percorso",theRoute:"Il percorso",mapIntro:"Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; la mappa si ingrandisce e passa al satellite.",map:"Mappa",legend1:"— percorso",legend2:"Mappa schematica: costa approssimata",close:"Chiudi",allTrips:"← Tutti i viaggi",days:"Giorni",mapAria:"Mappa schematica del percorso",prev:"Foto precedente",next:"Foto successiva",goDay:"Vai al giorno →",trips:"Viaggi",of:"di",photo:"Foto",slide:"Immagine"},
- en:{route:"Route",theRoute:"The route",mapIntro:"Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the single photos; zoom in on the map or switch to satellite.",map:"Map",legend1:"— route",legend2:"Sketch map: coastline approximate",close:"Close",allTrips:"← All trips",days:"Days",mapAria:"Sketch map of the route",prev:"Previous photo",next:"Next photo",goDay:"Go to day →",trips:"Trips",of:"of",photo:"Photo",slide:"Slide"}};
-let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="it"||q==="en")return q;const s=localStorage.getItem("salber-lang");if(s==="it"||s==="en")return s;}catch(e){}return /^en\b/i.test(navigator.language||"")?"en":"it";})();
-const t=v=>(v&&typeof v==="object"&&!Array.isArray(v))?(v[LANG]??v.it):v;
-const u=k=>UI[LANG][k];
-const NS="http://www.w3.org/2000/svg";
-function el(tag,attrs,parent,ns){const e=ns?document.createElementNS(NS,tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
-const $=id=>document.getElementById(id);
-const byId=Object.fromEntries(PHOTOS.map(p=>[p.id,p]));
-const cap=p=>t(p.cap)||"";
-let curStop=TRIP.startStop,kmVal=null,mapHooks=null;
+const UI = {
+  it: {
+    route: "Percorso", theRoute: "Atlante del Percorso",
+    mapIntro: "Ricostruito dalle foto: ogni scatto porta con sé ora e posizione. I numeri sono le tappe, i puntini blu le singole foto; scegli tra mappa, scura o satellite.",
+    map: "Mappa", darkMap: "Scura", legend1: "— percorso", legend2: "Mappa schematica: costa approssimata",
+    close: "Chiudi", allTrips: "← Tutti i viaggi", allTripsShort: "← Viaggi",
+    storyMode: "Racconto", galleryMode: "Galleria", contactSheet: "Provini a Contatto",
+    photographs: "fotografie", allDays: "Tutti i giorni",
+    days: "Giorni", mapAria: "Mappa schematica del percorso",
+    prev: "Foto precedente", next: "Foto successiva", goDay: "Vai al capitolo →",
+    trips: "Viaggi", of: "di", photo: "Foto", slide: "Immagine"
+  },
+  en: {
+    route: "Route", theRoute: "Interactive Route Atlas",
+    mapIntro: "Rebuilt from the photos: each shot carries its time and place. Numbers are the stops, blue dots the individual photos; switch between Atlas, Noir, or Satellite.",
+    map: "Atlas", darkMap: "Noir", legend1: "— route", legend2: "Sketch map: coastline approximate",
+    close: "Close", allTrips: "← All trips", allTripsShort: "← All Trips",
+    storyMode: "Story", galleryMode: "Gallery", contactSheet: "Contact Sheet",
+    photographs: "Photographs", allDays: "All Days",
+    days: "Days", mapAria: "Sketch map of the route",
+    prev: "Previous photo", next: "Next photo", goDay: "Read chapter →",
+    trips: "Trips", of: "of", photo: "Photo", slide: "Slide"
+  }
+};
 
-/* page texts: hero, labels, facts, stats, day nav */
-function renderTexts(){
-  document.documentElement.lang=LANG;
-  document.title=t(CFG.pagetitle);
-  $("heroimg").alt=t(CFG.heroalt);
-  const ey=$("heroeye");ey.textContent="";el("a",{href:"../"},ey).textContent=u("trips");ey.append(" · "+t(CFG.dates)+" · "+t(CFG.region));
-  $("herotitle").textContent=t(CFG.title);$("herotitle").classList.toggle("long",Math.max(...t(CFG.title).split(" ").map(w=>w.length))>8||t(CFG.title).length>14);$("herosub").textContent=t(CFG.sub);
-  $("maptitle").textContent=t(CFG.maptitle);$("footertext").textContent=t(CFG.footer);
-  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=u(e.dataset.t);});
-  document.querySelectorAll("[data-ta]").forEach(e=>{const [a,k]=e.dataset.ta.split(":");e.setAttribute(a,u(k));});
-  const f=$("facts");f.innerHTML="";TRIP.facts.forEach(([k,v])=>{const d=el("div",{},f);el("span",{},d).textContent=t(k);el("b",{},d).textContent=t(v);});
-  const s=$("stats");s.innerHTML="";TRIP.stats.forEach(([v,k],i)=>{const d=el("div",{},s);const b=el("b",{},d);b.textContent=(i===0&&kmVal!=null)?kmVal:t(v);if(i===0)b.id="km";el("span",{},d).textContent=t(k);});
-  const n=$("daynav");n.querySelectorAll("li.d").forEach(x=>x.remove());DAYS.forEach(d=>{const li=el("li",{class:"d"},n);el("a",{href:"#"+d.id},li).textContent=t(d.nav);});
-  navCue();
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false"));
-}
-
-function navCue(){const n=$("daynav");n.classList.toggle("more",n.scrollLeft+n.clientWidth<n.scrollWidth-4);}
-$("daynav").addEventListener("scroll",navCue,{passive:true});addEventListener("resize",navCue);
-
-/* drawn fallback map */
-const F=TRIP.frame; // [lon0,lat0(top),lon1,lat1(bottom)]
-const P=(lon,lat)=>[((lon-F[0])/(F[2]-F[0])*760).toFixed(1),((F[1]-lat)/(F[1]-F[3])*640).toFixed(1)];
-(function(){
-  if(TRIP.sea)$("sea").setAttribute("d","M"+TRIP.sea.map(([a,b])=>P(a,b).join(" ")).join(" L")+" Z");
-  const pts=TRIP.route.map(([a,b])=>P(a,b).map(Number));
-  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}d+=` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
-  $("route").setAttribute("d",d);
+let LANG = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "it" || q === "en") return q;
+    const s = localStorage.getItem("salber-lang");
+    if (s === "it" || s === "en") return s;
+  } catch (e) {}
+  return /^en\b/i.test(navigator.language || "") ? "en" : "it";
 })();
-function renderSvgStops(){
-  const sg=$("stops");sg.innerHTML="";
-  STOPS.forEach(s=>{const [x,y]=P(s.lon,s.lat);const g=el("g",{class:"stop"+(s.id===curStop?" on":""),tabindex:"0",role:"button","aria-label":t(s.name),"data-id":s.id},sg,true);
-    el("circle",{class:"halo",cx:x,cy:y,r:20},g,true);el("circle",{class:"dot",cx:x,cy:y,r:11},g,true);
-    el("text",{class:"n",x:x,y:+y+.5},g,true).textContent=s.n;el("text",{class:"nm",x:+x+(s.lx??14),y:+y+(s.ly??5)},g,true).textContent=t(s.name);
-    g.addEventListener("click",()=>select(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id);}});});
+
+const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[LANG] ?? v.it) : v;
+const u = k => UI[LANG][k];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, ns) {
+  const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
 }
-function select(id){
-  curStop=id;const s=STOPS.find(x=>x.id===id),card=$("card");
-  document.querySelectorAll(".map .stop").forEach(g=>g.classList.toggle("on",g.dataset.id===id));
-  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("on",p.dataset.id===id));
-  card.innerHTML="";
-  const img=el("img",{src:"foto/"+s.photo+"-t.webp",alt:(byId[s.photo]&&cap(byId[s.photo]))||t(s.name),loading:"lazy"},card);
-  img.addEventListener("click",()=>openLB(PHOTOS.indexOf(byId[s.photo])));
-  const b=el("div",{class:"body"},card);
-  el("span",{class:"when"},b).textContent=t(s.when);el("h3",{},b).textContent=t(s.name);el("p",{},b).textContent=t(s.text);
-  if(s.go)el("a",{class:"go",href:"#"+s.go},b).textContent=u("goDay");
-  if(window.stopLabels)stopLabels();
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(PHOTOS.map(p => [p.id, p]));
+const cap = p => (p && t(p.cap)) || "";
+const fext = id => (byId[id] && byId[id].ext) || "webp";
+const thumbSrc = id => "foto/" + id + "-t." + fext(id);
+const fullSrc = id => "foto/" + id + "." + fext(id);
+const fmtCoord = (lat, lon) => (lat != null && lon != null)
+  ? `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"} · ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`
+  : "";
+
+let curStop = TRIP.startStop, kmVal = null, mapHooks = null, mapInstance = null;
+let viewMode = "story", galleryDay = "all";
+
+/* adaptive header theme */
+function syncHeader() {
+  const hero = $("top"), bar = $("topbar");
+  if (!hero || !bar) return;
+  const solid = scrollY > hero.offsetHeight - 88;
+  bar.classList.toggle("topbar--solid", solid);
+  bar.classList.toggle("topbar--hero", !solid);
+}
+addEventListener("scroll", syncHeader, { passive: true });
+addEventListener("resize", syncHeader);
+
+/* page texts */
+function renderTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t(CFG.pagetitle);
+  $("heroimg").alt = t(CFG.heroalt);
+  const ey = $("heroeye");
+  ey.textContent = "";
+  el("a", { href: "../" }, ey).textContent = u("trips");
+  ey.append(" · " + t(CFG.dates) + " · " + t(CFG.region));
+  const titleStr = t(CFG.title);
+  $("herotitle").textContent = titleStr;
+  $("herotitle").classList.toggle("long", Math.max(...titleStr.split(" ").map(w => w.length)) > 9 || titleStr.length > 14);
+  $("herosub").textContent = t(CFG.sub);
+  $("maptitle").textContent = t(CFG.maptitle);
+  $("footertext").textContent = t(CFG.footer);
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = u(e.dataset.t); });
+  document.querySelectorAll("[data-ta]").forEach(e => { const [a, k] = e.dataset.ta.split(":"); e.setAttribute(a, u(k)); });
+
+  const f = $("facts"); f.innerHTML = "";
+  TRIP.facts.forEach(([k, v]) => {
+    const d = el("div", {}, f);
+    el("span", {}, d).textContent = t(k);
+    el("b", {}, d).textContent = t(v);
+  });
+
+  const s = $("stats"); s.innerHTML = "";
+  TRIP.stats.forEach(([v, k], i) => {
+    const d = el("div", {}, s);
+    const b = el("b", {}, d);
+    b.textContent = (i === 0 && kmVal != null) ? kmVal : t(v);
+    if (i === 0) b.id = "km";
+    el("span", {}, d).textContent = t(k);
+  });
+
+  const n = $("daynav");
+  n.querySelectorAll("li.d").forEach(x => x.remove());
+  DAYS.forEach(d => {
+    const li = el("li", { class: "d" }, n);
+    el("a", { href: "#" + d.id }, li).textContent = t(d.nav);
+  });
+
+  const rail = $("stoprail"); rail.innerHTML = "";
+  STOPS.forEach(st => {
+    const btn = el("button", { type: "button", class: "stop-chip" + (st.id === curStop ? " on" : ""), "data-stop": st.id }, rail);
+    btn.textContent = st.n + " · " + t(st.name);
+    btn.addEventListener("click", () => select(st.id, true));
+  });
+
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+  document.querySelectorAll(".view-toggle button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === viewMode ? "true" : "false"));
 }
 
-/* days */
-function renderDays(){
-  const root=$("giorni");root.innerHTML="";
-  DAYS.forEach((d,di)=>{
-    const sec=el("section",{class:"day",id:d.id},root);
-    const st=el("div",{class:"story"},sec);
-    el("div",{class:"num"},st).textContent=di+1;
-    el("span",{class:"date"},st).textContent=t(d.date);
-    el("h3",{},st).textContent=t(d.title);
-    t(d.text).forEach(x=>{el("p",{},st).textContent=t(x);});
-    const wh=el("div",{class:"where"},st);d.where.forEach(w=>{el("span",{},wh).textContent=t(w);});
-    const wall=el("div",{class:"wall"},sec);
-    PHOTOS.filter(p=>p.day===di+1).forEach((p,k)=>{
-      const big=k===0||(cap(p)&&k%5===0);
-      const f=el("figure",{class:(p.w>=p.h?"l":"p")+(big?" big":""),tabindex:"0",role:"button","aria-label":cap(p)||t(d.title)},wall);
-      el("img",{src:"foto/"+p.id+"-t.webp",alt:cap(p)||t(d.title),loading:"lazy",width:p.w,height:p.h},f);
-      if(cap(p))el("figcaption",{},f).textContent=cap(p);
-      const open=()=>openLB(PHOTOS.indexOf(p));
-      f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+/* SVG fallback map */
+const F = TRIP.frame;
+const P = (lon, lat) => [((lon - F[0]) / (F[2] - F[0]) * 760).toFixed(1), ((F[1] - lat) / (F[1] - F[3]) * 640).toFixed(1)];
+(function () {
+  if (TRIP.sea) $("sea").setAttribute("d", "M" + TRIP.sea.map(([a, b]) => P(a, b).join(" ")).join(" L") + " Z");
+  const pts = TRIP.route.map(([a, b]) => P(a, b).map(Number));
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${x0} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2}`;
+  }
+  d += ` L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  $("route").setAttribute("d", d);
+})();
+
+function renderSvgStops() {
+  const sg = $("stops"); sg.innerHTML = "";
+  STOPS.forEach(s => {
+    const [x, y] = P(s.lon, s.lat);
+    const g = el("g", { class: "stop" + (s.id === curStop ? " on" : ""), tabindex: "0", role: "button", "aria-label": t(s.name), "data-id": s.id }, sg, true);
+    el("circle", { class: "halo", cx: x, cy: y, r: 20 }, g, true);
+    el("circle", { class: "dot", cx: x, cy: y, r: 11 }, g, true);
+    el("text", { class: "n", x: x, y: +y + 0.5 }, g, true).textContent = s.n;
+    el("text", { class: "nm", x: +x + (s.lx ?? 14), y: +y + (s.ly ?? 5) }, g, true).textContent = t(s.name);
+    g.addEventListener("click", () => select(s.id));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s.id); } });
+  });
+}
+
+function select(id, fly = false) {
+  curStop = id;
+  const s = STOPS.find(x => x.id === id) || STOPS[0], card = $("card");
+  document.querySelectorAll(".map .stop").forEach(g => g.classList.toggle("on", g.dataset.id === id));
+  document.querySelectorAll(".pin").forEach(p => p.classList.toggle("on", p.dataset.id === id));
+  document.querySelectorAll("#stoprail .stop-chip").forEach(c => c.classList.toggle("on", c.dataset.stop === id));
+  card.innerHTML = "";
+  const img = el("img", { src: thumbSrc(s.photo), alt: (byId[s.photo] && cap(byId[s.photo])) || t(s.name), loading: "lazy" }, card);
+  img.addEventListener("click", () => openLB(PHOTOS.indexOf(byId[s.photo])));
+  const b = el("div", { class: "body" }, card);
+  el("span", { class: "when" }, b).textContent = t(s.when) + " · " + fmtCoord(s.lat, s.lon);
+  el("h3", {}, b).textContent = t(s.name);
+  el("p", {}, b).textContent = t(s.text);
+  if (s.go) {
+    const a = el("a", { class: "go", href: "#" + s.go }, b);
+    a.textContent = u("goDay");
+    a.addEventListener("click", () => {
+      if (viewMode === "gallery") { viewMode = "story"; renderAll(); }
+    });
+  }
+  if (window.stopLabels) stopLabels();
+  if (fly && mapInstance) {
+    mapInstance.flyTo([s.lat, s.lon], Math.max(mapInstance.getZoom(), 11), { duration: 0.7 });
+  }
+}
+
+/* story & gallery rendering */
+function makeFigure(p, fallbackTitle, extraCls) {
+  const cls = (p.w === p.h ? "sq" : (p.w >= p.h ? "l" : "p")) + (extraCls ? " " + extraCls : "");
+  const f = el("figure", { class: cls, tabindex: "0", role: "button", "aria-label": cap(p) || fallbackTitle });
+  el("img", { src: thumbSrc(p.id), alt: cap(p) || fallbackTitle, loading: "lazy", decoding: "async", width: p.w, height: p.h }, f);
+  if (cap(p)) el("figcaption", {}, f).textContent = cap(p);
+  const idx = PHOTOS.indexOf(p);
+  f.addEventListener("click", () => openLB(idx));
+  f.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      requestAnimationFrame(() => openLB(idx));
+    }
+  });
+  return f;
+}
+
+function renderDays() {
+  const root = $("giorni"); root.innerHTML = "";
+  if (viewMode === "gallery") {
+    const filtered = galleryDay === "all" ? PHOTOS : PHOTOS.filter(p => p.day === Number(galleryDay));
+    const tb = el("div", { class: "gallery-toolbar" }, root);
+    const left = el("div", {}, tb);
+    el("p", { class: "eyebrow" }, left).textContent = u("contactSheet");
+    left.firstChild.style.color = "var(--ink-muted)";
+    el("h2", {}, left).textContent = filtered.length + " " + u("photographs");
+    const pills = el("div", { class: "filter-pills", role: "group" }, tb);
+    const allBtn = el("button", { type: "button", class: "filter-pill" + (galleryDay === "all" ? " on" : "") }, pills);
+    allBtn.textContent = u("allDays");
+    allBtn.addEventListener("click", () => { galleryDay = "all"; renderDays(); });
+    DAYS.forEach((d, di) => {
+      const btn = el("button", { type: "button", class: "filter-pill" + (String(galleryDay) === String(di + 1) ? " on" : "") }, pills);
+      btn.textContent = t(d.nav);
+      btn.addEventListener("click", () => { galleryDay = String(di + 1); renderDays(); });
+    });
+    const grid = el("div", { class: "wall contact-grid" }, root);
+    filtered.forEach(p => grid.appendChild(makeFigure(p, t(DAYS[p.day - 1].title), "")));
+    return;
+  }
+
+  DAYS.forEach((d, di) => {
+    const sec = el("section", { class: "day", id: d.id }, root);
+    const st = el("div", { class: "story" }, sec);
+    el("div", { class: "num" }, st).textContent = String(di + 1).padStart(2, "0");
+    el("span", { class: "date" }, st).textContent = t(d.date);
+    el("h3", {}, st).textContent = t(d.title);
+    t(d.text).forEach(x => { el("p", {}, st).textContent = t(x); });
+    const wh = el("div", { class: "where" }, st);
+    d.where.forEach(w => { el("span", {}, wh).textContent = t(w); });
+    const wall = el("div", { class: "wall" }, sec);
+    PHOTOS.filter(p => p.day === di + 1).forEach((p, k) => {
+      const big = k === 0 && p.w >= p.h;
+      wall.appendChild(makeFigure(p, t(d.title), big ? "big" : ""));
     });
   });
 }
 
-/* hero highlights: crossfade carousel (optional "hero_slides" in config) */
-const SLIDES=(()=>{const ids=(CFG.hero_slides||[]).filter(id=>byId[id]&&id!==CFG.hero);return ids.length?[CFG.hero,...ids]:[CFG.hero];})();
-let slideI=0,slideTimer=null,slidePaused=false,slideStopped=false;
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function slideAlt(i){return i===0?t(CFG.heroalt):(cap(byId[SLIDES[i]])||t(CFG.title));}
-function renderSlideTexts(){
-  const imgs=$("slides").querySelectorAll("img");imgs.forEach((im,i)=>{im.alt=slideAlt(i);});
-  $("hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-label",u("slide")+" "+(i+1)));
+/* hero highlights carousel */
+const SLIDES = (() => {
+  const ids = (CFG.hero_slides || []).filter(id => byId[id] && id !== CFG.hero);
+  return ids.length ? [CFG.hero, ...ids] : [CFG.hero];
+})();
+let slideI = 0, slidePaused = false, slideStopped = false;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function slideAlt(i) { return i === 0 ? t(CFG.heroalt) : (cap(byId[SLIDES[i]]) || t(CFG.title)); }
+function renderSlideTexts() {
+  $("slides").querySelectorAll("img").forEach((im, i) => { im.alt = slideAlt(i); });
+  $("hdots").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-label", u("slide") + " " + (i + 1)));
 }
-function goSlide(i){
-  if(SLIDES.length<2)return;slideI=(i+SLIDES.length)%SLIDES.length;
-  $("slides").querySelectorAll("img").forEach((im,k)=>{const on=k===slideI;im.classList.toggle("on",on);im.setAttribute("aria-hidden",on?"false":"true");});
-  $("hdots").querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",k===slideI);b.setAttribute("aria-current",k===slideI?"true":"false");});
+function goSlide(i) {
+  if (SLIDES.length < 2) return;
+  slideI = (i + SLIDES.length) % SLIDES.length;
+  $("slides").querySelectorAll("img").forEach((im, k) => {
+    const on = k === slideI;
+    im.classList.toggle("on", on);
+    im.setAttribute("aria-hidden", on ? "false" : "true");
+  });
+  $("hdots").querySelectorAll("button").forEach((b, k) => {
+    b.classList.toggle("on", k === slideI);
+    b.setAttribute("aria-current", k === slideI ? "true" : "false");
+  });
+  $("hcount").textContent = String(slideI + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
 }
-function tick(){if(!slidePaused&&!slideStopped&&!document.hidden)goSlide(slideI+1);}
-function manual(i){slideStopped=true;goSlide(i);}
-if(SLIDES.length>1){
-  const box=$("slides"),dots=$("hdots"),ctl=$("hctl"),hero=document.querySelector(".hero");
-  SLIDES.slice(1).forEach(id=>{el("img",{"data-src":"foto/"+id+".webp",alt:"",decoding:"async","aria-hidden":"true"},box);});
-  SLIDES.forEach((id,i)=>{const b=el("button",{type:"button"},dots);b.addEventListener("click",()=>manual(i));});
-  ctl.hidden=false;
-  $("hprev").addEventListener("click",()=>manual(slideI-1));$("hnext").addEventListener("click",()=>manual(slideI+1));
-  hero.addEventListener("mouseenter",()=>{slidePaused=true;});hero.addEventListener("mouseleave",()=>{slidePaused=false;});
-  ctl.addEventListener("focusin",()=>{slidePaused=true;});ctl.addEventListener("focusout",()=>{slidePaused=false;});
-  let sx=null,sy=null;
-  hero.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-  hero.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))manual(slideI+(dx<0?1:-1));sx=null;},{passive:true});
-  /* the first photo loads as before; the others only after the page has loaded */
-  const loadRest=()=>box.querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src");});
-  if(document.readyState==="complete")setTimeout(loadRest,300);else addEventListener("load",()=>setTimeout(loadRest,300));
+if (SLIDES.length > 1) {
+  const box = $("slides"), dots = $("hdots"), ctl = $("hctl"), hero = $("top");
+  SLIDES.slice(1).forEach(id => { el("img", { "data-src": fullSrc(id), alt: "", decoding: "async", "aria-hidden": "true" }, box); });
+  SLIDES.forEach((_, i) => { const b = el("button", { type: "button" }, dots); b.addEventListener("click", () => { slideStopped = true; goSlide(i); }); });
+  ctl.hidden = false;
+  $("hprev").addEventListener("click", () => { slideStopped = true; goSlide(slideI - 1); });
+  $("hnext").addEventListener("click", () => { slideStopped = true; goSlide(slideI + 1); });
+  hero.addEventListener("mouseenter", () => { slidePaused = true; });
+  hero.addEventListener("mouseleave", () => { slidePaused = false; });
+  ctl.addEventListener("focusin", () => { slidePaused = true; });
+  ctl.addEventListener("focusout", () => { slidePaused = false; });
+  let sx = null, sy = null;
+  hero.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { slideStopped = true; goSlide(slideI + (dx < 0 ? 1 : -1)); }
+    sx = null;
+  }, { passive: true });
+  const loadRest = () => box.querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+  if (document.readyState === "complete") setTimeout(loadRest, 250);
+  else addEventListener("load", () => setTimeout(loadRest, 250));
   goSlide(0);
-  if(!reduceMotion)slideTimer=setInterval(tick,6000);
+  if (!reduceMotion) setInterval(() => { if (!slidePaused && !slideStopped && !document.hidden) goSlide(slideI + 1); }, 6200);
 }
 
-/* lightbox */
-const lb=$("lb"),lbimg=$("lbimg"),lbcap=$("lbcap");
-let cur=0,lastFocus=null;
-function show(i){cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur],k=cur;lbimg.src="foto/"+p.id+"-t.webp";const full=new Image();full.onload=()=>{if(cur===k)lbimg.src=full.src;};full.src="foto/"+p.id+".webp";lbimg.alt=cap(p)||u("photo");lbcap.innerHTML="";lbcap.append(document.createTextNode(cap(p)||" "));const s=document.createElement("small");s.textContent=t(DAYS[p.day-1].date)+(p.t?" · "+p.t:"")+" · "+(cur+1)+" "+u("of")+" "+PHOTOS.length;lbcap.append(s);}
-let openedAt=0;
-/* focus moves to Close only after the opening key is released, so Enter can't also press Close */
-function openLB(i){lastFocus=document.activeElement;show(i);lb.hidden=false;openedAt=performance.now();document.body.style.overflow="hidden";
-  const f=()=>{if(!lb.hidden)$("lbclose").focus();};document.addEventListener("keyup",f,{once:true});setTimeout(f,400);}
-function closeLB(){if(performance.now()-openedAt<350)return;lb.hidden=true;document.body.style.overflow="";lastFocus&&lastFocus.focus();}
-$("lbprev").onclick=()=>show(cur-1);
-$("lbnext").onclick=()=>show(cur+1);
-$("lbclose").onclick=closeLB;
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))closeLB();});
-document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
-let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
-lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
+/* cinema lightbox with filmstrip */
+const lb = $("lb"), lbimg = $("lbimg"), lbcap = $("lbcap"), lbstrip = $("lbstrip");
+let cur = 0, lastFocus = null, stripBuilt = false;
 
-function renderAll(){renderTexts();if(typeof renderSlideTexts==="function"&&SLIDES.length>1)renderSlideTexts();renderSvgStops();select(curStop);renderDays();if(!lb.hidden)show(cur);if(mapHooks)mapHooks();}
+function buildStrip() {
+  if (stripBuilt) return;
+  stripBuilt = true;
+  lbstrip.innerHTML = "";
+  PHOTOS.forEach((p, i) => {
+    const b = el("button", { type: "button", class: "strip-thumb", "aria-label": cap(p) || (u("photo") + " " + (i + 1)) }, lbstrip);
+    el("img", { src: thumbSrc(p.id), alt: "", loading: "lazy" }, b);
+    b.addEventListener("click", () => show(i));
+  });
+}
+
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[cur], k = cur;
+  lbimg.src = thumbSrc(p.id);
+  const full = new Image();
+  full.onload = () => { if (cur === k) lbimg.src = full.src; };
+  full.src = fullSrc(p.id);
+  lbimg.alt = cap(p) || u("photo");
+  lbcap.textContent = cap(p) || "";
+  $("lbcnt").textContent = String(cur + 1).padStart(2, "0") + " / " + String(PHOTOS.length).padStart(2, "0");
+  const coords = fmtCoord(p.lat, p.lon);
+  $("lbmeta").textContent = t(DAYS[p.day - 1].date) + (p.t ? " · " + p.t : "") + (coords ? " · " + coords : "");
+  lbstrip.querySelectorAll(".strip-thumb").forEach((th, idx) => {
+    const on = idx === cur;
+    th.classList.toggle("on", on);
+    if (on) th.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+}
+
+function openLB(i) {
+  if (i < 0) return;
+  buildStrip();
+  lastFocus = document.activeElement;
+  show(i);
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => $("lbclose").focus());
+}
+
+function closeLB() {
+  lb.hidden = true;
+  document.body.style.overflow = "";
+  lastFocus && lastFocus.focus();
+}
+
+$("lbprev").onclick = () => show(cur - 1);
+$("lbnext").onclick = () => show(cur + 1);
+$("lbclose").onclick = closeLB;
+lb.addEventListener("click", e => { if (e.target === lb || e.target === $("lbstage")) closeLB(); });
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+let tx = null;
+$("lbstage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+$("lbstage").addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 48) show(cur + (dx < 0 ? 1 : -1));
+  tx = null;
+}, { passive: true });
+
+function renderAll() {
+  renderTexts();
+  if (SLIDES.length > 1) renderSlideTexts();
+  renderSvgStops();
+  select(curStop, false);
+  renderDays();
+  if (!lb.hidden) show(cur);
+  if (mapHooks) mapHooks();
+  syncHeader();
+}
 renderAll();
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
-  if(b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem("salber-lang",LANG);}catch(e){}
-  const y=scrollY;renderAll();scrollTo(0,y);
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === LANG) return;
+  LANG = b.dataset.lang;
+  try { localStorage.setItem("salber-lang", LANG); } catch (e) {}
+  const y = scrollY;
+  renderAll();
+  scrollTo(0, y);
 }));
 
-/* real map (on salber.it); stays on the drawn map if tiles can't load */
-(function(){
-  if(!window.L)return;
-  const box=$("lmap"),svg=$("svgmap"),legend=$("legend"),mode=$("mapmode");
-  box.hidden=false;
-  const map=L.map(box,{scrollWheelZoom:false});
-  const layers={map:L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
-                sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar"})};
-  let fails=0,loaded=0;
-  layers.map.on("tileload",()=>{loaded++;});layers.map.on("tileerror",()=>{fails++;if(fails>3&&loaded===0)fallback();});
-  layers.map.addTo(map);setTimeout(()=>{if(loaded===0)fallback();},6000);
-  function fallback(){try{map.remove();}catch(e){}mapHooks=null;box.hidden=true;mode.hidden=true;svg.style.display="";legend.style.display="";}
-  svg.style.display="none";legend.style.display="none";mode.hidden=false;
-  mode.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[b.dataset.l].addTo(map);mode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));}));
-  const line=L.polyline(TRIP.route.map(([a,b])=>[b,a]),{color:"#E0A43C",weight:5,opacity:.9}).addTo(map);
-  const wp=TRIP.routeWaypoints||STOPS.map(s=>[s.lon,s.lat]);
-  if(TRIP.routing!==false)fetch("https://router.project-osrm.org/route/v1/driving/"+wp.map(([a,b])=>a+","+b).join(";")+"?overview=full&geometries=geojson")
-    .then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){line.setLatLngs(c.map(([x,y])=>[y,x]));kmVal=Math.round(j.routes[0].distance/1000);const k=$("km");if(k)k.textContent=kmVal;}}).catch(()=>{});
-  const tip=p=>'<img src="foto/'+p.id+'-t.webp" style="width:140px;display:block;border-radius:3px" alt="">'+(cap(p)?'<div style="max-width:140px;white-space:normal;margin-top:4px"></div>':'');
-  const pm=[],sm=[];
-  PHOTOS.forEach((p,i)=>{if(p.lat==null)return;const j=(i%5-2)*0.00012;
-    pm.push([p,L.circleMarker([p.lat+j,p.lon-j],{radius:6,color:"#fff",weight:2,fillColor:"#2B7F96",fillOpacity:.95})
-     .bindTooltip("",{direction:"top",offset:[0,-6]}).on("click",()=>openLB(i)).addTo(map)]);});
-  STOPS.forEach(s=>{const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:'<div class="pin" data-id="'+s.id+'">'+s.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);
-    m.on("click",()=>select(s.id));sm.push([s,m]);});
-  /* permanent label only on the selected stop; the others show theirs on hover or tap */
-  window.stopLabels=()=>sm.forEach(([s,m])=>{const on=s.id===curStop;m.unbindTooltip();m.bindTooltip(t(s.name),{permanent:on,direction:"right",offset:[16,0],className:"plabel"});m.setZIndexOffset(on?1000:0);});
-  mapHooks=()=>{
-    pm.forEach(([p,m])=>{const w=document.createElement("div");w.innerHTML=tip(p);const c=w.querySelector("div");if(c)c.textContent=cap(p);m.setTooltipContent(w);});
+document.querySelectorAll(".view-toggle button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.mode === viewMode) return;
+  viewMode = b.dataset.mode;
+  document.querySelectorAll(".view-toggle button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === viewMode ? "true" : "false"));
+  renderDays();
+  $("giorni").scrollIntoView({ behavior: "smooth" });
+}));
+
+/* real Leaflet map: OSRM winding road routes on land (no straight lines!), dashed sea track on boat trips */
+(function () {
+  if (!window.L) return;
+  const box = $("lmap"), svg = $("svgmap"), legend = $("legend"), mode = $("mapmode");
+  box.hidden = false;
+  box.classList.add("lmap--editorial");
+  const map = L.map(box, { scrollWheelZoom: false });
+  mapInstance = map;
+
+  const layers = {
+    map: L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }),
+    dark: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Tiles © Esri" }),
+    sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar" })
+  };
+
+  let fails = 0, loaded = 0;
+  layers.map.on("tileload", () => { loaded++; });
+  layers.map.on("tileerror", () => { fails++; if (fails > 3 && loaded === 0) fallback(); });
+  layers.map.addTo(map);
+  setTimeout(() => { if (loaded === 0) fallback(); }, 6000);
+
+  function fallback() {
+    try { map.remove(); } catch (e) {}
+    mapInstance = null; mapHooks = null;
+    box.hidden = true; mode.hidden = true;
+    svg.style.display = ""; legend.style.display = "";
+  }
+  svg.style.display = "none"; legend.style.display = "none"; mode.hidden = false;
+
+  mode.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    Object.values(layers).forEach(l => map.removeLayer(l));
+    layers[b.dataset.l].addTo(map);
+    box.classList.toggle("lmap--editorial", b.dataset.l === "map");
+    mode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+
+  /* Land trips: start empty and draw ONLY real OSRM winding road geometry (never ugly straight lines).
+     Sea trips (routing === false): draw dashed maritime track along coastal waypoints. */
+  const isSea = TRIP.routing === false;
+  const line = L.polyline(
+    isSea ? TRIP.route.map(([a, b]) => [b, a]) : [],
+    { color: "#B8824A", weight: isSea ? 3.5 : 4.5, opacity: 0.92, dashArray: isSea ? "6 7" : null }
+  ).addTo(map);
+
+  if (!isSea) {
+    const wp = TRIP.routeWaypoints || STOPS.map(s => [s.lon, s.lat]);
+    fetch("https://router.project-osrm.org/route/v1/driving/" + wp.map(([a, b]) => a + "," + b).join(";") + "?overview=full&geometries=geojson")
+      .then(r => r.json())
+      .then(j => {
+        const c = j.routes && j.routes[0] && j.routes[0].geometry.coordinates;
+        if (c) {
+          line.setLatLngs(c.map(([x, y]) => [y, x]));
+          kmVal = Math.round(j.routes[0].distance / 1000);
+          const k = $("km");
+          if (k) k.textContent = kmVal;
+        }
+      })
+      .catch(() => {});
+  }
+
+  const tip = p => '<img src="' + thumbSrc(p.id) + '" style="width:140px;display:block;border-radius:4px" alt="">' + (cap(p) ? '<div style="max-width:140px;white-space:normal;margin-top:4px;font-size:12px"></div>' : '');
+  const pm = [], sm = [];
+  PHOTOS.forEach((p, i) => {
+    if (p.lat == null) return;
+    const j = (i % 5 - 2) * 0.00012;
+    pm.push([p, L.circleMarker([p.lat + j, p.lon - j], { radius: 5, color: "#FAF7F2", weight: 1.5, fillColor: "#2B5B6E", fillOpacity: 0.95 })
+      .bindTooltip("", { direction: "top", offset: [0, -6] })
+      .on("click", () => openLB(i))
+      .addTo(map)]);
+  });
+
+  STOPS.forEach(s => {
+    const m = L.marker([s.lat, s.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="pin" data-id="' + s.id + '">' + s.n + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+    }).addTo(map);
+    m.on("click", () => select(s.id, false));
+    sm.push([s, m]);
+  });
+
+  window.stopLabels = () => sm.forEach(([s, m]) => {
+    const on = s.id === curStop;
+    m.unbindTooltip();
+    m.bindTooltip(t(s.name), { permanent: on, direction: "right", offset: [16, 0], className: "plabel" });
+    m.setZIndexOffset(on ? 1000 : 0);
+  });
+
+  mapHooks = () => {
+    pm.forEach(([p, m]) => {
+      const w = document.createElement("div");
+      w.innerHTML = tip(p);
+      const c = w.querySelector("div");
+      if (c) c.textContent = cap(p);
+      m.setTooltipContent(w);
+    });
     stopLabels();
   };
   mapHooks();
-  map.fitBounds(L.latLngBounds(STOPS.map(s=>[s.lat,s.lon])),{paddingTopLeft:[40,50],paddingBottomRight:[130,40]});
-  map.on("click",()=>map.scrollWheelZoom.enable());
-  select(curStop);
+  map.fitBounds(L.latLngBounds(STOPS.map(s => [s.lat, s.lon])), { paddingTopLeft: [44, 50], paddingBottomRight: [140, 44] });
+  map.on("click", () => map.scrollWheelZoom.enable());
+  select(curStop, false);
 })();
 
-/* nav highlight */
-(function(){
-  if(!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav.days a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
-  const watch=()=>{io.disconnect();document.querySelectorAll("nav.days a").forEach(l=>{const s=document.querySelector(l.getAttribute("href"));s&&io.observe(s);});};
-  watch();document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",watch));
+/* scroll-spy nav highlight */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll("#daynav a").forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  const watch = () => {
+    io.disconnect();
+    document.querySelectorAll("#daynav a").forEach(l => {
+      const s = document.querySelector(l.getAttribute("href"));
+      s && io.observe(s);
+    });
+  };
+  watch();
+  document.querySelectorAll(".lang button, .view-toggle button").forEach(b => b.addEventListener("click", watch));
 })();
 </script>
 

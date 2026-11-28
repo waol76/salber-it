@@ -51,7 +51,7 @@ Gli album sono pubblici ma nascosti: `noindex, nofollow` in ogni pagina e `robot
 9. **Costruire:** `python3 _tools/build_album.py viaggi/AAAA-MM-luogo`.
 10. **Aggiungere la card** in `viaggi/index.html`, controllare la pagina (desktop e telefono, apertura delle foto a schermo intero), poi commit e push.
 
-La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite Esri, percorso, punto per ogni foto, tappe numerate), capitoli per giorno, griglia di foto e visualizzatore a schermo intero. Stile: font Bricolage Grotesque, Newsreader e DM Mono, tema chiaro e scuro.
+La pagina album ha: foto di copertina, mappa Leaflet (stradale OSM e satellite Esri, percorso, punto per ogni foto, tappe numerate), capitoli per giorno, griglia di foto e visualizzatore a schermo intero. Stile (da novembre 2026): font Cormorant Garamond, Plus Jakarta Sans e IBM Plex Mono; barra in alto con ritorno ai viaggi, giorni, Racconto/Galleria e IT/EN; mappa con percorso stradale reale (OSRM) nei viaggi in auto e traccia tratteggiata nei viaggi in barca; visualizzatore con striscia di miniature. La pagina `viaggi/` ha copertina a carosello, archivio 2×2 e atlante. Le foto possono avere `"ext"` in photos.json, ma si usa sempre WebP senza EXIF.
 
 ## Lingua e tono
 
@@ -59,7 +59,7 @@ Gli album sono in italiano e in inglese, con il selettore IT / EN in alto a dest
 
 ## In sospeso
 
-- Ibiza e Formentera: "Er Bucia" è un nome provvisorio della barca, Salvo darà quello vero. Video dell'Insta360 da aggiungere più avanti. Le foto del telefono sono anteprime a 1024 px: se servono più grandi, scaricare gli originali da iCloud. Da confermare se il 14 si è tornati in barca a Dénia e poi in auto ad Altea.
+- Ibiza e Formentera (60 foto, 7 capitoli): barca confermata "Dufour · Acrux Vela". Video dell'Insta360 ancora da aggiungere. Le foto del telefono sono anteprime a 1024 px: se servono più grandi, scaricare gli originali da iCloud. Le foto Insta360 hanno il GPS vuoto: posizioni messe a mano (Cala Saona, Altea).
 
 - Nomi della sorella e del cognato di Salvo per le didascalie della Provenza.
 - Di chi era il cinquantesimo compleanno nella Tuscia, e il nome della festa di San Martino.

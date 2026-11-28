@@ -19,9 +19,10 @@
  "hero_slides": [
   "c5902",
   "c5889",
-  "c5783",
-  "c5943",
-  "c5977"
+  "d0454",
+  "c5716",
+  "c5977",
+  "i166"
  ],
  "heroalt": {
   "it": "Il sole eclissato, a falce, sopra il mare al tramonto, con uno yacht che passa",
@@ -53,7 +54,7 @@
      "it": "Barca",
      "en": "Boat"
     },
-    "Er Bucia"
+    "Dufour · Acrux Vela"
    ],
    [
     {
@@ -86,7 +87,7 @@
     }
    ],
    [
-    "54",
+    "60",
     {
      "it": "foto scelte",
      "en": "photos picked"
@@ -278,8 +279,8 @@
     "photo": "p5728",
     "go": "g1",
     "text": {
-     "it": "L'imbarco su Er Bucia e la traversata verso le isole, con il mare aperto davanti e i ragazzi al timone.",
-     "en": "Boarding Er Bucia and the crossing to the islands, open sea ahead and the boys at the helm."
+     "it": "L'imbarco sul Dufour (Acrux Vela) e la traversata verso le isole, con il mare aperto davanti e i ragazzi al timone.",
+     "en": "Boarding the Dufour (Acrux Vela) and the crossing to the islands, open sea ahead and the boys at the helm."
     }
    },
    {
@@ -317,7 +318,7 @@
      "en": "Mon 10 · sunset"
     },
     "photo": "p5768",
-    "go": "g2",
+    "go": "g3",
     "text": {
      "it": "Il tramonto in navigazione lungo Formentera, tutto l'equipaggio in pozzetto e il tender a rimorchio.",
      "en": "Sunset under way along Formentera, the whole crew in the cockpit and the tender in tow."
@@ -336,7 +337,7 @@
      "en": "Tue 11"
     },
     "photo": "p5785",
-    "go": "g3",
+    "go": "g4",
     "text": {
      "it": "All'ancora davanti alla lingua di sabbia più famosa di Formentera, con l'acqua bassa e trasparente.",
      "en": "At anchor off Formentera's most famous sandbar, the water shallow and clear."
@@ -355,7 +356,7 @@
      "en": "Wed 12 · midday"
     },
     "photo": "c5783",
-    "go": "g4",
+    "go": "g5",
     "text": {
      "it": "Lo scoglio più famoso di Ibiza, quasi quattrocento metri di roccia a picco sul mare, visto da prua girandoci intorno.",
      "en": "Ibiza's most famous rock, almost four hundred metres of cliff straight out of the sea, seen from the bow as we sail around it."
@@ -374,7 +375,7 @@
      "en": "Wed 12 · 20:50"
     },
     "photo": "c5902",
-    "go": "g4",
+    "go": "g5",
     "text": {
      "it": "L'eclissi di sole al tramonto: il sole è sceso in mare a falce, mangiato dalla luna, mentre gli yacht passavano davanti.",
      "en": "The solar eclipse at sunset: the sun went down into the sea as a crescent, bitten by the moon, while the yachts passed in front."
@@ -393,7 +394,7 @@
      "en": "Thu 13 · morning"
     },
     "photo": "c5943",
-    "go": "g5",
+    "go": "g6",
     "text": {
      "it": "Gli isolotti con l'arco di roccia sulla costa nord-ovest: ci si passa accanto quasi a toccarli.",
      "en": "The islets with the rock arch on the north-west coast: you sail by close enough to touch."
@@ -412,7 +413,7 @@
      "en": "Thu 13 · lunch"
     },
     "photo": "c6041",
-    "go": "g5",
+    "go": "g6",
     "text": {
      "it": "Una cala sotto le scogliere più alte di Ibiza. Pranzo all'ancora, e la costa dipinta ad acquerello in pozzetto.",
      "en": "A cove under Ibiza's highest cliffs. Lunch at anchor, and the coast painted in watercolour in the cockpit."
@@ -431,7 +432,7 @@
      "en": "Thu 13 – Fri 14"
     },
     "photo": "p5905",
-    "go": "g6",
+    "go": "g7",
     "text": {
      "it": "L'ultima notte alle isole: la sera in spiaggia tra i pini, l'alba sulla baia di Sant Antoni con le mongolfiere.",
      "en": "The last night in the islands: an evening on the beach among the pines, sunrise over the bay of Sant Antoni with hot-air balloons."
@@ -449,8 +450,8 @@
      "it": "Ven 14 · sera",
      "en": "Fri 14 · evening"
     },
-    "photo": "c6102",
-    "go": "g6",
+    "photo": "i166",
+    "go": "g7",
     "text": {
      "it": "Di nuovo sulla costa: il paese bianco sulla collina, la baia vista dal belvedere e l'ultima foto di gruppo.",
      "en": "Back on the coast: the white town on the hill, the bay from the viewpoint and the last group photo."
@@ -465,8 +466,8 @@
      "en": "Sat 8 · Crossing"
     },
     "date": {
-     "it": "Sabato 8 – domenica 9 agosto",
-     "en": "Saturday 8 – Sunday 9 August"
+     "it": "Sabato 8 agosto",
+     "en": "Saturday 8 August"
     },
     "title": {
      "it": "Da Dénia, verso sud-est",
@@ -482,8 +483,8 @@
     ],
     "text": [
      {
-      "it": "Si sale a bordo di Er Bucia a Dénia e si molla l'ormeggio. Dopo il Cabo de San Antonio la costa resta alle spalle e davanti c'è solo mare.",
-      "en": "We board Er Bucia in Dénia and cast off. Past Cabo de San Antonio the coast falls behind and there is only sea ahead."
+      "it": "Si sale a bordo del Dufour (Acrux Vela) a Dénia e si molla l'ormeggio. Dopo il Cabo de San Antonio la costa resta alle spalle e davanti c'è solo mare.",
+      "en": "We board the Dufour (Acrux Vela) in Dénia and cast off. Past Cabo de San Antonio the coast falls behind and there is only sea ahead."
      },
      {
       "it": "Il timone passa di mano in mano. L'arrivo a Formentera è di notte, in Cala Saona.",
@@ -493,6 +494,31 @@
    },
    {
     "id": "g2",
+    "nav": {
+     "it": "Dom 9 · In rada",
+     "en": "Sun 9 · At anchor"
+    },
+    "date": {
+     "it": "Domenica 9 agosto",
+     "en": "Sunday 9 August"
+    },
+    "title": {
+     "it": "Acqua blu e vita in coperta",
+     "en": "Blue water and deck life"
+    },
+    "where": [
+     "Formentera",
+     "Cala Saona"
+    ],
+    "text": [
+     {
+      "it": "Prima vera mattina all’ancora davanti a Formentera: acqua blu elettrico, tuffi da poppa e tutto l’equipaggio in coperta sotto il boma.",
+      "en": "First full morning at anchor off Formentera: electric-blue water, swims off the stern, and the whole crew on deck under the boom."
+     }
+    ]
+   },
+   {
+    "id": "g3",
     "nav": {
      "it": "Lun 10 · Formentera",
      "en": "Mon 10 · Formentera"
@@ -521,7 +547,7 @@
     ]
    },
    {
-    "id": "g3",
+    "id": "g4",
     "nav": {
      "it": "Mar 11 · Ses Illetes",
      "en": "Tue 11 · Ses Illetes"
@@ -547,7 +573,7 @@
     ]
    },
    {
-    "id": "g4",
+    "id": "g5",
     "nav": {
      "it": "Mer 12 · L'eclissi",
      "en": "Wed 12 · The eclipse"
@@ -581,7 +607,7 @@
     ]
    },
    {
-    "id": "g5",
+    "id": "g6",
     "nav": {
      "it": "Gio 13 · Costa nord",
      "en": "Thu 13 · North coast"
@@ -615,7 +641,7 @@
     ]
    },
    {
-    "id": "g6",
+    "id": "g7",
     "nav": {
      "it": "Ven 14 · Altea",
      "en": "Fri 14 · Altea"
