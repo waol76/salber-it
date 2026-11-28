@@ -14,7 +14,7 @@ Sito di famiglia di Salvo. Questo file spiega com'è fatto e come si lavora, cos
 
 ```
 index.html                 Home della Salber Family Travel House (Giappone 2027 attivo, link a Prossime Mete, ultimi diari, atlante unificato)
-planner/index.html         Planner Attivo Giappone 2027 (23 lug – 20 ago, 8 adulti, voli AGP→NRT / KIX→AGP, mappa 6 tappe, scelte aperte, idee, discussione, checklist; zero prezzi)
+planner/index.html         Planner Attivo Giappone 2027 (23 lug – 20 ago, 8 adulti, voli AGP→NRT / KIX→AGP, itinerario a 12 tappe trascinabili, scelte aperte, idee, discussione, checklist; zero prezzi)
 next/index.html            Bacheca separata Prossime Mete & Voti (proposta nuove destinazioni, spunti 1-clic, voti aperti, brainstorming; zero prezzi)
 login/index.html           Pagina di accesso con Google Identity Services + banner inviti personali (?invite=<token>)
 assets/family-app.js       Client condiviso auth/inviti/planner (usa /api/* su Cloudflare Pages + D1, fallback localStorage in anteprima statica)
@@ -28,7 +28,7 @@ viaggi/                    album dei viaggi passati
   2026-07-provenza/        index.html, config.json, photos.json, foto/
   2026-08-ibiza-formentera/ index.html, config.json, photos.json, foto/
   2026-09-ronda/           index.html, config.json, photos.json, foto/
-  2024-07-usa-coast-to-coast/ index.html, config.json, photos.json, foto/ (94 foto, 12 capitoli)
+  2024-07-usa-coast-to-coast/ index.html, config.json, photos.json, foto/ (208 foto, 12 capitoli)
 _tools/                    modello e script per costruire gli album
 robots.txt                 Disallow: /
 ```
