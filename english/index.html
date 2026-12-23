@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="English coach">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Clear English coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d17);--ink:light-dark(#2b1024,#f6eaf1);--soft:light-dark(#6c5265,#c5aabb);--line:light-dark(#e3d6de,#46293d);--stage:#3d1233;--stage2:#552048;--coral:#ff8a70;--mint:#8fe3c0;--btn:light-dark(#3d1233,#ff8a70);--btnink:light-dark(#fff,#2b1024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:920px;margin:auto}
+.stage{background:var(--stage);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+h1{font-size:20px;font-weight:800;margin:0}h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
+button,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:10px;cursor:pointer;background:none;padding:8px 14px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scroll{display:flex;gap:6px;overflow-x:auto;margin:14px 0 22px;scrollbar-width:none}.scroll button{flex:none;background:var(--stage2)}
+.scroll [aria-pressed=true]{background:#fff;color:#3d1233;font-weight:600}
+#words{font-size:clamp(29px,6.4vw,50px);line-height:1.32;font-weight:400;min-height:4.2em;margin:0}
+#words button{min-height:0;padding:0 .06em;border-radius:6px;border-bottom:4px solid transparent}
+#words .k{font-weight:800}#words .ok{color:var(--mint)}#words .no{color:var(--coral);border-bottom-color:var(--coral)}#words i{color:var(--coral);font-style:normal;padding:0 .12em}
+.hint{color:#e2c8d8;font-size:15px;margin:10px 0 18px}
+.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ctl button{background:var(--stage2)}
+#speak{grid-column:1/-1;background:var(--coral);color:#2b1024;font-weight:800;font-size:20px;min-height:64px}#speak.on,#rec.on{background:#fff;color:#2b1024}
+#nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+#msg{background:#fff;color:#2b1024;border-radius:10px;padding:12px 14px;margin:0 0 14px}
+textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);min-height:96px}
+.p{background:var(--btn);color:var(--btnink);font-weight:600;margin-top:8px}
+.big{font-size:44px;font-weight:800;line-height:1.05;margin:0}
+.soft{color:var(--soft)}.tip{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.tip p{margin:0}
+.tip button{border:1px solid var(--line);flex:none}
+.two{display:grid;gap:40px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.ctl{grid-template-columns:2fr 1fr 1fr 1fr}#speak{grid-column:auto}}
+.snd{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0}.snd p{margin:0}.snd .soft{grid-column:1/-1}.snd i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.snd i b{display:block;height:100%;background:var(--btn)}
+#curve{display:block;width:100%;height:130px;margin:16px 0 0;color:var(--btn)}
+.bars{display:flex;gap:8px;height:130px;align-items:flex-end;margin-top:12px}.bars div{flex:1;text-align:center;font-size:13px}.bars b{display:block;background:var(--btn);border-radius:4px 4px 0 0}
+[hidden]{display:none!important}body{margin:0}
+</style>
+</head>
+<body>
+<section class="band stage"><div class="in">
+<header><h1>Clear English coach</h1><span id="today">0 of 15 takes today</span></header>
+<div class="scroll" id="sets" aria-label="Practice sets"></div>
+<p id="msg" role="status" hidden></p>
+<p id="words"></p>
+<p class="hint">Bold words get the stress. Take a breath at each bar. Tap a word to hear it. Speak checks your words and accent. Check tone listens to your voice.</p>
+<div class="ctl"><button id="speak">Speak</button><button id="listen">Listen</button><button id="slow">Slowly</button><button id="rec">Check tone</button></div>
+<div id="nav"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></div>
+<audio id="play" controls hidden style="width:100%;margin-top:12px"></audio>
+</div></section>
+<section class="band" id="typed" hidden><div class="in"><h2>Speak with your keyboard mic</h2><p>Tap the box, tap the microphone on your phone keyboard, and read the line aloud. Then check it.</p><textarea id="said" aria-label="What the keyboard heard" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="p" id="check">Check my words</button></div></section>
+<section class="band" id="result" hidden aria-live="polite"><div class="in"><p class="big" id="score"></p><p class="soft" id="pace"></p><div id="tips"></div></div></section>
+<section class="band" id="tone" hidden aria-live="polite"><div class="in"><p class="big" id="thead"></p><svg id="curve" viewBox="0 0 600 130" preserveAspectRatio="none" role="img" aria-label="Your pitch across the line"></svg><p class="soft">Your pitch from start to end. Higher on the chart is a higher voice.</p><div id="tlist"></div></div></section>
+<section class="band"><div class="in two">
+<div><h2>My accent, sound by sound</h2><p class="soft" id="an"></p><div id="sounds"></div><button class="p" id="atest">Take the accent test</button><h2 style="margin-top:32px">Words to work on</h2><div id="weak"></div><h2 style="margin-top:32px">Last 7 days</h2><p class="soft" id="bn"></p><div class="bars" id="bars"></div></div>
+<div><h2>Add my own lines</h2><p class="soft">Paste a message or a few sentences you will say. Each sentence becomes one line to practise. They stay in this browser only.</p><textarea id="own" aria-label="My lines"></textarea><button class="p" id="add">Add lines</button><div id="mine" style="margin-top:16px"></div>
+<p class="soft" style="font-size:14px">The accent check uses the words speech recognition understood or got wrong. It finds unclear sounds, but it can miss a light accent. The tone check measures your pitch, volume and pauses on this device, against simple rules of thumb. On some browsers the audio goes to the browser maker to be turned into text.</p>
+<button id="mode" style="border:1px solid var(--line)">Use my keyboard mic instead</button></div>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),SETS={
+"My lines":[],
+"Meetings":["What's the final decision on this?","I own it, and I will fix it.","Let me say that in one sentence.","I need two things from you today.","I don't agree, and here is why.","Let me think about it, and I will come back to you.","We are on track to close the quarter."],
+"Accent test":["Ship, sheep.","Live, leave.","Hit, heat.","Fill, feel.","Think, sink.","Three, tree.","Then, den.","Hair, air.","Heat, eat.","Ask, asked.","Work, worked.","Right, light."],
+"H sound":["How can I help you?","I have high hopes for him.","Who hired her?","He is heading home.","We hit the whole target in half the time."],
+"TH sound":["I think this is the third thing.","Both of these paths are worth it.","That is the truth.","They thought it through together.","There are three things in this month's plan."],
+"Short I":["This is a big win.","Fill in the list, then sit down.","The team will fix it in six minutes.","Did he leave, or does he live here?","Each ship needs a cheap chip."],
+"Clean endings":["I asked them, and they agreed.","We planned it, launched it, and closed it.","That was a good part of the job.","Stop, look back, and start again.","She worked hard and helped the team grow."],
+"Stress":["Customer success is a revenue function.","We need to develop a strategy.","The product is effective and simple.","I am confident about the opportunity.","Let me share the analysis and the results."]};
+const TIPS=[[/^(?!hour|honest|heir|honor)h|^who(m|se|le)?$/,"Start with a soft breath, as if you fog a mirror. Then say the vowel."],
+[/^th|th$|th(er|ing)/,"Put the tip of your tongue lightly between your teeth and let the air pass. Do not say t, d or f."],
+[/[^td]ed$/,"The -ed is one quick sound, t or d. Do not add a syllable: asked is “askt”, planned is “pland”."],
+[/[td]ed$/,"Here -ed is a full extra syllable: “id”."],
+[/^[^aeiou]*i[^aeiou]+$/,"Short i. Keep it quick and relaxed, not a long “ee”."],
+[/ee|ea/,"Long “ee”. Smile a little and hold it longer."],
+[/r$|r[^aeiou]/,"American r: pull the tongue back, and touch nothing. Do not roll it."],
+[/[bcdfgkmnpstvxz]$/,"Finish on the last consonant. Do not add a small vowel after it."]];
+const tip=w=>(TIPS.find(t=>t[0].test(w))||[0,"Say it slowly once, then at normal speed inside the line."])[1];
+const SI=new Set("ship live hit fill think sink this is it in his him with big win list sit fix will six did minutes chip sit".split(" "));
+const FAM=[["H at the start",w=>/^h(?!our|onest|eir|onor)|^who/.test(w),"Start with a soft breath."],
+["TH",w=>/th/.test(w),"Tongue lightly between the teeth. Not t, d or s."],
+["Short i, as in ship",w=>SI.has(w),"Quick and relaxed, not “ee”."],
+["Long ee, as in sheep",w=>/ee|ea(?!d|r)/.test(w)&&!/great|idea/.test(w),"Smile a little and hold it longer."],
+["American r",w=>/r/.test(w),"Pull the tongue back. Do not roll it."],
+["-ed endings",w=>/[^e]ed$/.test(w)&&w.length>3,"Say the final t or d, with no extra vowel."],
+["Last consonant",w=>/[bdgkpt]$/.test(w)&&w.length>2,"Finish the word, and add nothing after it."]];
+// Explain a wrong word when the mishearing points at one sound.
+const why=(w,h)=>{if(!h||h===w)return"";const sw=(a,b)=>w.replace(a,b)===h;
+ if(w[0]==="h"&&w.slice(1)===h)return"Your h was missing. ";if("h"+w===h)return"You added an h. ";
+ if(/th/.test(w)&&["t","d","s","z","f","v"].some(c=>sw("th",c)))return"Your th sounded like another letter. ";
+ if(/ed$/.test(w)&&(w.slice(0,-2)===h||w.slice(0,-1)===h))return"Your -ed ending was missing. ";
+ if(SI.has(w)&&/ee|ea/.test(h)&&h[0]===w[0])return"Your short i sounded like a long “ee”. ";
+ if(/ee|ea/.test(w)&&SI.has(h)&&h[0]===w[0])return"Your “ee” sounded like a short i. ";
+ if(w.slice(0,-1)===h)return"Your last consonant was missing. ";if(/^[aeio]$/.test(h.slice(w.length))&&h.startsWith(w))return"You added a vowel at the end. ";return""};
+const FN=new Set("a an the and or but of to in on at is am are was it i you he she we they him her me my your our this that these those for from with as be will do does did can so if then than there here have has let's them us by".split(" "));
+const EXP={"i'm":"i am","i'll":"i will","i've":"i have","don't":"do not","doesn't":"does not","can't":"can not",cannot:"can not","let's":"let us","what's":"what is","it's":"it is","that's":"that is","we're":"we are","they're":"they are","you're":"you are","we'll":"we will","won't":"will not","isn't":"is not","didn't":"did not","here's":"here is","we've":"we have",gonna:"going to"};
+const HOM={"2":"to",two:"to",too:"to","4":"for",four:"for","1":"one",won:"one",win:"win","3":"three","5":"five","6":"six","7":"seven","8":"eight",ate:"eight","9":"nine","10":"ten","3rd":"third","1st":"first","2nd":"second",their:"there",hear:"here",hour:"our",weak:"week",know:"no",knew:"new",write:"right",sea:"see",hole:"whole",hare:"hair",heir:"air",hi:"high",eye:"i",sync:"sink",bye:"by",buy:"by","half":"half","1/2":"half"};
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/%/g," percent ").replace(/[^a-z0-9'\/ ]+/g," ").split(/\s+/).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean).flatMap(w=>(EXP[w]||w).split(" ")).map(w=>HOM[w]||w);
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+// Align the target line with what was heard; one result per written word.
+function grade(line,heard){
+ const src=line.split(/\s+/).filter(w=>norm(w).length),T=[],H=norm(heard);src.forEach((w,i)=>norm(w).forEach(t=>T.push([t,i])));
+ const n=T.length,m=H.length,D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i?j?0:i:j));
+ const sub=(i,j)=>T[i][0]===H[j]?0:.7+.6*lev(T[i][0],H[j])/Math.max(T[i][0].length,H[j].length);
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+sub(i-1,j-1));
+ const out=src.map(w=>({w,ok:true,heard:[]}));let i=n,j=m;
+ while(i>0){if(j>0&&Math.abs(D[i][j]-D[i-1][j-1]-sub(i-1,j-1))<1e-9){const o=out[T[i-1][1]];if(T[i-1][0]!==H[j-1])o.ok=false;o.heard.unshift(H[j-1]);i--;j--}
+  else if(j>0&&Math.abs(D[i][j]-D[i][j-1]-1)<1e-9)j--;else{out[T[i-1][1]].ok=false;i--}}
+ return out}
+window.grade=grade;
+const split=t=>(t.replace(/\s+/g," ").match(/[^.?!]+[.?!]*/g)||[]).map(s=>s.trim()).filter(s=>norm(s).length).map(s=>s.slice(0,300));
+let set="Meetings",ix=0,res=null,own=[],takes=[],db=null,busy=null,typed=false;
+const day=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+const list=()=>set==="My lines"?own.map(o=>o.text):SETS[set],line=()=>list()[ix]||"";
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const say=t=>{$("msg").hidden=!t;$("msg").textContent=t||""};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function pick(k){stop();set=k;ix=0;res=null;$("result").hidden=$("tone").hidden=$("play").hidden=true;say();draw()}
+function draw(){
+ $("sets").replaceChildren(...Object.keys(SETS).map(k=>{const b=el("button","",k);b.setAttribute("aria-pressed",k===set);b.onclick=()=>pick(k);return b}));
+ const p=$("words");p.replaceChildren();const t=line();
+ if(!t)p.textContent="Add your own lines below, and practise them here.";
+ let g=0;t.split(/\s+/).filter(Boolean).forEach((w,i,a)=>{const n=norm(w);if(!n.length){p.append(w+" ");return}
+  const clean=w.toLowerCase().replace(/[^a-z']/g,""),b=el("button",FN.has(clean)?"":"k",w);if(res)b.classList.add(res[g]?.ok?"ok":"no");g++;b.onclick=()=>voice(w.replace(/[^\w'’ -]/g,""),.75);p.append(b," ");if(/[,;:.?!]$/.test(w)&&i<a.length-1)p.append(el("i","","|")," ")});
+ $("pos").textContent=list().length?`${ix+1} of ${list().length}`:"";
+ for(const i of["speak","listen","slow","rec","prev","next"])$(i).disabled=!t;
+ $("typed").hidden=!typed;$("mode").textContent=typed?"Use the Speak button instead":"Use my keyboard mic instead";stats()}
+function sounds(){
+ const rec=[...takes].sort((a,b)=>b.at-a.at).slice(0,60),v=FAM.map(([n,f,t])=>{let ok=0,all=0;rec.forEach(k=>{const g=(k.good||[]).filter(f).length;ok+=g;all+=g+(k.missed||[]).filter(f).length});return{n,t,all,p:all?Math.round(ok/all*100):0}}).filter(x=>x.all>=3).sort((a,b)=>a.p-b.p);
+ $("an").textContent=v.length?"How often words with each sound were understood, over your last 60 takes. The hardest comes first.":"Take the test with Speak. Your hardest sounds will show here.";
+ $("sounds").replaceChildren(...v.map(x=>{const d=el("div","snd"),h=el("p","",x.n);h.style.fontWeight=600;const bar=el("i"),f=el("b");f.style.width=x.p+"%";bar.append(f);d.append(h,el("p","",x.p+"%"),bar,el("p","soft",x.t));return d}))}
+function stats(){sounds();
+ $("today").textContent=takes.filter(t=>day(t.at)===day(Date.now())).length+" of 15 takes today";
+ const c={};[...takes].sort((a,b)=>a.at-b.at).forEach(t=>{(t.missed||[]).forEach(w=>c[w]=(c[w]||0)+1);(t.good||[]).forEach(w=>{if(c[w])c[w]-=.5})});
+ const top=Object.entries(c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $("weak").replaceChildren(...(top.length?top.map(([w])=>row(w,tip(w),"Hear it",()=>voice(w,.7))):[el("p","soft","Words you miss will collect here after your first take.")]));
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const s=takes.filter(t=>day(t.at)===day(d));return[d.toLocaleDateString("en-US",{weekday:"short"}),s.length?Math.round(s.reduce((a,t)=>a+t.score,0)/s.length):null]});
+ $("bn").textContent=days.some(d=>d[1]!=null)?"Average share of words understood, in percent.":"Your daily average will show here.";
+ $("bars").replaceChildren(...days.map(([n,v])=>{const d=el("div","",v??"");const b=el("b");b.style.height=(v||0)*.8+"px";d.append(b,n);return d}));
+ $("mine").replaceChildren(...own.map((o,i)=>row(o.text,"","Remove",async()=>{own=own.filter(x=>x.id!==o.id);store("lines",own);if(set==="My lines")ix=0,res=null;draw();try{await db?.doc("lines/"+o.id).delete()}catch{say("That line could not be removed. Please try again.")}})))}
+function row(h,s,b,f){const r=el("div","tip"),t=el("div");const x=el("p","",h);x.style.fontWeight=600;t.append(x);if(s)t.append(el("p","soft",s));const k=el("button","",b);k.onclick=f;r.append(t,k);return r}
+let vs=[];const S=window.speechSynthesis,lv=()=>vs=S?.getVoices()||[];lv();S?.addEventListener?.("voiceschanged",lv);
+async function voice(t,rate){
+ stop();const us=vs.filter(v=>/^en[-_]US/i.test(v.lang)),v=us.find(v=>/samantha|ava|allison|google us|aria|jenny/i.test(v.name))||us[0];
+ if(S&&(v||!vs.length)){S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(v)u.voice=v;u.rate=rate;u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))say("The voice could not play. Check that your phone is not on silent.")};S.speak(u);return}
+ try{const x=await window.claude?.use("tts");if(!x)throw 0;await x.speak(t,{rate:Math.max(.7,rate),language:"en"})}catch(e){if(!e?.code||e.code==="not_granted")say("No American voice is available in this browser.")}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function stop(){busy?.stop();S?.cancel()}
+function finish(heard,sec){
+ if(!heard.trim())return say("I did not catch any words. Try again, a little closer to the phone.");
+ const l=line();res=grade(l,heard);const ok=res.filter(r=>r.ok).length,bad=res.filter(r=>!r.ok),score=Math.round(ok/res.length*100);
+ const wpm=sec>1.2&&res.length>5?Math.round(res.length/sec*60):0,k=w=>w.toLowerCase().replace(/[^a-z']/g,"");$("tone").hidden=true;
+ const t={at:Date.now(),score,wpm,missed:bad.map(r=>k(r.w)).filter(Boolean),good:res.filter(r=>r.ok).map(r=>k(r.w)).filter(Boolean)};
+ takes.push(t);store("takes",takes.slice(-400));if(db)db.collection("takes").doc(String(t.at)).set(t).catch(()=>say("This take is saved on this device only."));
+ say();draw();$("result").hidden=false;$("score").textContent=`${ok} of ${res.length} words came through`;
+ $("pace").textContent=(wpm?`About ${wpm} words a minute. ${wpm>165?"Slow down and use the breaks.":wpm<100?"Clear and slow. Now try it with a bit more flow.":"A good, calm pace."} `:"")+(bad.length?"":"Every word was understood. Try it once more with stronger stress on the bold words.");
+ $("tips").replaceChildren(...bad.slice(0,5).map(r=>row(k(r.w)+(r.heard.length&&r.heard.join(" ")!==k(r.w)?`, heard as “${r.heard.join(" ")}”`:", not heard"),why(k(r.w),r.heard.join(" "))+tip(k(r.w)),"Hear it",()=>voice(k(r.w),.7))));
+ $("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}
+function toTyped(m){typed=true;say(m);draw()}
+$("speak").onclick=()=>{
+ if(busy)return stop();S?.cancel();if(!SR||typed){toTyped("Use the box below with the microphone on your keyboard.");$("said").focus();return}
+ say();res=null;draw();$("play").hidden=true;const r=new SR();r.lang="en-US";r.continuous=true;r.interimResults=true;let text="",t0=0,t1=0,err="",timer;
+ const l=line();r.onspeechstart=()=>t0=t0||Date.now();
+ r.onresult=e=>{const n=Date.now();t0=t0||n;t1=n;text=[...e.results].map(x=>x[0].transcript).join(" ");clearTimeout(timer);timer=setTimeout(()=>r.stop(),norm(text).length>=norm(l).length?900:2800)};
+ r.onerror=e=>err=e.error;
+ r.onend=()=>{clearTimeout(timer);busy=null;$("speak").textContent="Speak";$("speak").classList.remove("on");
+  if(/not-allowed|service-not-allowed|audio-capture/.test(err))return toTyped("The microphone is not available here. If you just allowed it, reload and tap Speak again. If it still fails, open this page in Safari, or use your keyboard mic below.");
+  if(err==="network")return toTyped("Speech recognition is offline. You can use your keyboard mic below.");
+  if(l===line())finish(text,(t1-t0)/1000)};
+ try{r.start();busy=r;$("speak").textContent="Listening. Tap when done";$("speak").classList.add("on");timer=setTimeout(()=>r.stop(),12000)}catch{say("Please tap Speak again.")}};
+$("check").onclick=()=>{finish($("said").value,0);$("said").value=""};
+$("mode").onclick=()=>{stop();typed=!typed;say();draw();if(typed)$("typed").scrollIntoView({block:"center"})};
+$("listen").onclick=()=>voice(line(),.95);$("slow").onclick=()=>voice(line(),.65);
+const go=d=>{stop();const n=list().length;ix=(ix+d+n)%n;res=null;$("result").hidden=$("tone").hidden=true;$("play").hidden=true;say();draw()};$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+// Measure pitch, loudness and pauses from raw samples. Pitch is in semitones around the speaker's own middle.
+function analyse(x,sr){
+ const q=Math.max(1,Math.floor(sr/8000)),fs=sr/q,s=new Float32Array(Math.floor(x.length/q));
+ for(let i=0;i<s.length;i++){let a=0;for(let j=0;j<q;j++)a+=x[i*q+j];s[i]=a/q}
+ const hop=Math.round(fs*.01),W=Math.round(fs*.04),lo=Math.floor(fs/400),hi=Math.ceil(fs/65),N=Math.floor((s.length-W-hi)/hop);if(N<30)return null;
+ const db=[];for(let f=0;f<N;f++){let e=0;for(let i=0;i<W;i++)e+=s[f*hop+i]**2;db.push(10*Math.log10(e/W+1e-10))}
+ const pct=(a,p)=>{const b=[...a].sort((m,n)=>m-n);return b[Math.min(b.length-1,Math.floor(p*b.length))]},med=a=>pct(a,.5);
+ const top=pct(db,.95),floor=pct(db,.05);if(top<-55||top-floor<12)return null;
+ const th=Math.max(top-30,Math.min(floor+8,top-12)),on=db.map(d=>d>th);
+ let a=on.findIndex((v,i)=>v&&on[i+1]&&on[i+2]&&on[i+3]),b=N-1;while(b>3&&!(on[b]&&on[b-1]&&on[b-2]&&on[b-3]))b--;if(a<0||b-a<30)return null;
+ const f0=Array(N).fill(0),r=new Float32Array(hi+2);
+ for(let f=a;f<=b;f++){if(!on[f])continue;const o=f*hop;let e0=0,best=0;for(let i=0;i<W;i++)e0+=s[o+i]**2;
+  for(let l=lo-1;l<=hi;l++){let c=0,e1=0;for(let i=0;i<W;i++){c+=s[o+i]*s[o+i+l];e1+=s[o+i+l]**2}r[l]=c/Math.sqrt(e0*e1+1e-12);if(l>=lo&&r[l]>best)best=r[l]}
+  if(best<.6)continue;for(let l=lo;l<hi;l++)if(r[l]>=.88*best&&r[l]>=r[l-1]&&r[l]>=r[l+1]){const d=r[l-1]-2*r[l]+r[l+1];f0[f]=fs/(l+(d?(r[l-1]-r[l+1])/(2*d):0));break}}
+ const v=f0.filter(Boolean);if(v.length<20)return null;const m=med(v);
+ let st=f0.map(h=>h?12*Math.log2(h/m):null).map(z=>z!=null&&Math.abs(z)>11?null:z);
+ st=st.map((z,i)=>{if(z==null)return z;const n=st.slice(Math.max(0,i-2),i+3).filter(k=>k!=null);return n.length<3?null:med(n)});
+ const P=st.filter(z=>z!=null);if(P.length<20)return null;
+ const range=pct(P,.95)-pct(P,.05),end=med(P.slice(-10)),before=med(P.slice(-45,-12).length?P.slice(-45,-12):P);
+ const gaps=[];let g=0;for(let f=a;f<=b;f++){if(on[f]){if(g>=22)gaps.push(g/100);g=0}else g++}
+ const fade=pct(db.slice(Math.max(a,b-40),b+1),.85)-pct(db.slice(a,b+1),.85);
+ return{range,end,move:end-before,fade,gaps,sec:(b-a)/100,curve:st.slice(a,b+1),hz:m}}
+window.analyse=analyse;
+function toneShow(r,l){
+ const words=norm(l).length,first=norm(l)[0]||"",q=/\?\s*$/.test(l),up=q&&!/^(what|who|when|where|why|how|which)$/.test(first)&&!/\bor\b/.test(l),bars=(l.trim().slice(0,-1).match(/[,;:.?!](?=\s)/g)||[]).length;
+ const rise=r.move>1.5||r.end>2.5,fall=!rise&&(r.move<-1.2||r.end<-2),T=[];let good=0;const add=(ok,h,t)=>{good+=ok;T.push([ok,h,t])};
+ add(r.range>=6,r.range<4?"Flat voice":r.range<6?"A little flat":"Lively voice",r.range<6?"Go clearly higher on the bold words, then come back down.":"Your pitch moves enough to keep people listening.");
+ if(up)add(!fall,rise?"Your question goes up":fall?"Your question goes down":"Your question stays level",rise?"Good. It sounds open and friendly.":"Lift your voice on the last word, so people hear a question.");
+ else add(fall,fall?"Strong ending":rise?"Your voice goes up at the end":"Your ending stays level",fall?"Your voice drops at the end. That sounds sure.":q?"This kind of question should go down on the last word.":"It can sound like a question. Drop your voice on the last word.");
+ add(r.fade>-9,r.fade>-9?"Steady volume":"You fade at the end",r.fade>-9?"Your last words are as easy to hear as the first.":"Keep some air for the last words, and say them as loud as the first.");
+ const n=r.gaps.length,ok=n>=Math.min(1,bars)&&n<=bars+1;add(ok,n>bars+1?"Many breaks":ok?(n?"Good pauses":"Smooth line"):"No pause",n>bars+1?`You stopped ${n} times. Say each group of words in one breath.`:ok?(n?"Your breaks give people time to follow.":"You said it in one breath, and that fits this line."):"Take a short breath at the bar.");
+ const wpm=words>5?Math.round(words/r.sec*60):0;
+ $("thead").textContent=`${good} of ${T.length} tone checks passed`;
+ $("tlist").replaceChildren(...T.sort((a,b)=>a[0]-b[0]).map(([k,h,t])=>{const d=row((k?"✓ ":"→ ")+h,t,"Hear it",()=>voice(l,.95));if(k)d.lastChild.remove();return d}),...(wpm?[el("p","soft",`Speed: about ${wpm} words a minute.`)]:[]));
+ const c=r.curve,h=Math.max(5,...c.map(z=>Math.abs(z||0)));let d="",pen=0;c.forEach((z,i)=>{if(z==null){pen=0;return}d+=(pen?"L":"M")+(i/c.length*592+4).toFixed(1)+" "+(65-z/h*56).toFixed(1);pen=1});
+ $("curve").innerHTML='<line x1="0" x2="600" y1="65" y2="65" stroke="currentColor" opacity=".25" vector-effect="non-scaling-stroke"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="'+d+'"/>';
+ $("result").hidden=true;$("tone").hidden=false;$("tone").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})}
+let url;$("rec").onclick=async()=>{
+ if(busy)return stop();S?.cancel();say();const l=line();let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false}})}catch{return say("The tone check needs the microphone, and it is not available here. If you just allowed it, tap again. If it still fails, open this page in Safari.")}
+ if(typeof MediaRecorder==="undefined"){s.getTracks().forEach(t=>t.stop());return say("This browser cannot record.")}
+ const m=new MediaRecorder(s),c=[];m.ondataavailable=e=>c.push(e.data);
+ m.onstop=async()=>{clearTimeout(cap);s.getTracks().forEach(t=>t.stop());busy=null;$("rec").textContent="Check tone";$("rec").classList.remove("on");if(l!==line())return;
+  const blob=new Blob(c,{type:m.mimeType});URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("play").src=url;$("play").hidden=false;
+  let r=null;try{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,a=await new C(1,1,44100).decodeAudioData(await blob.arrayBuffer());r=analyse(a.getChannelData(0),a.sampleRate)}catch{return say("This browser could not measure the recording. You can still play it below.")}
+  if(l!==line())return;if(!r)return say("I could not hear your voice clearly. Try again in a quiet place, closer to the phone.");
+  say("Play your recording, then tap Listen and compare. It is not saved.");toneShow(r,l)};
+ const cap=setTimeout(()=>m.state!=="inactive"&&m.stop(),30000);m.start();busy={stop:()=>m.state!=="inactive"&&m.stop()};$("rec").textContent="Stop";$("rec").classList.add("on");say("Read the line aloud, then tap Stop.")};
+$("atest").onclick=()=>{pick("Accent test");scrollTo({top:0})};
+$("add").onclick=async()=>{const n=split($("own").value);if(!n.length)return;const at=Date.now(),add=n.map((text,i)=>({id:at+"-"+i,text,at:at+i}));own=[...own,...add];store("lines",own);$("own").value="";set="My lines";ix=own.length-add.length;res=null;say();draw();scrollTo({top:0});
+ if(db)try{for(const o of add)await db.doc("lines/"+o.id).set({text:o.text,at:o.at})}catch{say("These lines are saved on this device only.")}};
+own=store("lines")||[];takes=store("takes")||[];draw();
+(async()=>{const c=window.claude;if(!c?.use)return;
+ try{const p=await c.use("permissions");if(p&&await p.state("speech")==="unavailable"){typed=true;draw()}}catch{}
+ try{db=await c.use("db")}catch{}if(!db)return;const bad=()=>{db=null};
+ db.collection("lines").onSnapshot(s=>{if(s.metadata.fromCache)return;const before=line();own=s.docs.map(d=>({id:d.id,text:String(d.data().text||""),at:+d.data().at||0})).sort((a,b)=>a.at-b.at);store("lines",own);if(set==="My lines"&&line()!==before){ix=Math.min(ix,Math.max(0,own.length-1));res=null}if(!busy)draw();else stats()},bad);
+ db.collection("takes").orderBy("at","desc").limit(400).onSnapshot(s=>{if(s.metadata.fromCache)return;takes=s.docs.map(d=>d.data()).filter(t=>+t.at&&isFinite(t.score)).map(t=>({...t}));store("takes",takes);stats()},bad)})();
+}
+</script>
+</body>
+</html>
